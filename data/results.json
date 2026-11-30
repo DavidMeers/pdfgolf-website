@@ -168,7 +168,7 @@
      ]
     }
    ],
-   "twos": "R WRIGHT X2, D CLUTTERBUCK, M EDEN, R ENTWHISTLE, S THOMAS, M HALL",
+   "twos": "R WRIGHT X2, D CLUTTERBUCK, M EDEN, R ENTWISTLE, S THOMAS, M HALL",
    "year": 2026,
    "cancelled": false
   },
@@ -370,9 +370,9 @@
        "pos": 2,
        "names": [
         "T MORRIS",
-        "L MORRISS",
+        "L MORRIS",
         "G RALPH",
-        "T TALLING"
+        "T DALLING"
        ],
        "score": "121 PTS"
       }
@@ -438,7 +438,7 @@
      ]
     }
    ],
-   "twos": "T MORRIS, L ANTHONY, S TOBIN, D CLUTTERBUCK, J WILSON, L O'CONNOR X2",
+   "twos": "T MORRIS, L ANTHONY, S TOBIN, D CLUTTERBUCK, J WILSON, L O'CONNELL X2",
    "year": 2026,
    "cancelled": false
   },
@@ -770,7 +770,7 @@
        "pos": 2,
        "names": [
         "P NOONE",
-        "A RADCLIFFE",
+        "A RATCLIFFE",
         "S WALKER",
         "G HARRIES"
        ],
@@ -1037,7 +1037,7 @@
       {
        "pos": 3,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "S WALKER"
        ],
        "score": "42 PTS",
@@ -1199,7 +1199,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "G RALPH"
@@ -1210,7 +1210,7 @@
        "names": [
         "C SUCKLING",
         "D CONOR",
-        "N ATKINS",
+        "N ADKINS",
         "J WILSON"
        ]
       }
@@ -1323,7 +1323,7 @@
       {
        "pos": 1,
        "names": [
-        "J FRERKS"
+        "J FRERIKS"
        ],
        "score": "71"
       },
@@ -1753,13 +1753,13 @@
       {
        "pos": 1,
        "names": [
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ]
       }
      ]
     }
    ],
-   "twos": "F FINAN, D WESSELS X2, PATRICK NOONE X2",
+   "twos": "F FINAN, D WESSELS X2, PADDY NOONE X2",
    "year": 2026,
    "cancelled": false
   },
@@ -2013,7 +2013,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "H HARRIES",
         "S WALKER",
         "COMMITTEE CARD"
@@ -2130,8 +2130,8 @@
       {
        "pos": 2,
        "names": [
-        "S FLEMMING",
-        "S FLEMMING",
+        "S FLEMING",
+        "S FLEMING",
         "J GALLOWAY",
         "I GALLOWAY"
        ],
@@ -2187,7 +2187,7 @@
      ]
     }
    ],
-   "twos": "G FOX, M HALL, S FLEMMING",
+   "twos": "G FOX, M HALL, S FLEMING",
    "year": 2026,
    "cancelled": false
   },
@@ -2228,7 +2228,7 @@
       {
        "pos": 2,
        "names": [
-        "S FLEMMING"
+        "S FLEMING"
        ],
        "score": "41 PTS"
       }
@@ -2288,8 +2288,8 @@
       {
        "pos": 3,
        "names": [
-        "S FLEMMING",
-        "S FLEMMING",
+        "S FLEMING",
+        "S FLEMING",
         "T NOONE",
         "D CLUTTERBUCK"
        ],
@@ -2311,7 +2311,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A BROWN"
@@ -2357,8 +2357,8 @@
        "names": [
         "R SMITH",
         "R SMITH",
-        "R VAN DYKE",
-        "C VAN DYKE"
+        "R VAN DIJK",
+        "C VAN DIJK"
        ],
        "score": "110 PTS"
       },
@@ -2591,7 +2591,7 @@
        "pos": 1,
        "names": [
         "J WILSON",
-        "A DKINS",
+        "N ADKINS",
         "T DALLING",
         "G BROWN"
        ],
@@ -2726,7 +2726,7 @@
      ]
     }
    ],
-   "twos": "D WESSELS, R ENTWHISTLE, A RATCLIFFE, G DOWIE X2, A DE JONGH",
+   "twos": "D WESSELS, R ENTWISTLE, A RATCLIFFE, G DOWIE X2, A DE JONGH",
    "year": 2026,
    "cancelled": false
   },
@@ -2881,7 +2881,7 @@
        "pos": 2,
        "names": [
         "G HARRIES",
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "69 PTS"
       },
@@ -3162,7 +3162,7 @@
        "pos": 1,
        "names": [
         "P COTTERELL",
-        "N TRAINER"
+        "N TRAINOR"
        ],
        "score": "45 PTS",
        "countback": true
@@ -3231,7 +3231,7 @@
      ]
     }
    ],
-   "twos": "I GALLOWAY, M HALL, R WILSON, M ABBOTT, R ENTWHISTLE",
+   "twos": "I GALLOWAY, M HALL, R WILSON, M ABBOTT, R ENTWISTLE",
    "year": 2026,
    "cancelled": false
   },
@@ -3391,7 +3391,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "C SUCKLING"
@@ -3439,7 +3439,7 @@
       {
        "pos": 3,
        "names": [
-        "R DUNSMORE"
+        "R DINSMORE"
        ],
        "score": "33 PTS"
       }
@@ -3644,7 +3644,7 @@
      ]
     }
    ],
-   "twos": "I GALLOWAY, C LUBIN, B HALL, M ESAM, A RADCLIFFE, B DAVIES",
+   "twos": "I GALLOWAY, C LUBIN, B HALL, M ESAM, A RATCLIFFE, B DAVIES",
    "year": 2026,
    "cancelled": false
   },
@@ -3764,7 +3764,7 @@
         "ROD SMITH",
         "REBECCA SMITH",
         "G HARRIES",
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "113 PTS"
       },
@@ -3868,7 +3868,7 @@
       {
        "pos": 3,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "33 PTS"
       }
@@ -3935,7 +3935,7 @@
      ]
     }
    ],
-   "twos": "A RATCLIFFE, R ENTWHISTLE, I GALLOWAY, M ABBOTT",
+   "twos": "A RATCLIFFE, R ENTWISTLE, I GALLOWAY, M ABBOTT",
    "year": 2026,
    "cancelled": false
   },
@@ -4048,7 +4048,7 @@
       {
        "pos": 4,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES"
        ],
        "score": "44 PTS"
@@ -4106,7 +4106,7 @@
       {
        "pos": 6,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "30 PTS"
       }
@@ -4158,7 +4158,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A BROWN"
@@ -4168,7 +4168,7 @@
      ]
     }
    ],
-   "twos": "J BOLLEN, C CRISSOLI, C BRUNNER, MICK BERRY, D CLUTTERBUCK",
+   "twos": "J BOLLEN, C CRISOLLI, C BRUNNER, MICK BERRY, D CLUTTERBUCK",
    "year": 2026,
    "cancelled": false
   },
@@ -4202,7 +4202,7 @@
      ]
     }
    ],
-   "twos": "A BROWN, R ENTWHISTLE, L O'CONNELL, M EDEN",
+   "twos": "A BROWN, R ENTWISTLE, L O'CONNELL, M EDEN",
    "year": 2026,
    "cancelled": false
   },
@@ -4384,8 +4384,8 @@
       {
        "pos": 4,
        "names": [
-        "C CRISSOLI",
-        "C CRISSOLI"
+        "C CRISOLLI",
+        "C CRISOLLI"
        ],
        "score": "60 PTS"
       },
@@ -4400,7 +4400,7 @@
      ]
     }
    ],
-   "twos": "P COTTERELL, I GALLOWAY, M ABBOTT, C CRISSOLI X2",
+   "twos": "P COTTERELL, I GALLOWAY, M ABBOTT, C CRISOLLI X2",
    "year": 2026,
    "cancelled": false
   },
@@ -4504,7 +4504,7 @@
      ]
     }
    ],
-   "twos": "R SMITH, C CRISSOLI, B MURPHY, G TERRY, L SMITH, S MIRREN",
+   "twos": "R SMITH, C CRISOLLI, B MURPHY, G TERRY, L SMITH, S MIRREN",
    "year": 2026,
    "cancelled": false
   },
@@ -4734,7 +4734,7 @@
        "pos": 2,
        "names": [
         "G HARRIES",
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "44 PTS",
        "countback": true
@@ -4882,7 +4882,7 @@
       {
        "pos": 3,
        "names": [
-        "B DAVIS",
+        "B DAVIES",
         "D COCKERTON"
        ],
        "score": "43 PTS"
@@ -4922,7 +4922,7 @@
        "pos": 2,
        "names": [
         "P NOONE",
-        "R HALLDORSON"
+        "R HALLDORSSON"
        ],
        "score": "67 PTS"
       },
@@ -4945,7 +4945,7 @@
      ]
     }
    ],
-   "twos": "M ABBOTT, R HALDORSON, T DALLING",
+   "twos": "M ABBOTT, R HALLDORSSON, T DALLING",
    "year": 2025,
    "cancelled": false
   },
@@ -5004,7 +5004,7 @@
        "pos": 2,
        "names": [
         "B NEWSHAM",
-        "G BESTON",
+        "G BEESTON",
         "R VAN DIJK",
         "B BECK"
        ],
@@ -5112,7 +5112,7 @@
        "pos": 3,
        "names": [
         "G HARRIES",
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "44 PTS",
        "countback": true
@@ -5173,7 +5173,7 @@
        "names": [
         "A BROWN",
         "G HARRIES",
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "S WALKER"
        ],
        "score": "58.4"
@@ -5194,7 +5194,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES"
        ],
        "score": "42 PTS"
@@ -5275,7 +5275,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "36 PTS"
       },
@@ -5325,7 +5325,7 @@
      ]
     }
    ],
-   "twos": "S WALKER, R ENTWHISTLE, B HALL, D CLUTTERBUCK, N TRAINOR X2, G BEATTIE, G DOWIE, T PHILBIN X2",
+   "twos": "S WALKER, R ENTWISTLE, B HALL, D CLUTTERBUCK, N TRAINOR X2, G BEATTIE, G DOWIE, T PHILBIN X2",
    "year": 2025,
    "cancelled": false
   },
@@ -5340,7 +5340,7 @@
        "pos": 1,
        "names": [
         "T DALLING",
-        "MIDGLEY"
+        "A MIDGLEY"
        ],
        "score": "47 PTS",
        "countback": true
@@ -5380,7 +5380,7 @@
        "names": [
         "A BROWN",
         "G HARRIES",
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "S WALKER"
        ],
        "score": "97 PTS"
@@ -5398,8 +5398,8 @@
       {
        "pos": 3,
        "names": [
-        "C DUNSMORE",
-        "R DUNSMORE",
+        "C DINSMORE",
+        "R DINSMORE",
         "G BEATTIE",
         "B MCKERNE"
        ],
@@ -5561,7 +5561,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A BROWN"
@@ -5585,7 +5585,7 @@
       {
        "pos": 1,
        "names": [
-        "R HALDERSSON"
+        "R HALLDORSSON"
        ],
        "score": "65"
       },
@@ -5646,7 +5646,7 @@
      ]
     }
    ],
-   "twos": "M EDEN, R HALDERSSON, M HALL, P MELDRUM",
+   "twos": "M EDEN, R HALLDORSSON, M HALL, P MELDRUM",
    "year": 2025,
    "cancelled": false
   },
@@ -5660,7 +5660,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A BROWN"
@@ -5792,7 +5792,7 @@
      ]
     }
    ],
-   "twos": "A BROWN, B HART, L FLEMMING, B MATTHEWS, P HELM X2, R ENTWHISTLE, D WESSELS X2",
+   "twos": "A BROWN, B HART, L FLEMING, B MATTHEWS, P HELM X2, R ENTWISTLE, D WESSELS X2",
    "year": 2025,
    "cancelled": false
   },
@@ -6264,7 +6264,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "73"
       },
@@ -6323,7 +6323,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES"
        ],
        "score": "47 PTS"
@@ -6463,7 +6463,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A DE JONGH"
@@ -6473,7 +6473,7 @@
      ]
     }
    ],
-   "twos": "R ENTWHISTLE, G HARRIES, A DE JONGH",
+   "twos": "R ENTWISTLE, G HARRIES, A DE JONGH",
    "year": 2025,
    "cancelled": false
   },
@@ -6550,7 +6550,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "38 PTS",
        "countback": true
@@ -6727,7 +6727,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "71"
       }
@@ -6851,7 +6851,7 @@
        "names": [
         "R SMITH",
         "R SMITH",
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES"
        ],
        "score": "102 PTS",
@@ -6860,7 +6860,7 @@
      ]
     }
    ],
-   "twos": "S TOBIN, A WRIGHT, C MAUGHN, R MCCALL",
+   "twos": "S TOBIN, A WRIGHT, C MAUGHAN, R MCCALL",
    "year": 2025,
    "cancelled": false
   },
@@ -6877,7 +6877,7 @@
         "I GALLOWAY",
         "J GALLOWAY",
         "G HARRIES",
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "126 PTS"
       },
@@ -6894,7 +6894,7 @@
      ]
     }
    ],
-   "twos": "R ENTWHISTLE, G DOWIE, R ARMITAGE, M ABBOTT, C MAUGHAN, P MCDONAGH",
+   "twos": "R ENTWISTLE, G DOWIE, R ARMITAGE, M ABBOTT, C MAUGHAN, P MCDONAGH",
    "year": 2025,
    "cancelled": false
   },
@@ -6950,7 +6950,7 @@
       {
        "pos": 3,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "32 PTS"
       }
@@ -6976,7 +6976,7 @@
      ]
     }
    ],
-   "twos": "R ENTWHISTLE, G DOWIE, G RALPH, J WILSON, M ABBOTT, J TERRY",
+   "twos": "R ENTWISTLE, G DOWIE, G RALPH, J WILSON, M ABBOTT, J TERRY",
    "year": 2025,
    "cancelled": false
   },
@@ -7169,8 +7169,8 @@
       {
        "pos": 2,
        "names": [
-        "R DUNSMORE",
-        "C DUNSMORE",
+        "R DINSMORE",
+        "C DINSMORE",
         "D ATHERTON",
         "L O'CONNELL"
        ],
@@ -7180,7 +7180,7 @@
      ]
     }
    ],
-   "twos": "B HALL, I GALLOWAY, R DUNSMORE, R WILSON, P MCKEON",
+   "twos": "B HALL, I GALLOWAY, R DINSMORE, R WILSON, P MCKEON",
    "year": 2025,
    "cancelled": false
   },
@@ -7196,7 +7196,7 @@
        "names": [
         "S DAWSON",
         "M DAWSON",
-        "R DUNSMORE",
+        "R DINSMORE",
         "C DINSMORE"
        ],
        "score": "103 PTS"
@@ -7345,7 +7345,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "38 PTS"
       },
@@ -7359,7 +7359,7 @@
       {
        "pos": 3,
        "names": [
-        "R DUNSMORE"
+        "R DINSMORE"
        ],
        "score": "36 PTS"
       }
@@ -7530,7 +7530,7 @@
      ]
     }
    ],
-   "twos": "R GARDINER, B DAVIES, J GALLOWAY, L MORRIS, T MORRIS, R ENTWHISTLE, J WHITTINGTON X2",
+   "twos": "R GARDINER, B DAVIES, J GALLOWAY, L MORRIS, T MORRIS, R ENTWISTLE, J WHITTINGTON X2",
    "year": 2025,
    "cancelled": false
   },
@@ -7711,7 +7711,7 @@
       {
        "pos": 3,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A BROWN"
@@ -7722,7 +7722,7 @@
      ]
     }
    ],
-   "twos": "R HALLDORSSON, T LEWER, S JUSTER, L MORRISS, P SMITH, J GALLOWAY",
+   "twos": "R HALLDORSSON, T LEWER, S JUSTER, L MORRIS, P SMITH, J GALLOWAY",
    "year": 2025,
    "cancelled": false
   },
@@ -7746,7 +7746,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A BROWN"
@@ -7867,7 +7867,7 @@
       {
        "pos": 3,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "71",
        "countback": true
@@ -8080,7 +8080,7 @@
      ]
     }
    ],
-   "twos": "R WILSON, R ENTWHISTLE, H YOUNG, S MIRREN, T MORRIS, L ANTHONY",
+   "twos": "R WILSON, R ENTWISTLE, H YOUNG, S MIRREN, T MORRIS, L ANTHONY",
    "year": 2025,
    "cancelled": false
   },
@@ -8396,7 +8396,7 @@
       {
        "pos": 2,
        "names": [
-        "R ENTWHISTLE"
+        "R ENTWISTLE"
        ],
        "score": "31 PTS"
       }
@@ -8614,7 +8614,7 @@
      ]
     }
    ],
-   "twos": "A WOOD, A BOWDEN, G DOWIE X2, R ENTWHISTLE, M ABBOTT",
+   "twos": "A WOOD, A BOWDEN, G DOWIE X2, R ENTWISTLE, M ABBOTT",
    "year": 2025,
    "cancelled": false
   },
@@ -8744,7 +8744,7 @@
       {
        "pos": 1,
        "names": [
-        "R ENTWHISTLE",
+        "R ENTWISTLE",
         "G HARRIES",
         "S WALKER",
         "A BROWN"
@@ -8756,8 +8756,8 @@
        "names": [
         "J BOLLEN",
         "M EVANS",
-        "R DUNSMORE",
-        "C DUNSMORE"
+        "R DINSMORE",
+        "C DINSMORE"
        ],
        "score": "110 PTS"
       },
@@ -8808,7 +8808,7 @@
      ]
     }
    ],
-   "twos": "B HART, S WALKER, J BALLEN, L MORRIS, G DOWIE, A TIVEY, B MCKEON, M BERRY, R WILSON",
+   "twos": "B HART, S WALKER, J BOLLEN, L MORRIS, G DOWIE, A TIVEY, B MCKEON, M BERRY, R WILSON",
    "year": 2025,
    "cancelled": false
   },
@@ -8849,7 +8849,7 @@
       {
        "pos": 1,
        "names": [
-        "B MCKEOWN"
+        "B MCKEON"
        ],
        "score": "73"
       },
@@ -9094,7 +9094,7 @@
         "I GALLOWAY",
         "J GALLOWAY",
         "D WESSELS",
-        "A RADCLIFFE"
+        "A RATCLIFFE"
        ],
        "score": "125 PTS"
       },
@@ -9305,7 +9305,7 @@
        "pos": 2,
        "names": [
         "PETER NOONE",
-        "PATRICK NOONE",
+        "PADDY NOONE",
         "I SNADDEN",
         "I BARNES"
        ],
@@ -9324,7 +9324,7 @@
      ]
     }
    ],
-   "twos": "P ANTHONY, I GALLOWAY, W DEAN, J FIELD, D CLUTTERBUCK, T JENNINGS, S TOBIN, MARY BERRY, A DE JONGH, PATRICK NOONE",
+   "twos": "P ANTHONY, I GALLOWAY, W DEAN, J FIELD, D CLUTTERBUCK, T JENNINGS, S TOBIN, MARY BERRY, A DE JONGH, PADDY NOONE",
    "year": 2025,
    "cancelled": false
   },
@@ -9414,7 +9414,7 @@
        "pos": 2,
        "names": [
         "MICK BERRY",
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ],
        "score": "46 PTS",
        "countback": true
@@ -9519,7 +9519,7 @@
         "P MCDONAGH",
         "S THOMAS",
         "PETER NOONE",
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ],
        "score": "122 PTS"
       },
@@ -9582,7 +9582,7 @@
        "pos": 2,
        "names": [
         "PETER NOONE",
-        "PATRICK NOONE",
+        "PADDY NOONE",
         "D CLUTTERBUCK",
         "B HART"
        ],
@@ -9626,7 +9626,7 @@
      ]
     }
    ],
-   "twos": "D WESSELS, PETER NOONE, PATRICK NOONE, C SUCKLING, A DE JONGH, M HALL X2",
+   "twos": "D WESSELS, PETER NOONE, PADDY NOONE, C SUCKLING, A DE JONGH, M HALL X2",
    "year": 2024,
    "cancelled": false
   },
@@ -9886,7 +9886,7 @@
         "S TOBIN",
         "A DE JONGH",
         "PETER NOONE",
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ],
        "score": "106 PTS"
       }
@@ -9969,7 +9969,7 @@
       {
        "pos": 2,
        "names": [
-        "JO DALLING"
+        "J DALLING"
        ],
        "score": "39 PTS"
       },
@@ -9983,7 +9983,7 @@
       {
        "pos": 4,
        "names": [
-        "ALAN MIDGLEY"
+        "A MIDGLEY"
        ],
        "score": "38 PTS"
       },
@@ -9996,11 +9996,11 @@
       }
      ],
      "prizes": [
-      "6TH - 10TH (36-37 PTS) - BEN DAVIES, JONNY FIELD, OLIVER KLATT, TOM DALLING, STEVE WALKER",
-      "11TH - 15TH (34-35 PTS) - GRAHAM HARRIES, IVOR NEWLAND, IAN GALLOWAY, GRAHAM HILL, GILES FOX",
-      "16TH - 20TH (34 PTS) - PETER MCDONAGH, PETER NOONE, PAUL COTTERELL, ANN DE JONGH, PATRICK NOONE",
+      "6TH - 10TH (36-37 PTS) - BEN DAVIES, JONNY FIELD, OLIVER KLATT, T DALLING, STEVE WALKER",
+      "11TH - 15TH (34-35 PTS) - G HARRIES, IVOR NEWLAND, I GALLOWAY, GRAHAM HILL, GILES FOX",
+      "16TH - 20TH (34 PTS) - PETER MCDONAGH, PETER NOONE, P COTTERELL, A DE JONGH, PADDY NOONE",
       "21ST - 25TH (33-34 PTS) - MIKE ABBOTT, BARBARA HALL, KEITH MANN, MIKE EDEN, PAUL MOTT",
-      "26TH - 30TH (32-33 PTS) - RUSS WILSON, CORA VAN DIJK, JANICE GALLOWAY, MICK BERRY, LEWIS HAYCOCK"
+      "26TH - 30TH (32-33 PTS) - R WILSON, CORA VAN DIJK, J GALLOWAY, MICK BERRY, LEWIS HAYCOCK"
      ]
     },
     {
@@ -10409,7 +10409,7 @@
        "pos": 2,
        "names": [
         "I CLARKE",
-        "C NEWSUM"
+        "C NEWSHAM"
        ],
        "score": "40 PTS"
       },
@@ -10438,7 +10438,7 @@
       {
        "pos": 1,
        "names": [
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ],
        "score": "47 PTS"
       },
@@ -10539,7 +10539,7 @@
      ]
     }
    ],
-   "twos": "L ANTHONY, C PADGET, P TOBIN, C NEWSUM, R WILSON, S MIRREN, A WOOD, PATRICK NOONE",
+   "twos": "L ANTHONY, C PADGET, P TOBIN, C NEWSHAM, R WILSON, S MIRREN, A WOOD, PADDY NOONE",
    "year": 2024,
    "cancelled": false
   },
@@ -10659,7 +10659,7 @@
        "names": [
         "R FOX",
         "A DE JONGH",
-        "PATRICK NOONE",
+        "PADDY NOONE",
         "G FOX"
        ],
        "score": "101 PTS"
@@ -10982,7 +10982,7 @@
      ]
     }
    ],
-   "twos": "A BROWN, D WESSELS, J GALLOWAY, S TOBIN, C NEWSUM",
+   "twos": "A BROWN, D WESSELS, J GALLOWAY, S TOBIN, C NEWSHAM",
    "year": 2024,
    "cancelled": false
   },
@@ -11076,7 +11076,7 @@
        "pos": 1,
        "names": [
         "L HAYCOCK",
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ],
        "score": "47 PTS"
       },
@@ -11355,7 +11355,7 @@
        "names": [
         "M HALL",
         "B HALL",
-        "PATRICK NOONE",
+        "PADDY NOONE",
         "COMMITTEE CARD"
        ],
        "score": "109 PTS"
@@ -11500,7 +11500,7 @@
        "names": [
         "S WALKER",
         "C WRIGHTON",
-        "D CONNER",
+        "D CONNOR",
         "COMMITTEE CARD"
        ],
        "score": "118 PTS"
@@ -11611,7 +11611,7 @@
      ]
     }
    ],
-   "twos": "A DE JONGH, S TOBIN, PATRICK NOONE",
+   "twos": "A DE JONGH, S TOBIN, PADDY NOONE",
    "year": 2024,
    "cancelled": false
   },
@@ -11707,7 +11707,7 @@
      ]
     }
    ],
-   "twos": "J RAINEY, G HARRIES, PATRICK NOONE X2, MICK BERRY",
+   "twos": "J RAINEY, G HARRIES, PADDY NOONE X2, MICK BERRY",
    "year": 2024,
    "cancelled": false
   },
@@ -12029,7 +12029,7 @@
        "pos": 3,
        "names": [
         "G DOWIE",
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ],
        "score": "43 PTS"
       },
@@ -12286,7 +12286,7 @@
        "names": [
         "B WOODWORTH",
         "S HODSON",
-        "C NEWSUM",
+        "C NEWSHAM",
         "S WHITTAKER"
        ],
        "score": "116 PTS",
@@ -12317,7 +12317,7 @@
      ]
     }
    ],
-   "twos": "B HART, MICK BERRY, R GARDINER, C NEWSUM, G DOWIE",
+   "twos": "B HART, MICK BERRY, R GARDINER, C NEWSHAM, G DOWIE",
    "year": 2024,
    "cancelled": false
   },
@@ -12532,7 +12532,7 @@
      ]
     }
    ],
-   "twos": "D CLUTTERBUCK, I GALLOWAY, R ENTWISTLE, G HARRIES, L ANTHONY, C NEWSUM, B HALL",
+   "twos": "D CLUTTERBUCK, I GALLOWAY, R ENTWISTLE, G HARRIES, L ANTHONY, C NEWSHAM, B HALL",
    "year": 2024,
    "cancelled": false
   },
@@ -12729,7 +12729,7 @@
       {
        "pos": 3,
        "names": [
-        "GRAHAM HARRIES"
+        "G HARRIES"
        ],
        "score": "33 PTS"
       }
@@ -12761,8 +12761,8 @@
      "placings": [],
      "prizes": [
       "MENS CLUB CHAMPION 2024 - MICHAEL ABBOTT - 155",
-      "LADIES CLUB CHAMPION 2024 - ANN DE JONGH - 164",
-      "SENIOR CLUB CHAMPION 2024 - IAN GALLOWAY - 170"
+      "LADIES CLUB CHAMPION 2024 - A DE JONGH - 164",
+      "SENIOR CLUB CHAMPION 2024 - I GALLOWAY - 170"
      ]
     },
     {
@@ -12770,7 +12770,7 @@
      "placings": [],
      "prizes": [
       "MENS RUNNER-UP - MIKE HALL - 160",
-      "MENS 3RD PLACE - PAUL COTTERELL - 164",
+      "MENS 3RD PLACE - P COTTERELL - 164",
       "MENS 4TH PLACE - PETER MCDONAGH - 168",
       "LADIES RUNNER-UP - SAM TOBIN - 181",
       "BEST VISITOR - DAVE MASON - 174",
@@ -12786,7 +12786,7 @@
      "placings": [],
      "prizes": [
       "MENS BEST GROSS - GRAHAM TERRY - 83",
-      "MENS BEST GROSS 2ND PLACE - RUSS WILSON - 83",
+      "MENS BEST GROSS 2ND PLACE - R WILSON - 83",
       "LADIES BEST GROSS - LOUISE SMITH - 92",
       "MENS BEST NETT - GEORGE BEATTIE - 68 NETT",
       "MENS BEST NETT 2ND PLACE - BRENDAN MURPHY - 68 NETT",
@@ -12799,14 +12799,14 @@
      "prizes": [
       "MENS BEST GROSS - DAVE CLUTTERBUCK - 85",
       "MENS BEST GROSS 2ND PLACE - STEVE WALKER - 86",
-      "LADIES BEST GROSS - JANICE GALLOWAY - 95",
-      "MENS BEST NETT - SCOTT MIRREN - 68 NETT",
+      "LADIES BEST GROSS - J GALLOWAY - 95",
+      "MENS BEST NETT - S MIRREN - 68 NETT",
       "MENS BEST NETT 2ND PLACE - MICK BERRY - 69 NETT",
       "LADIES BEST NETT - MARGARET WALLING - 68 NETT"
      ]
     }
    ],
-   "twos": "P MCDONAGH X3, MICHAEL ABBOTT X2, PETER SMITH, MICK SHROPSHALL, BOB HART, TOM PHILBIN JNR, TERRY JENNINGS, JANE TERRY, PAUL COTTERELL",
+   "twos": "P MCDONAGH X3, MICHAEL ABBOTT X2, PETER SMITH, MICK SHROPSHALL, BOB HART, TOM PHILBIN JNR, TERRY JENNINGS, JANE TERRY, P COTTERELL",
    "year": 2024,
    "cancelled": false
   },
@@ -12873,7 +12873,7 @@
        "pos": 2,
        "names": [
         "P MCDONAGH",
-        "G AMOUR"
+        "G AMOR"
        ],
        "score": "48 PTS"
       },
@@ -13007,7 +13007,7 @@
      ]
     }
    ],
-   "twos": "PATRICK NOONE X2, MARY BERRY, STEVE WALKER",
+   "twos": "PADDY NOONE X2, MARY BERRY, STEVE WALKER",
    "year": 2024,
    "cancelled": false
   },
@@ -13511,7 +13511,7 @@
      ]
     }
    ],
-   "twos": "S CAIRN, D NOONE",
+   "twos": "S CAIRD, D NOONE",
    "year": 2024,
    "cancelled": false
   },
@@ -14049,7 +14049,7 @@
      ]
     }
    ],
-   "twos": "G DOWIE, S FLEMMING",
+   "twos": "G DOWIE, S FLEMING",
    "year": 2024,
    "cancelled": false
   },
@@ -14141,8 +14141,8 @@
        "names": [
         "D WESSELS",
         "R WESSELS",
-        "J ELLIOT",
-        "M ELLIOT"
+        "J ELLIOTT",
+        "M ELLIOTT"
        ],
        "score": "100 PTS"
       },
@@ -14384,7 +14384,7 @@
        "names": [
         "G BEATTIE",
         "G FOX",
-        "R HALDORSSON",
+        "R HALLDORSSON",
         "A DE JONGH"
        ],
        "score": "91 PTS"
@@ -14413,7 +14413,7 @@
       {
        "pos": 2,
        "names": [
-        "R HALDORSSON"
+        "R HALLDORSSON"
        ],
        "score": "73 NETT"
       },
@@ -14493,7 +14493,7 @@
        "names": [
         "C PADGET",
         "J BOLLEN",
-        "R VAN DYKE",
+        "R VAN DIJK",
         "M EVANS"
        ],
        "score": "111 PTS",
@@ -14737,8 +14737,8 @@
       {
        "pos": 1,
        "names": [
-        "C VAN DYKE",
-        "R VAN DYKE",
+        "C VAN DIJK",
+        "R VAN DIJK",
         "S TOBIN",
         "J REID"
        ],
@@ -14792,7 +14792,7 @@
        "pos": 2,
        "names": [
         "A DE JONGH",
-        "R HALDORSSON",
+        "R HALLDORSSON",
         "J BRENNAN",
         "D LEOPOLD"
        ],
@@ -14855,7 +14855,7 @@
      ]
     }
    ],
-   "twos": "D WESSELS, I GALLOWAY, R HALDORSSON, B HART, B WHITTINGTON, G RALPH, S WALKER",
+   "twos": "D WESSELS, I GALLOWAY, R HALLDORSSON, B HART, B WHITTINGTON, G RALPH, S WALKER",
    "year": 2024,
    "cancelled": false
   },
@@ -14895,7 +14895,7 @@
       {
        "pos": 1,
        "names": [
-        "R VAN DYK"
+        "R VAN DIJK"
        ],
        "score": "69 NETT"
       },
@@ -14978,7 +14978,7 @@
       {
        "pos": 1,
        "names": [
-        "R HALDORSSON",
+        "R HALLDORSSON",
         "G FOX",
         "D LEOPOLD",
         "B HART"
@@ -15000,8 +15000,8 @@
        "names": [
         "I CHAMBERLAIN",
         "B MCKEON",
-        "R VAN DYK",
-        "C VAN DYK"
+        "R VAN DIJK",
+        "C VAN DIJK"
        ],
        "score": "88 PTS"
       }
@@ -15056,7 +15056,7 @@
      ]
     }
    ],
-   "twos": "M DAWSON, S DAWSON, A BROWN, S WALKER, R ENTWISTLE, G DOWIE, T DALLING, B NEWSHAM, D CLUTTERBUCK, CLAUDIA CRISOLLI, I PYEER X2",
+   "twos": "M DAWSON, S DAWSON, A BROWN, S WALKER, R ENTWISTLE, G DOWIE, T DALLING, B NEWSHAM, D CLUTTERBUCK, C CRISOLLI, I PYEER X2",
    "notes": [
     "HOLE IN ONE - CONGRATULATIONS I PYEER (11TH HOLE)"
    ],
@@ -15178,8 +15178,8 @@
       {
        "pos": 2,
        "names": [
-        "TOM DALLING",
-        "JO DALLING"
+        "T DALLING",
+        "J DALLING"
        ],
        "score": "47 PTS"
       },
@@ -15212,7 +15212,7 @@
       {
        "pos": 6,
        "names": [
-        "DUANE WESSELS",
+        "D WESSELS",
         "RIE WESSELS"
        ],
        "score": "45 PTS",
@@ -15222,7 +15222,7 @@
        "pos": 7,
        "names": [
         "DAVID MEERS",
-        "PAUL COTTERELL"
+        "P COTTERELL"
        ],
        "score": "45 PTS",
        "countback": true
@@ -15372,7 +15372,7 @@
      ]
     }
    ],
-   "twos": "P MCDONAGH, T JENNINGS, CLAUDIA CRISOLLI X2",
+   "twos": "P MCDONAGH, T JENNINGS, C CRISOLLI X2",
    "year": 2024,
    "cancelled": false
   },
@@ -15648,7 +15648,7 @@
       {
        "pos": 3,
        "names": [
-        "RUSS WILSON",
+        "R WILSON",
         "MICHAEL ABBOTT"
        ],
        "score": "59 PTS"
@@ -15723,7 +15723,7 @@
        "pos": 1,
        "names": [
         "PETER NOONE",
-        "SCOTT MIRREN"
+        "S MIRREN"
        ],
        "score": "74 PTS"
       },
@@ -15738,8 +15738,8 @@
       {
        "pos": 3,
        "names": [
-        "CHRIS WEIGHTON",
-        "JOOST BOLLEN"
+        "C WRIGHTON",
+        "J BOLLEN"
        ],
        "score": "70 PTS"
       },
@@ -15747,7 +15747,7 @@
        "pos": 4,
        "names": [
         "SAM ROBINSON",
-        "ROY DINSMORE"
+        "R DINSMORE"
        ],
        "score": "68 PTS"
       },
@@ -15763,7 +15763,7 @@
       {
        "pos": 6,
        "names": [
-        "ANN DE JONGH",
+        "A DE JONGH",
         "STEVE WALKER"
        ],
        "score": "67 PTS",
@@ -15772,7 +15772,7 @@
      ]
     }
    ],
-   "twos": "J MARCELA X3, C STITFALL, P NOONE, T BORGES, R ENTWISTLE, D WESSELS, C NEWSUM, M HALL, D LEOPOLD, S ROBINSON",
+   "twos": "J MARCELA X3, C STITFALL, P NOONE, T BORGES, R ENTWISTLE, D WESSELS, C NEWSHAM, M HALL, D LEOPOLD, S ROBINSON",
    "year": 2023,
    "cancelled": false
   },
@@ -15794,7 +15794,7 @@
       {
        "pos": 2,
        "names": [
-        "RUSS WILSON"
+        "R WILSON"
        ],
        "score": "39 PTS",
        "countback": true
@@ -15909,7 +15909,7 @@
         "I NEWLAND",
         "C NEWLAND",
         "B WISSLER",
-        "R HALDORSSON"
+        "R HALLDORSSON"
        ],
        "score": "88 PTS",
        "countback": true
@@ -15917,7 +15917,7 @@
      ]
     }
    ],
-   "twos": "C NEWSUM, D WESSELS, A DE JONGH, R WILSON",
+   "twos": "C NEWSHAM, D WESSELS, A DE JONGH, R WILSON",
    "year": 2023,
    "cancelled": false
   },
@@ -15942,7 +15942,7 @@
        "pos": 2,
        "names": [
         "G DOWIE",
-        "R HALDORSSON",
+        "R HALLDORSSON",
         "S MIRREN",
         "J BRENNAN"
        ],
@@ -15977,7 +15977,7 @@
        "names": [
         "S MIRREN",
         "G DOWIE",
-        "R HALDORSSON",
+        "R HALLDORSSON",
         "B WISSLER"
        ]
       }
@@ -16116,8 +16116,8 @@
       {
        "pos": 1,
        "names": [
-        "RICHARD ENTWISTLE",
-        "GRAHAM HARRIES"
+        "R ENTWISTLE",
+        "G HARRIES"
        ],
        "score": "61 PTS"
       },
@@ -16132,7 +16132,7 @@
       {
        "pos": 3,
        "names": [
-        "SCOTT MIRREN",
+        "S MIRREN",
         "TIAGO BORGES"
        ],
        "score": "55 PTS"
@@ -16140,7 +16140,7 @@
       {
        "pos": 4,
        "names": [
-        "JAN FRERIKS",
+        "J FRERIKS",
         "STEVE GAJI"
        ],
        "score": "53 PTS",
@@ -16149,8 +16149,8 @@
       {
        "pos": 5,
        "names": [
-        "IAN GALLOWAY",
-        "JANICE GALLOWAY"
+        "I GALLOWAY",
+        "J GALLOWAY"
        ],
        "score": "53 PTS",
        "countback": true
@@ -16158,7 +16158,7 @@
      ]
     }
    ],
-   "twos": "L O'CONNELL, T JENNINGS, C BRUNNER, R HALDORSSON, J ELLIOTT, P TOBIN",
+   "twos": "L O'CONNELL, T JENNINGS, C BRUNNER, R HALLDORSSON, J ELLIOTT, P TOBIN",
    "year": 2023,
    "cancelled": false
   },
@@ -16259,7 +16259,7 @@
      ]
     }
    ],
-   "twos": "M ABBOTT, R VAN DYK, M EDEN, S TOBIN, C BRUNNER X2, MARY BERRY, R ENTWISTLE, B WOOLNOUGH, B NEWSHAM",
+   "twos": "M ABBOTT, R VAN DIJK, M EDEN, S TOBIN, C BRUNNER X2, MARY BERRY, R ENTWISTLE, B WOOLNOUGH, B NEWSHAM",
    "year": 2023,
    "cancelled": false
   },
@@ -16290,7 +16290,7 @@
        "pos": 3,
        "names": [
         "MICHAEL ABBOTT",
-        "SCOTT MIRREN"
+        "S MIRREN"
        ],
        "score": "44 PTS"
       },
@@ -16307,7 +16307,7 @@
        "pos": 5,
        "names": [
         "PETER NOONE",
-        "PATRICK NOONE"
+        "PADDY NOONE"
        ],
        "score": "43 PTS",
        "countback": true
