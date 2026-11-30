@@ -512,3 +512,47 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .player-results tr.is-win .pr-pos { background: var(--laurel); color: var(--navy); padding: 0.1rem 0.45rem; border-radius: 3px; }
 .pr-score { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .player-partners { margin-top: 1rem; }
+
+/* Season stats */
+.stats-totals { margin-top: 1.5rem; }
+.stats-tabs { margin-bottom: 2rem; }
+.leader-grid { display: grid; gap: 2.5rem; }
+.leader-grid > * { min-width: 0; }
+@media (min-width: 60rem) { .leader-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+.leader-list { list-style: none; margin: 0; padding: 0; }
+.leader-list li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) 2.5rem; gap: 0.75rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+.ld-rank { font-family: var(--head); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ld-name { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ld-bar { display: block; height: 0.4rem; width: var(--w); background: var(--teal); border-radius: 2px; margin-top: 0.25rem; }
+.ld-val { font-family: var(--head); font-weight: 800; font-size: 1.35rem; text-align: right; color: var(--navy); font-variant-numeric: tabular-nums; }
+.leader-list li.is-top .ld-bar { background: var(--laurel); }
+.leader-list li.is-top .ld-rank { color: var(--navy); }
+.rounds-grid { display: grid; gap: 2.5rem; }
+.rounds-grid > * { min-width: 0; }
+@media (min-width: 48rem) { .rounds-grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+.round-list { list-style: none; margin: 0; padding: 0; counter-reset: rd; }
+.round-list li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid rgba(14,34,54,0.12); }
+.rd-val { font-family: var(--head); font-weight: 800; font-size: 1.9rem; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1; }
+.rd-val small { font-size: 0.9rem; font-weight: 600; margin-left: 0.15rem; }
+.round-list li:first-child .rd-val { color: var(--teal-deep, var(--teal)); }
+.rd-name { display: block; font-weight: 600; }
+.rd-where { display: block; color: var(--muted); font-size: 0.95rem; }
+.records-layout { display: grid; gap: 2.5rem; }
+.records-layout > * { min-width: 0; }
+@media (min-width: 60rem) { .records-layout { grid-template-columns: 2fr 1fr; gap: 3.5rem; } }
+.records-note { color: var(--muted); font-size: 1rem; margin-top: -0.25rem; }
+.record-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
+.record-grid li { background: var(--navy); color: #fff; padding: 1.1rem 1.2rem; border-top: 4px solid var(--teal); }
+.rc-label { display: block; color: #CFE3EC; font-size: 0.95rem; }
+.rc-value { display: block; font-family: var(--head); font-weight: 800; font-size: 2.3rem; line-height: 1.15; color: var(--laurel); }
+.rc-who { display: block; font-weight: 600; }
+.rc-when { display: block; color: #CFE3EC; font-size: 0.9rem; }
+.hio { background: var(--sky); padding: 1.5rem; border-left: 4px solid var(--laurel); align-self: start; }
+.hio h2 { font-size: 1.4rem; }
+.hio-list { list-style: none; margin: 0; padding: 0; }
+.hio-list li { display: grid; grid-template-columns: 3.25rem 1fr; gap: 0.75rem; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid rgba(14,34,54,0.12); }
+.hio-hole { font-family: var(--head); font-weight: 800; font-size: 1.15rem; color: var(--navy); background: #fff; border-radius: 50%; width: 3rem; height: 3rem; display: grid; place-items: center; }
+.hio-name { display: block; font-weight: 600; }
+.hio-when { display: block; color: var(--muted); font-size: 0.95rem; }
+.hio-note { font-size: 0.95rem; margin: 1rem 0 0; }
+.leader h2 { font-size: 1.5rem; white-space: nowrap; }

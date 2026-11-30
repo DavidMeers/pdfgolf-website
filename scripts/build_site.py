@@ -69,7 +69,7 @@ def ordinal(n):
 def initials_name(n):
     import re as _re
     w = n.split()
-    out = " ".join([w[0]] + [x.capitalize() if "'" not in x else x[0] + x[1:2] + x[2:].capitalize() for x in w[1:]]) if len(w) > 1 else n.title()
+    out = " ".join([w[0] if len(w[0]) == 1 else w[0].capitalize()] + [x.capitalize() if "'" not in x else x[0] + x[1:2] + x[2:].capitalize() for x in w[1:]]) if len(w) > 1 else n.title()
     return _re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), out)
 
 
@@ -153,6 +153,123 @@ def player_profile(pc, played, honours, club):
             "partners": partners.most_common(4),
             "years": [{"year": y, **by_year[y], "pct": round(100 * by_year[y]["placed"] / maxp)} for y in years],
             "since": dt.date.fromisoformat(first).strftime("%B %Y") if first else None}
+
+
+HOLES_IN_ONE = [
+    {"year": 2026, "date": "2026", "name": "Oliver Klatt", "hole": "?", "source": "captains-chat-the-5th-instalment"},
+    {"year": 2025, "date": "2025", "name": "Malcolm Gower", "hole": "7th", "source": "results"},
+    {"year": 2024, "date": "2024", "name": "N Hudson", "hole": "11th", "source": "results"},
+    {"year": 2024, "date": "2024", "name": "I Pyeer", "hole": "11th", "source": "results"},
+    {"year": 2024, "date": "2024", "name": "Roy Dinsmore", "hole": "5th", "source": "results"},
+    {"year": 2024, "date": "2024", "name": "Janice Galloway", "hole": "5th", "source": "captains-chat-march-april-edition-2024"},
+]
+
+
+def full_name_map(club):
+    """Map 'D WESSELS' to 'Duane Wessels' where the league and committee lists make it unambiguous."""
+    seen = collections.defaultdict(set)
+    rows = club["race_to_budens"]["rows"] + club["top_of_the_twos"]["rows"] + club["committee"]
+    for r in rows:
+        w = r["name"].split()
+        if len(w) >= 2:
+            seen[(w[0][0] + " " + " ".join(w[1:])).upper()].add(r["name"])
+    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+
+
+def pretty(n, namemap):
+    return namemap.get(n.upper(), initials_name(n))
+
+
+def _individuals(played, year=None):
+    import re as _re
+    wins, top3, twos, rounds, comps, people = (collections.Counter(), collections.Counter(), collections.Counter(), [], 0, set())
+    for c in played:
+        if year and c["year"] != year:
+            continue
+        comps += 1
+        for s in c["sections"]:
+            for pl in s["placings"]:
+                for n in pl["names"]:
+                    n = n.upper()
+                    if "COMMITTEE" in n or len(n) < 3:
+                        continue
+                    people.add(n)
+                    if pl["pos"] == 1:
+                        wins[n] += 1
+                    if pl["pos"] <= 3:
+                        top3[n] += 1
+                if len(pl["names"]) == 1:
+                    rounds.append({"name": pl["names"][0].upper(), "score": pl.get("score") or "", "comp": c["name"],
+                                   "date": c["date"], "year": c["year"]})
+        for m in _re.finditer(r"([A-Z]+(?: [A-Z']+)+?)(?: X(\d))?(?=,|\.|$)", (c.get("twos") or "").upper()):
+            n = m.group(1).strip()
+            n = _re.sub(r"^DAY \d+ - ", "", n)
+            twos[n] += int(m.group(2) or 1)
+            people.add(n)
+    return wins, top3, twos, rounds, comps, people
+
+
+def _stab(rounds):
+    import re as _re
+    return [r for r in rounds if _re.match(r"^\d+ PTS$", r["score"]) and int(r["score"].split()[0]) <= 50]
+
+
+def _medal(rounds):
+    import re as _re
+    return [r for r in rounds if "MEDAL" in r["comp"] and _re.match(r"^\d+( NETT)?$", r["score"]) and 55 <= int(r["score"].split()[0]) <= 80]
+
+
+def _fmt_round(r, namemap):
+    d = dt.date.fromisoformat(r["date"])
+    return {"name": pretty(r["name"], namemap), "value": r["score"].split()[0], "comp": nice_title(r["comp"]), "date": d.strftime("%-d %b")}
+
+
+def _board(counter, namemap, n=8):
+    top = counter.most_common(n)
+    mx = top[0][1] if top else 1
+    out, prev, rank = [], None, 0
+    for i, (k, v) in enumerate(top, 1):
+        if v != prev:
+            rank, prev = i, v
+        out.append({"name": pretty(k, namemap), "value": v, "pct": round(100 * v / mx), "rank": rank})
+    return out
+
+
+def season_stats(played, year, namemap):
+    wins, top3, twos, rounds, comps, people = _individuals(played, year)
+    stab = sorted(_stab(rounds), key=lambda r: -int(r["score"].split()[0]))[:5]
+    medal = sorted(_medal(rounds), key=lambda r: int(r["score"].split()[0]))[:5]
+    months = collections.Counter(dt.date.fromisoformat(c["date"]).strftime("%b") for c in played if c["year"] == year)
+    return {"comps": comps, "players": len(people), "twos_total": sum(twos.values()),
+            "wins": _board(wins, namemap), "top3": _board(top3, namemap), "twos": _board(twos, namemap),
+            "stab": [_fmt_round(r, namemap) for r in stab], "medal": [_fmt_round(r, namemap) for r in medal]}
+
+
+def all_time_records(played, namemap):
+    years = sorted({c["year"] for c in played})
+    recs = []
+    best_w = max(((y, *(_individuals(played, y)[0].most_common(1) or [("", 0)])[0]) for y in years), key=lambda t: t[2])
+    recs.append({"label": "Most wins in a season", "value": best_w[2], "who": pretty(best_w[1], namemap), "when": str(best_w[0])})
+    best_t = max(((y, *(_individuals(played, y)[2].most_common(1) or [("", 0)])[0]) for y in years), key=lambda t: t[2])
+    recs.append({"label": "Most twos in a season", "value": best_t[2], "who": pretty(best_t[1], namemap), "when": str(best_t[0])})
+    _, _, _, rounds, _, _ = _individuals(played)
+    st = max(_stab(rounds), key=lambda r: int(r["score"].split()[0]))
+    recs.append({"label": "Best Stableford round", "value": st["score"].split()[0] + " pts", "who": pretty(st["name"], namemap),
+                 "when": f"{nice_title(st['comp'])}, {dt.date.fromisoformat(st['date']).strftime('%-d %b %Y')}"})
+    md = min(_medal(rounds), key=lambda r: int(r["score"].split()[0]))
+    ties = [r for r in _medal(rounds) if r["score"].split()[0] == md["score"].split()[0]]
+    if len(ties) > 1:
+        recs.append({"label": "Lowest medal round", "value": md["score"].split()[0] + " nett",
+                     "who": " and ".join(pretty(r["name"], namemap) for r in ties), "when": "Shared, both in 2026" if all(r["year"] == 2026 for r in ties) else "Shared"})
+        md = None
+    if md: recs.append({"label": "Lowest medal round", "value": md["score"].split()[0] + " nett", "who": pretty(md["name"], namemap),
+                 "when": f"{nice_title(md['comp'])}, {dt.date.fromisoformat(md['date']).strftime('%-d %b %Y')}"}) if md else None
+    w, _, tw, _, _, _ = _individuals(played)
+    k, v = w.most_common(1)[0]
+    recs.append({"label": "Most wins overall", "value": v, "who": pretty(k, namemap), "when": "Since November 2023"})
+    k, v = tw.most_common(1)[0]
+    recs.append({"label": "Most twos overall", "value": v, "who": pretty(k, namemap), "when": "Since November 2023"})
+    return recs
 
 
 def prepare_fixtures(today):
@@ -271,6 +388,17 @@ def main():
         m["date_short"] = f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
     render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club)
     render("membership.html", "membership/", "membership", title="Membership")
+
+    # Season stats and records (prototype, not linked from the menu yet)
+    stats_years = sorted({c["year"] for c in played}, reverse=True)
+    namemap = full_name_map(club)
+    records = all_time_records(played, namemap)
+    for y in stats_years:
+        path = "stats/" if y == stats_years[0] else f"stats/{y}/"
+        render("stats.html", path, "results", title=f"Season stats {y}",
+               description=f"Season stats and club records for {y} at Floresta Parque Golf Club.",
+               year=y, years=stats_years, s=season_stats(played, y, namemap), records=records,
+               holes=[h for h in HOLES_IN_ONE if h["year"] == y] if y != stats_years[0] else HOLES_IN_ONE)
 
     # Player profiles (prototype: only players listed in data/players.json)
     players_cfg = json.load(open(os.path.join(ROOT, "data", "players.json"), encoding="utf-8"))["players"]

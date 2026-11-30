@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% macro leader(title, rows, ic) %}
+<section class="leader">
+  <h2 class="h-icon h-rule">{{ icon(ic) }}{{ title }}</h2>
+  <ol class="leader-list">
+    {% for r in rows %}
+    <li{% if r.rank == 1 %} class="is-top"{% endif %}>
+      <span class="ld-rank">{{ r.rank }}</span>
+      <span class="ld-main"><span class="ld-name">{{ r.name }}</span><span class="ld-bar" style="--w: {{ r.pct }}%"></span></span>
+      <span class="ld-val">{{ r.value }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endmacro %}
+{% macro rounds(title, rows, unit) %}
+<section>
+  <h2 class="h-rule">{{ title }}</h2>
+  <ol class="round-list">
+    {% for r in rows %}
+    <li><span class="rd-val">{{ r.value }}<small>{{ unit }}</small></span><span><span class="rd-name">{{ r.name }}</span><span class="rd-where">{{ r.comp }}, {{ r.date }}</span></span></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endmacro %}
+{% block main %}
+<header class="page-head stats-head">
+  <div class="wrap">
+    <h1>Season stats {{ year }}</h1>
+    <p>Worked out from every result posted this season, so it updates each time a new result goes up.</p>
+    <dl class="player-stats stats-totals">
+      <div><dt>Competitions played</dt><dd>{{ s.comps }}</dd></div>
+      <div><dt>Players in the results</dt><dd>{{ s.players }}</dd></div>
+      <div><dt>Twos recorded</dt><dd>{{ s.twos_total }}</dd></div>
+      <div><dt>Holes in one</dt><dd>{{ holes | selectattr('year', 'equalto', year) | list | length }}</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <nav class="year-tabs stats-tabs" aria-label="Season">
+      {% for y in years %}<a href="{{ root }}stats/{% if y != years[0] %}{{ y }}/{% endif %}"{% if y == year %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}
+    </nav>
+    <div class="leader-grid">
+      {{ leader('Most wins', s.wins, 'trophy') }}
+      {{ leader('Top three finishes', s.top3, 'users') }}
+      {{ leader('Most twos', s.twos, 'flag') }}
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky">
+  <div class="wrap rounds-grid">
+    {{ rounds('Best Stableford rounds', s.stab, ' pts') }}
+    {{ rounds('Best medal rounds', s.medal, ' nett') }}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap records-layout">
+    <div>
+      <h2 class="h-icon h-rule">{{ icon('trophy') }}Club records</h2>
+      <p class="records-note">Across every result on the website, from November 2023.</p>
+      <ul class="record-grid">
+        {% for r in records %}
+        <li><span class="rc-label">{{ r.label }}</span><span class="rc-value">{{ r.value }}</span><span class="rc-who">{{ r.who }}</span><span class="rc-when">{{ r.when }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <aside class="hio">
+      <h2 class="h-icon">{{ icon('flag') }}Hole in one roll</h2>
+      <ol class="hio-list">
+        {% for h in holes %}
+        <li><span class="hio-hole">{{ h.hole if h.hole != "?" else "Ace" }}</span><span><span class="hio-name">{{ h.name }}</span><span class="hio-when">{{ h.year }}{% if h.source != 'results' %}, <a href="{{ root }}news/{{ h.source }}/">from Captain's Chat</a>{% endif %}</span></span></li>
+        {% endfor %}
+      </ol>
+      <p class="hio-note">Had an ace that isn't here? Tell the Captain and we'll add it.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}
