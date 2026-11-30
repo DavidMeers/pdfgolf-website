@@ -108,7 +108,18 @@ def main():
         path = "results" if y == years[0] else f"results/{y}"
         render("results.html", path + "/", "results", title=f"Results {y}", year=y, years=years,
                comps=[c for c in comps if c["year"] == y])
-    print(f"Built {OUT}: home, results for {years}")
+    blurbs = {
+        "fixtures": "The full fixture list for the season, with tees and start details for every competition.",
+        "honours": "The club's honours boards, with trophy winners going back to 1987.",
+        "course": "The course, front nine and back nine videos, the photo gallery and the local rules.",
+        "membership": "Full and associate membership, what's included and how to join.",
+        "news": "Captain's Chat, the club newsletter.",
+        "contact": "Committee contacts, the club email address and how to find us.",
+    }
+    for item in NAV:
+        if item["id"] in blurbs:
+            render("placeholder.html", item["href"], item["id"], title=item["label"], blurb=blurbs[item["id"]])
+    print(f"Built {OUT}: home, results for {years}, placeholders")
 
 
 if __name__ == "__main__":
