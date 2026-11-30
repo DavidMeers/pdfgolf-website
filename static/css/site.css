@@ -556,3 +556,22 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .hio-when { display: block; color: var(--muted); font-size: 0.95rem; }
 .hio-note { font-size: 0.95rem; margin: 1rem 0 0; }
 .leader h2 { font-size: 1.5rem; white-space: nowrap; }
+
+/* Calendar subscribe */
+.cal-panel { background: var(--navy); color: #fff; padding: 1.5rem; margin-bottom: 2rem; border-top: 4px solid var(--teal); scroll-margin-top: 1rem; }
+.cal-panel h2 { font-size: 1.35rem; color: #fff; }
+.cal-panel h2 .icon { color: var(--laurel); }
+.cal-panel p { color: #CFE3EC; font-size: 1rem; }
+.cal-options { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.6rem; }
+.cal-options .button { width: 100%; justify-content: center; background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+.cal-options .button:hover { background: #fff; border-color: #fff; color: var(--navy); text-decoration: none; }
+.cal-download { margin: 0; }
+.cal-download a { color: #fff; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; }
+.cal-download a:hover { color: var(--laurel); }
+.fixture-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.wrap.band { padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 48rem) { .wrap.band { padding-left: 2rem; padding-right: 2rem; } }
+.head-link { margin-top: 1rem !important; }
+.head-link a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 0.25em; display: inline-flex; align-items: center; gap: 0.5rem; }
+.head-link a .icon { color: var(--laurel); }
+.head-link a:hover { color: var(--laurel); }

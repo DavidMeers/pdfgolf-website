@@ -1,9 +1,11 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block main %}
 <div class="page-head">
   <div class="wrap">
     <h1>Fixtures</h1>
     <p>Club competitions are played every Sunday and Wednesday. Visitors are always welcome.</p>
+    <p class="head-link"><a href="#calendar">{{ icon('calendar') }}Add the fixtures to your calendar</a></p>
   </div>
 </div>
 <div class="wrap band split">
@@ -25,6 +27,16 @@
     {% endfor %}
   </div>
   <div>
+    <section class="cal-panel" id="calendar" aria-labelledby="cal-h">
+      <h2 id="cal-h" class="h-icon">{{ icon('calendar') }}Add the fixtures to your calendar</h2>
+      <p>Subscribe once and every Sunday and Wednesday competition, plus next year's events, appears in your phone's calendar. New fixtures show up by themselves.</p>
+      <ul class="cal-options">
+        <li><a class="button" href="{{ cal.webcal }}">iPhone, iPad or Mac</a></li>
+        <li><a class="button" href="{{ cal.google }}">Google Calendar</a></li>
+        <li><a class="button" href="{{ cal.outlook }}">Outlook</a></li>
+      </ul>
+      <p class="cal-download">Or <a href="{{ root }}{{ cal.ics }}" download>download the calendar file</a> to add a one-off copy. It won't update by itself.</p>
+    </section>
     <div class="aside-block">
       <h2>Entering a competition</h2>
       <p>To sign up for any competition, members and visitors should contact the golf reception. Tee colours are shown with each fixture.</p>

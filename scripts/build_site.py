@@ -3,6 +3,7 @@
 import datetime as dt
 import collections
 import json
+from urllib.parse import quote
 import os
 import shutil
 import sys
@@ -272,6 +273,75 @@ def all_time_records(played, namemap):
     return recs
 
 
+def build_prototypes(render, played, club):
+    # Season stats and records (prototype, not linked from the menu yet)
+    stats_years = sorted({c["year"] for c in played}, reverse=True)
+    namemap = full_name_map(club)
+    records = all_time_records(played, namemap)
+    for y in stats_years:
+        path = "stats/" if y == stats_years[0] else f"stats/{y}/"
+        render("stats.html", path, "results", title=f"Season stats {y}",
+               description=f"Season stats and club records for {y} at Floresta Parque Golf Club.",
+               year=y, years=stats_years, s=season_stats(played, y, namemap), records=records,
+               holes=[h for h in HOLES_IN_ONE if h["year"] == y] if y != stats_years[0] else HOLES_IN_ONE)
+
+    # Player profiles (prototype: only players listed in data/players.json)
+    players_cfg = json.load(open(os.path.join(ROOT, "data", "players.json"), encoding="utf-8"))["players"]
+    honours_all = json.load(open(os.path.join(ROOT, "data", "honours.json"), encoding="utf-8"))["trophies"]
+    for pc in players_cfg:
+        render("player.html", f"players/{pc['slug']}/", "results", title=pc["name"],
+               description=f"Club results, honours and season standings for {pc['name']} at Floresta Parque Golf Club.",
+               p=player_profile(pc, played, honours_all, club))
+
+
+def write_calendar(path, fixtures, fx_data, events):
+    """Write an iCalendar feed of club fixtures and next year's events (all-day entries)."""
+    import re as _re
+    def esc(t):
+        return t.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    def fold(line):
+        out, b = [], line.encode("utf-8")
+        while len(b) > 74:
+            cut = 74
+            while (b[cut] & 0xC0) == 0x80:
+                cut -= 1
+            out.append(b[:cut].decode("utf-8")); b = b" " + b[cut:]
+        out.append(b.decode("utf-8"))
+        return "\r\n".join(out)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    where = "Golfe Santo Ant\u00f3nio, Parque da Floresta, Budens, Vila do Bispo, Portugal"
+    items = []
+    for f in fixtures:
+        end = dt.date.fromisoformat(f.get("end", f["date"]))
+        desc = ". ".join(x for x in [f.get("tees_text"), f.get("detail"), fx_data.get("note")] if x)
+        items.append((f["d"], end, "Club competition: " + f["name"], desc))
+    for m in events["months"]:
+        for e in m["items"]:
+            a, b = dt.date.fromisoformat(e["date"]), dt.date.fromisoformat(e.get("end", e["date"]))
+            name = e["name"] + (" (GSA)" if e.get("gsa") else "")
+            desc = ". ".join(x for x in [e.get("detail"), "Run by Golfe Santo Ant\u00f3nio" if e.get("gsa") else None] if x)
+            items.append((a, b, name, desc))
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Floresta Parque Golf Club//Fixtures//EN", "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", "X-WR-CALNAME:Floresta Parque Golf Club", "X-WR-TIMEZONE:Europe/Lisbon",
+             "X-WR-CALDESC:Club competitions and golf events at Parque da Floresta", "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
+             "X-PUBLISHED-TTL:PT12H"]
+    seen = set()
+    for a, b, name, desc in sorted(items):
+        uid = f"{a:%Y%m%d}-{_re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}@pdfgolf.com"
+        if uid in seen:
+            continue
+        seen.add(uid)
+        lines += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{a:%Y%m%d}",
+                  f"DTEND;VALUE=DATE:{b + dt.timedelta(days=1):%Y%m%d}", "SUMMARY:" + esc(name),
+                  "LOCATION:" + esc(where), "TRANSP:TRANSPARENT"]
+        if desc:
+            lines.append("DESCRIPTION:" + esc(desc))
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write("\r\n".join(fold(l) for l in lines) + "\r\n")
+
+
 def prepare_fixtures(today):
     data = json.load(open(os.path.join(ROOT, "data", "fixtures.json"), encoding="utf-8"))
     out = []
@@ -356,7 +426,13 @@ def main():
             a = dt.date.fromisoformat(e["date"])
             b = dt.date.fromisoformat(e.get("end", e["date"]))
             e["when"] = f"{a.strftime('%a')} {a.day}" if a == b else f"{a.strftime('%a')} {a.day} to {b.strftime('%a')} {b.day}"
-    render("fixtures.html", "fixtures/", "fixtures", title="Fixtures", months=months, events=events)
+    site_url = os.environ.get("SITE_URL", "https://davidmeers.github.io/pdfgolf-website/").rstrip("/") + "/"
+    write_calendar(os.path.join(OUT, "fixtures.ics"), fixtures, fx_data, events)
+    ics_url = site_url + "fixtures.ics"
+    cal = {"ics": "fixtures.ics", "webcal": "webcal://" + ics_url.split("://", 1)[1],
+           "google": "https://calendar.google.com/calendar/render?cid=" + quote("webcal://" + ics_url.split("://", 1)[1], safe=""),
+           "outlook": "https://outlook.live.com/calendar/0/addfromweb?url=" + quote(ics_url, safe="") + "&name=" + quote("Floresta Parque Golf Club")}
+    render("fixtures.html", "fixtures/", "fixtures", title="Fixtures", months=months, events=events, cal=cal)
 
     # Honours
     import re as _re
@@ -388,25 +464,8 @@ def main():
         m["date_short"] = f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
     render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club)
     render("membership.html", "membership/", "membership", title="Membership")
-
-    # Season stats and records (prototype, not linked from the menu yet)
-    stats_years = sorted({c["year"] for c in played}, reverse=True)
-    namemap = full_name_map(club)
-    records = all_time_records(played, namemap)
-    for y in stats_years:
-        path = "stats/" if y == stats_years[0] else f"stats/{y}/"
-        render("stats.html", path, "results", title=f"Season stats {y}",
-               description=f"Season stats and club records for {y} at Floresta Parque Golf Club.",
-               year=y, years=stats_years, s=season_stats(played, y, namemap), records=records,
-               holes=[h for h in HOLES_IN_ONE if h["year"] == y] if y != stats_years[0] else HOLES_IN_ONE)
-
-    # Player profiles (prototype: only players listed in data/players.json)
-    players_cfg = json.load(open(os.path.join(ROOT, "data", "players.json"), encoding="utf-8"))["players"]
-    honours_all = json.load(open(os.path.join(ROOT, "data", "honours.json"), encoding="utf-8"))["trophies"]
-    for pc in players_cfg:
-        render("player.html", f"players/{pc['slug']}/", "results", title=pc["name"],
-               description=f"Club results, honours and season standings for {pc['name']} at Floresta Parque Golf Club.",
-               p=player_profile(pc, played, honours_all, club))
+    if os.environ.get("PROTOTYPES"):
+        build_prototypes(render, played, club)
     render("contact.html", "contact/", "contact", title="Contact", club=club)
     secretary = next(c for c in club["committee"] if c["role"] == "Handicaps")
     render("handicaps.html", "handicaps/", "handicaps", title="Handicaps", secretary=secretary)
