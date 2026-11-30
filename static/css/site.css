@@ -468,3 +468,5 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .button { max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
 .committee td a { overflow-wrap: anywhere; }
 .prose h4 { font-size: 1.25rem; }
+.prose h4 { font-size: 1.45rem; }
+.prose h3 { font-size: 1.85rem; }
