@@ -121,7 +121,13 @@ def main():
         if not months or months[-1][0] != m:
             months.append((m, []))
         months[-1][1].append(f)
-    render("fixtures.html", "fixtures/", "fixtures", title="Fixtures", months=months)
+    events = json.load(open(os.path.join(ROOT, "data", "events.json"), encoding="utf-8"))
+    for m in events["months"]:
+        for e in m["items"]:
+            a = dt.date.fromisoformat(e["date"])
+            b = dt.date.fromisoformat(e.get("end", e["date"]))
+            e["when"] = f"{a.strftime('%a')} {a.day}" if a == b else f"{a.strftime('%a')} {a.day} to {b.strftime('%a')} {b.day}"
+    render("fixtures.html", "fixtures/", "fixtures", title="Fixtures", months=months, events=events)
 
     # Honours
     import re as _re

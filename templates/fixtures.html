@@ -30,9 +30,34 @@
       <p>To sign up for any competition, members and visitors should contact the golf reception. Tee colours are shown with each fixture.</p>
       <p><a class="button" href="{{ root }}contact/">Contact details</a></p>
     </div>
-    <h2 class="poster-heading">2026 golf events</h2>
-    <p>The dates for the diary for the club's main events this year.</p>
-    <a href="{{ root }}static/img/club/events-2026.jpg"><img class="poster" src="{{ root }}static/img/club/events-2026.jpg" alt="Poster listing the 2026 golf events at Parque da Floresta" width="694" height="988" loading="lazy"></a>
+    <p class="poster-heading"><a class="link-arrow" href="#events-{{ events.year }}">See the {{ events.year }} golf events</a></p>
   </div>
 </div>
+
+<section class="band band-sky" id="events-{{ events.year }}">
+  <div class="wrap split">
+    <div>
+      <h2>{{ events.year }} golf events</h2>
+      <p>The dates for the diary for next year's main events. Events marked GSA are run by Golfe Santo António.</p>
+      {% for m in events.months %}
+      <h3 class="month-heading">{{ m.month }}</h3>
+      <ul class="event-list">
+        {% for e in m['items'] %}
+        <li class="event{% if e.maintenance %} is-maintenance{% endif %}">
+          <span class="event-date">{{ e.when }}</span>
+          <span class="event-body">
+            <span class="event-name">{{ e.name }}{% if e.gsa %} <abbr class="tag" title="Run by Golfe Santo António">GSA</abbr>{% endif %}{% if e.maintenance %} <span class="tag tag-warn">Course maintenance</span>{% endif %}</span>
+            {% if e.detail %}<span class="event-detail">{{ e.detail }}</span>{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+    <div>
+      <a class="poster-link" href="{{ root }}static/img/club/events-{{ events.year }}.jpg"><img class="poster" src="{{ root }}static/img/club/events-{{ events.year }}.jpg" alt="Santo António {{ events.year }} golf events poster" width="1131" height="1600" loading="lazy"></a>
+      <p class="small">Tap the poster to open it full size.</p>
+    </div>
+  </div>
+</section>
 {% endblock %}

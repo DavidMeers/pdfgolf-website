@@ -1,0 +1,37 @@
+{
+ "year": 2027,
+ "note": "Santo António Villas, Golf & Spa golf events for 2027. GSA events are run by Golfe Santo António.",
+ "months": [
+  {"month": "January", "items": [
+   {"date": "2027-01-09", "name": "Captain's Changeover", "detail": "Tee times 09:00 to 13:00"}]},
+  {"month": "March", "items": [
+   {"date": "2027-03-21", "name": "Ralph Griffin Trophy", "detail": "Tee times 10:00 to 13:00"},
+   {"date": "2027-03-26", "end": "2027-03-29", "name": "Easter Festival", "gsa": true}]},
+  {"month": "April", "items": [
+   {"date": "2027-04-25", "name": "Taça da Liberdade", "detail": "Shotgun start 09:00"},
+   {"date": "2027-04-28", "name": "Captain vs Vice Captain", "detail": "Tee times 10:00 to 13:00"}]},
+  {"month": "May", "items": [
+   {"date": "2027-05-06", "end": "2027-05-07", "name": "Front 9 closed for maintenance", "detail": "Tee start from the back 9 only, playing holes 10 to 18", "maintenance": true},
+   {"date": "2027-05-13", "end": "2027-05-14", "name": "Back 9 closed for maintenance", "detail": "Tee start from the front 9 only, playing holes 1 to 9", "maintenance": true},
+   {"date": "2027-05-21", "name": "Past Captains", "detail": "Shotgun start 09:30"}]},
+  {"month": "June", "items": [
+   {"date": "2027-06-05", "end": "2027-06-06", "name": "Club Championship", "detail": "Tee times 10:00 to 13:00"},
+   {"date": "2027-06-20", "name": "Members Day", "detail": "Tee times 10:00 to 13:00"}]},
+  {"month": "July", "items": [
+   {"date": "2027-07-03", "name": "Ladies Golf Day", "gsa": true}]},
+  {"month": "August", "items": [
+   {"date": "2027-08-08", "name": "XI Pepe Gancedo Trophy", "detail": "Shotgun start 09:00"},
+   {"date": "2027-08-12", "end": "2027-08-13", "name": "Front 9 closed for maintenance", "detail": "Tee start from the back 9 only, playing holes 10 to 18", "maintenance": true},
+   {"date": "2027-08-19", "end": "2027-08-20", "name": "Back 9 closed for maintenance", "detail": "Tee start from the front 9 only, playing holes 1 to 9", "maintenance": true}]},
+  {"month": "September", "items": [
+   {"date": "2027-09-11", "name": "Captain's Day", "detail": "Tee times 09:00 to 13:00"},
+   {"date": "2027-09-17", "end": "2027-09-22", "name": "Autumn Festival", "gsa": true}]},
+  {"month": "October", "items": [
+   {"date": "2027-10-16", "end": "2027-10-17", "name": "Rie Wessels Memorial Trophy", "detail": "Tee times 10:00 to 13:00"}]},
+  {"month": "December", "items": [
+   {"date": "2027-12-05", "name": "Christmas Advent Hamper", "detail": "Shotgun start 09:30"},
+   {"date": "2027-12-06", "name": "Am Am", "detail": "Tee times 09:30 to 13:00", "gsa": true},
+   {"date": "2027-12-07", "name": "Yellow Ball", "detail": "Tee times 09:30 to 13:00", "gsa": true},
+   {"date": "2027-12-08", "name": "Sagittarius Trophy", "detail": "Shotgun start 09:30"}]}
+ ]
+}

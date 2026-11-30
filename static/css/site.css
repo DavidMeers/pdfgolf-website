@@ -356,3 +356,16 @@ h1 { font-weight: 800; }
   .eyebrow { letter-spacing: 0.18em; font-size: 0.75rem !important; }
   .eyebrow::after { width: 2.5rem; }
 }
+
+/* Events list */
+.event-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.event { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(14,34,54,0.12); }
+.event-date { font-family: var(--cond); font-weight: 600; font-size: 1.15rem; color: var(--navy); white-space: nowrap; }
+.event-name { font-weight: 600; }
+.event-detail { display: block; color: var(--muted); font-size: 1rem; }
+.event.is-maintenance .event-name { font-weight: 500; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 600; text-decoration: none; background: var(--teal); color: #fff; border-radius: 3px; padding: 0.05rem 0.4rem; vertical-align: 0.15em; margin-left: 0.25rem; }
+.tag-warn { background: var(--laurel); color: var(--navy); }
+.band-sky .month-heading { margin-top: 1.5rem; font-size: 1.2rem; }
+@media (min-width: 52rem) { .poster-link { position: sticky; top: 1rem; display: block; } }
+@media (max-width: 30rem) { .event { grid-template-columns: 1fr; gap: 0.1rem; } }
