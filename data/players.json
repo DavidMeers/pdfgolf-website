@@ -1,0 +1,9 @@
+{
+  "players": [
+    {"key": "D WESSELS", "name": "Duane Wessels", "slug": "duane-wessels",
+     "honours": ["D. WESSELS", "D. Wessels"], "league_name": "Duane Wessels"},
+    {"key": "S TOBIN", "name": "Sam Tobin", "slug": "sam-tobin",
+     "honours": ["S. TOBIN", "S. Tobin", "SAMANTHA TOBIN"], "league_name": "Sam Tobin",
+     "committee_name": "Samantha Tobin"}
+  ]
+}

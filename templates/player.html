@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block main %}
+<header class="page-head player-head">
+  <div class="wrap">
+    <p class="post-crumb"><a href="{{ root }}results/">Results</a></p>
+    <h1>{{ p.name }}</h1>
+    {% if p.role %}<p class="player-role">{{ p.role }}</p>{% endif %}
+    <dl class="player-stats">
+      <div><dt>Wins</dt><dd>{{ p.wins }}</dd></div>
+      <div><dt>Top three finishes</dt><dd>{{ p.top3 }}</dd></div>
+      <div><dt>Twos</dt><dd>{{ p.twos }}</dd></div>
+      <div><dt>Times in the results</dt><dd>{{ p.placed }}</dd></div>
+    </dl>
+    <p class="player-since">From club results posted since {{ p.since }}</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap player-grid">
+    <div>
+      <h2 class="h-icon h-rule">{{ icon('trophy') }}Honours</h2>
+      {% if p.honours %}
+      <ol class="player-honours">
+        {% for h in p.honours %}
+        <li><span class="ph-year">{{ h.year }}</span><span class="ph-body"><span class="ph-trophy">{{ h.trophy }}</span>{% if h.with %}<span class="ph-with">with {{ h.with }}</span>{% endif %}</span></li>
+        {% endfor %}
+      </ol>
+      {% else %}<p>No names on the honours boards yet.</p>{% endif %}
+    </div>
+    <div class="player-side">
+      {% if p.leagues %}
+      <h2 class="h-icon h-rule">{{ icon('flag') }}2026 season</h2>
+      <ul class="player-leagues">
+        {% for l in p.leagues %}
+        <li><span class="pl-pos">{{ l.pos }}</span><span><span class="pl-name">{{ l.label }}</span><span class="pl-note">{% if l.value != '-' %}{{ l.value }} {{ l.unit }}, {% endif %}as of {{ l.as_of }}</span></span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if p.best %}
+      <h2 class="h-rule player-sub">Best rounds</h2>
+      <ul class="player-best">
+        {% for b in p.best %}
+        <li><span class="pb-label">{{ b.label }}</span><span class="pb-value">{{ b.value }} <small>{{ b.unit }}</small></span><span class="pb-where">{{ b.where }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <h2 class="h-rule player-sub">Year by year</h2>
+      <table class="player-years">
+        <thead><tr><th scope="col">Year</th><th scope="col">In the results</th><th scope="col">Wins</th><th scope="col">Twos</th></tr></thead>
+        <tbody>
+          {% for y in p.years %}
+          <tr><th scope="row">{{ y.year }}</th><td><span class="py-bar" style="--w: {{ y.pct }}%"></span>{{ y.placed }}</td><td>{{ y.wins }}</td><td>{{ y.twos }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky">
+  <div class="wrap">
+    <h2 class="h-icon h-rule">{{ icon('calendar') }}Recent results</h2>
+    <div class="table-scroll">
+      <table class="winners player-results">
+        <thead><tr><th scope="col">Date</th><th scope="col">Competition</th><th scope="col">Finish</th><th scope="col">Playing with</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          {% for r in p.recent %}
+          <tr{% if r.pos == 1 %} class="is-win"{% endif %}>
+            <td class="yr">{{ r.date_short }}</td>
+            <td>{{ r.comp }}{% if r.section %}<span class="pr-section">{{ r.section }}</span>{% endif %}</td>
+            <td><span class="pr-pos">{{ r.pos_text }}</span></td>
+            <td>{{ r.with or 'Individual' }}</td>
+            <td class="pr-score">{{ r.score }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if p.partners %}
+    <p class="player-partners"><strong>Most frequent partners:</strong> {% for n, c in p.partners %}{{ n }} ({{ c }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

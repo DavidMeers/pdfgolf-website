@@ -470,3 +470,45 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .prose h4 { font-size: 1.25rem; }
 .prose h4 { font-size: 1.45rem; }
 .prose h3 { font-size: 1.85rem; }
+
+/* Player profiles */
+.player-head { padding-bottom: 2.5rem; }
+.player-head h1 { margin-bottom: 0.2em; }
+.player-role { display: inline-block; background: var(--teal-deep); color: #fff !important; font-family: var(--head); font-weight: 700; font-size: 0.95rem; padding: 0.3rem 0.75rem; border-radius: 3px; margin: 0 0 1.75rem !important; }
+.player-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0 0 1rem; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.18); max-width: 52rem; }
+@media (min-width: 40rem) { .player-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.player-stats > div { background: var(--navy); padding: 1rem 1.25rem; }
+.player-stats dt { color: #CFE3EC; font-size: 0.95rem; }
+.player-stats dd { margin: 0; font-family: var(--head); font-weight: 800; font-size: 2.6rem; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+.player-stats > div:first-child dd { color: var(--laurel); }
+.player-since { font-size: 0.95rem; }
+.player-grid { display: grid; gap: 2.5rem; }
+.player-grid > * { min-width: 0; }
+@media (min-width: 56rem) { .player-grid { grid-template-columns: 1.15fr 1fr; gap: 3.5rem; } }
+.player-honours { list-style: none; margin: 0; padding: 0; }
+.player-honours li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+.ph-year { font-family: var(--head); font-weight: 700; color: var(--teal-deep, var(--teal)); font-variant-numeric: tabular-nums; }
+.ph-trophy { display: block; font-weight: 600; }
+.ph-with { display: block; color: var(--muted); font-size: 1rem; }
+.player-sub { font-size: 1.3rem !important; margin-top: 2rem; }
+.player-side > h2:first-child { margin-top: 0; }
+.player-leagues, .player-best { list-style: none; margin: 0; padding: 0; }
+.player-leagues li { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+.pl-pos { font-family: var(--head); font-weight: 800; font-size: 1.8rem; color: var(--navy); }
+.pl-name { display: block; font-weight: 600; }
+.pl-note, .pb-where { display: block; color: var(--muted); font-size: 0.95rem; }
+.player-best { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.player-best li { background: var(--sky); padding: 0.9rem 1rem; border-left: 4px solid var(--teal); }
+.pb-label { display: block; font-size: 0.95rem; color: var(--muted); }
+.pb-value { display: block; font-family: var(--head); font-weight: 800; font-size: 2rem; line-height: 1.15; color: var(--navy); }
+.pb-value small { font-size: 1rem; font-weight: 600; }
+.player-years { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.player-years th, .player-years td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); }
+.player-years thead th { font-weight: 600; color: var(--muted); font-size: 0.9rem; }
+.player-years td:nth-child(2) { width: 50%; }
+.py-bar { display: inline-block; vertical-align: middle; height: 0.7rem; width: calc(var(--w) * 0.7); background: var(--teal); margin-right: 0.5rem; border-radius: 2px; }
+.player-results .pr-section { display: block; color: var(--muted); font-size: 0.9rem; }
+.pr-pos { font-weight: 700; }
+.player-results tr.is-win .pr-pos { background: var(--laurel); color: var(--navy); padding: 0.1rem 0.45rem; border-radius: 3px; }
+.pr-score { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.player-partners { margin-top: 1rem; }

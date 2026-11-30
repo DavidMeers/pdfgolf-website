@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the static site into public/ from templates/, data/ and static/."""
 import datetime as dt
+import collections
 import json
 import os
 import shutil
@@ -59,6 +60,99 @@ def prepare_results():
         names += [pz for s in c["sections"] for pz in s.get("prizes", [])]
         c["search"] = " ".join(names + [c.get("twos", "")]).upper()
     return comps
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def initials_name(n):
+    import re as _re
+    w = n.split()
+    out = " ".join([w[0]] + [x.capitalize() if "'" not in x else x[0] + x[1:2] + x[2:].capitalize() for x in w[1:]]) if len(w) > 1 else n.title()
+    return _re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), out)
+
+
+def _unused_initials_name(n):
+    w = n.split()
+    return " ".join([w[0]] + [x.capitalize() if "'" not in x else x[0] + x[1:2] + x[2:].capitalize() for x in w[1:]]) if len(w) > 1 else n.title()
+
+
+def player_profile(pc, played, honours, club):
+    import re as _re
+    key = pc["key"]
+    rows, twos, prizes = [], 0, []
+    partners = collections.Counter()
+    by_year = collections.defaultdict(lambda: {"placed": 0, "wins": 0, "twos": 0})
+    for c in played:
+        y = c["year"]
+        for s in c["sections"]:
+            for pl in s["placings"]:
+                names = [n.upper() for n in pl["names"]]
+                if key not in names:
+                    continue
+                others = [initials_name(n) for n in pl["names"] if n.upper() != key and "COMMITTEE" not in n.upper()]
+                partners.update(others)
+                rows.append({"date": c["date"], "date_short": dt.date.fromisoformat(c["date"]).strftime("%-d %b %Y"),
+                             "comp": nice_title(c["name"]), "section": s["title_display"], "pos": pl["pos"],
+                             "pos_text": ordinal(pl["pos"]), "with": ", ".join(others), "score": (pl.get("score") or "").replace(" PTS", " pts").replace(" NETT", " nett"),
+                             "single": len(pl["names"]) == 1, "raw_score": pl.get("score") or "", "comp_raw": c["name"],
+                             "section_raw": s["title"] or ""})
+                by_year[y]["placed"] += 1
+                by_year[y]["wins"] += pl["pos"] == 1
+            for z in s.get("prizes", []):
+                if key in z.upper():
+                    prizes.append({"year": y, "text": z})
+        for m in _re.finditer(_re.escape(key) + r"(?: X(\d))?", (c.get("twos") or "").upper()):
+            n = int(m.group(1) or 1)
+            twos += n
+            by_year[y]["twos"] += n
+    # Best rounds from individual results
+    stab = [r for r in rows if r["single"] and "PTS" in r["raw_score"] and int(r["raw_score"].split()[0]) <= 50]
+    medal = [r for r in rows if r["single"] and "MEDAL" in r["comp_raw"] and _re.match(r"^\d+( NETT)?$", r["raw_score"])]
+    best = []
+    if stab:
+        b = max(stab, key=lambda r: int(r["raw_score"].split()[0]))
+        best.append({"label": "Best Stableford", "value": b["raw_score"].split()[0], "unit": "pts", "where": f"{b['comp']}, {b['date_short']}"})
+    if medal:
+        b = min(medal, key=lambda r: int(r["raw_score"].split()[0]))
+        best.append({"label": "Best medal round", "value": b["raw_score"].split()[0], "unit": "nett", "where": f"{b['comp']}, {b['date_short']}"})
+    # Honours board entries
+    hon = []
+    for t in honours:
+        for e in t["entries"]:
+            for col, val in e.items():
+                if col == "year" or not isinstance(val, str):
+                    continue
+                if any(h in val for h in pc["honours"]):
+                    names = [initials_name(x.strip().replace(".", "")) for x in _re.split(r",|&", val)]
+                    mine = [n for n in names if n.upper().replace(".", "") not in {h.upper().replace(".", "") for h in pc["honours"]}]
+                    label = {"CLUB CAPTAINS": "Club Captain", "CAPTAINS DAY": "Captain's Day"}.get(t["trophy"], nice_title(t["trophy"]))
+                    if col not in ("Winners", "Name"):
+                        label += {"Mens": " (men)", "Ladies": " (ladies)"}.get(col, f" ({col.lower()})")
+                    hon.append({"year": e["year"], "trophy": label, "with": ", ".join(mine)})
+    for pz in prizes:
+        txt = pz["text"].upper()
+        if "CHAMPION" in txt and "RUNNER" not in txt:
+            hon.append({"year": str(pz["year"]), "trophy": "Ladies Club Champion" if "LADIES" in txt else "Club Champion", "with": ""})
+    hon.sort(key=lambda h: h["year"], reverse=True)
+    role = next((m["role"] for m in club["committee"] if m["name"] in (pc["name"], pc.get("committee_name"))), None)
+    leagues = []
+    for k, label in (("race_to_budens", "Race to Budens"), ("top_of_the_twos", "Top of the Twos")):
+        lg = club.get(k, {})
+        r = next((r for r in lg.get("rows", []) if r["name"] == pc.get("league_name")), None)
+        if r:
+            leagues.append({"label": label, "pos": ordinal(r["pos"]), "value": r["value"], "as_of": lg.get("as_of"),
+                            "unit": "points" if k == "top_of_the_twos" else "points behind the leader"})
+    years = sorted(by_year, reverse=True)
+    maxp = max([by_year[y]["placed"] for y in years] or [1])
+    first = min(r["date"] for r in rows) if rows else None
+    return {"name": pc["name"], "role": role, "rows": rows, "recent": rows[:12], "twos": twos,
+            "placed": len(rows), "wins": sum(r["pos"] == 1 for r in rows), "top3": sum(r["pos"] <= 3 for r in rows),
+            "best": best, "honours": hon, "leagues": leagues,
+            "partners": partners.most_common(4),
+            "years": [{"year": y, **by_year[y], "pct": round(100 * by_year[y]["placed"] / maxp)} for y in years],
+            "since": dt.date.fromisoformat(first).strftime("%B %Y") if first else None}
 
 
 def prepare_fixtures(today):
@@ -177,6 +271,14 @@ def main():
         m["date_short"] = f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
     render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club)
     render("membership.html", "membership/", "membership", title="Membership")
+
+    # Player profiles (prototype: only players listed in data/players.json)
+    players_cfg = json.load(open(os.path.join(ROOT, "data", "players.json"), encoding="utf-8"))["players"]
+    honours_all = json.load(open(os.path.join(ROOT, "data", "honours.json"), encoding="utf-8"))["trophies"]
+    for pc in players_cfg:
+        render("player.html", f"players/{pc['slug']}/", "results", title=pc["name"],
+               description=f"Club results, honours and season standings for {pc['name']} at Floresta Parque Golf Club.",
+               p=player_profile(pc, played, honours_all, club))
     render("contact.html", "contact/", "contact", title="Contact", club=club)
     secretary = next(c for c in club["committee"] if c["role"] == "Handicaps")
     render("handicaps.html", "handicaps/", "handicaps", title="Handicaps", secretary=secretary)
