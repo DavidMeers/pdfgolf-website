@@ -429,7 +429,7 @@ def main():
     site_url = os.environ.get("SITE_URL", "https://davidmeers.github.io/pdfgolf-website/").rstrip("/") + "/"
     write_calendar(os.path.join(OUT, "fixtures.ics"), fixtures, fx_data, events)
     ics_url = site_url + "fixtures.ics"
-    cal = {"ics": "fixtures.ics", "webcal": "webcal://" + ics_url.split("://", 1)[1],
+    cal = {"ics": ics_url if os.environ.get("PREVIEW") else None, "webcal": "webcal://" + ics_url.split("://", 1)[1],
            "google": "https://calendar.google.com/calendar/render?cid=" + quote("webcal://" + ics_url.split("://", 1)[1], safe=""),
            "outlook": "https://outlook.live.com/calendar/0/addfromweb?url=" + quote(ics_url, safe="") + "&name=" + quote("Floresta Parque Golf Club")}
     render("fixtures.html", "fixtures/", "fixtures", title="Fixtures", months=months, events=events, cal=cal)

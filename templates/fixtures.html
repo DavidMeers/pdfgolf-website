@@ -35,7 +35,7 @@
         <li><a class="button" href="{{ cal.google }}">Google Calendar</a></li>
         <li><a class="button" href="{{ cal.outlook }}">Outlook</a></li>
       </ul>
-      <p class="cal-download">Or <a href="{{ root }}{{ cal.ics }}" download>download the calendar file</a> to add a one-off copy. It won't update by itself.</p>
+      <p class="cal-download">Or <a href="{{ cal.ics or (root ~ 'fixtures.ics') }}" download>download the calendar file</a> to add a one-off copy. It won't update by itself.</p>
     </section>
     <div class="aside-block">
       <h2>Entering a competition</h2>
