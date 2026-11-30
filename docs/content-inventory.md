@@ -19,6 +19,9 @@ Unused store/cart pages: drop.
 - Captains Chat: blog listing.
 - Qualifier Results: "Coming soon" (empty, drop).
 
+## Videos
+- Front 9 (Holes 1-9): https://youtu.be/r4n-mDnz4p4
+- Back 9 (Holes 10-18): https://youtu.be/wOyNGwxd460
+
 ## Open items
-- Course videos (Front 9, Back 9) are Wix-hosted players; source files to retrieve (YouTube?).
 - Membership page quotes 2024 rates; confirm with committee.
