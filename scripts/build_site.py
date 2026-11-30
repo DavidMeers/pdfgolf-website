@@ -90,7 +90,9 @@ def main():
     def render(template, path, page_id, **ctx):
         depth = path.count("/")
         root = "../" * depth
-        html = env.get_template(template).render(root=root, nav=NAV, page_id=page_id, build_id=build_id, **ctx)
+        site_url = os.environ.get("SITE_URL", "https://davidmeers.github.io/pdfgolf-website/").rstrip("/") + "/"
+        html = env.get_template(template).render(root=root, nav=NAV, page_id=page_id, build_id=build_id,
+                                                 site_url=site_url, page_path=path, **ctx)
         if os.environ.get("PREVIEW"):
             import re
             html = re.sub(r'href="((?:\.\./)*)([a-z0-9/-]*/)?"', lambda m: f'href="{m.group(1)}{m.group(2) or ""}index.html"', html)

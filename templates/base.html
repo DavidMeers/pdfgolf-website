@@ -6,6 +6,20 @@
 <title>{% if title %}{{ title }} | {% endif %}Floresta Parque Golf Club</title>
 <meta name="description" content="{{ description or 'Floresta Parque Golf Club at Parque da Floresta, Budens, in the western Algarve. Competitions every Sunday and Wednesday, visitors always welcome.' }}">
 <link rel="icon" href="{{ root }}static/img/favicon.png">
+<link rel="apple-touch-icon" href="{{ site_url }}static/img/crest.png">
+<link rel="canonical" href="{{ site_url }}{{ page_path }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Floresta Parque Golf Club">
+<meta property="og:title" content="{% if title %}{{ title }} | {% endif %}Floresta Parque Golf Club">
+<meta property="og:description" content="{{ description or 'Competitions every Sunday and Wednesday at Parque da Floresta, Budens, in the western Algarve. Visitors always welcome.' }}">
+<meta property="og:url" content="{{ site_url }}{{ page_path }}">
+<meta property="og:image" content="{{ site_url }}static/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Floresta Parque Golf Club crest over a sunset view of the course">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site_url }}static/img/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
