@@ -87,7 +87,13 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static"), os.path.join(OUT, "static"))
     build_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
 
+    # Current captain: the latest entry on the Club Captains honours list
+    _hon = json.load(open(os.path.join(ROOT, "data", "honours.json"), encoding="utf-8"))
+    _caps = next(t for t in _hon["trophies"] if t["trophy"] == "CLUB CAPTAINS")["entries"]
+    captain_surname = _caps[-1]["Name"].split()[-1].title()
+
     def render(template, path, page_id, **ctx):
+        ctx.setdefault("captain_surname", captain_surname)
         depth = path.count("/")
         root = "../" * depth
         site_url = os.environ.get("SITE_URL", "https://davidmeers.github.io/pdfgolf-website/").rstrip("/") + "/"
@@ -103,10 +109,6 @@ def main():
 
     comps = prepare_results()
 
-    # Current captain: the latest entry on the Club Captains honours list
-    _hon = json.load(open(os.path.join(ROOT, "data", "honours.json"), encoding="utf-8"))
-    _caps = next(t for t in _hon["trophies"] if t["trophy"] == "CLUB CAPTAINS")["entries"]
-    captain_surname = _caps[-1]["Name"].split()[-1].title()
     played = [c for c in comps if not c["cancelled"]]
     years = sorted({c["year"] for c in comps}, reverse=True)
     fx_data, fixtures = prepare_fixtures(today)
@@ -115,7 +117,7 @@ def main():
     render("index.html", "", "home", latest=played[0], upcoming=upcoming)
     for y in years:
         path = "results" if y == years[0] else f"results/{y}"
-        render("results.html", path + "/", "results", title=f"Results {y}", year=y, years=years, captain_surname=captain_surname,
+        render("results.html", path + "/", "results", title=f"Results {y}", year=y, years=years,
                comps=[c for c in comps if c["year"] == y])
     # Fixtures: grouped by month, with links to results already posted
     by_date = {c["date"]: c for c in comps}
