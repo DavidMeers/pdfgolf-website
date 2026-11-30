@@ -1,0 +1,343 @@
+{
+ "race_to_budens": {
+  "season": 2026,
+  "as_of": "September 2026",
+  "rows": [
+   {
+    "pos": 1,
+    "name": "Tess Noone",
+    "value": "-"
+   },
+   {
+    "pos": 2,
+    "name": "Russ Wilson",
+    "value": 7
+   },
+   {
+    "pos": 3,
+    "name": "Paul Cotterell",
+    "value": 12
+   },
+   {
+    "pos": 4,
+    "name": "Gary Dowie",
+    "value": 26
+   },
+   {
+    "pos": 5,
+    "name": "Janice Galloway",
+    "value": 43
+   },
+   {
+    "pos": 6,
+    "name": "Duane Wessels",
+    "value": 61
+   },
+   {
+    "pos": 7,
+    "name": "Steven Walker",
+    "value": 72
+   },
+   {
+    "pos": 8,
+    "name": "Ian Galloway",
+    "value": 78
+   },
+   {
+    "pos": 9,
+    "name": "Ann De Jongh",
+    "value": 92
+   },
+   {
+    "pos": 10,
+    "name": "Scott Mirren",
+    "value": 109
+   },
+   {
+    "pos": 11,
+    "name": "Michael Abbott",
+    "value": 113
+   },
+   {
+    "pos": 12,
+    "name": "Graham Harries",
+    "value": 121
+   },
+   {
+    "pos": 13,
+    "name": "Jean Wilson",
+    "value": 127
+   },
+   {
+    "pos": 14,
+    "name": "Dave Clutterbuck",
+    "value": 130
+   },
+   {
+    "pos": 15,
+    "name": "Christopher Suckling",
+    "value": 146
+   },
+   {
+    "pos": 16,
+    "name": "Peter Noone",
+    "value": 151
+   },
+   {
+    "pos": 17,
+    "name": "Mary Berry",
+    "value": 151
+   },
+   {
+    "pos": 18,
+    "name": "Richard Entwistle",
+    "value": 153
+   },
+   {
+    "pos": 19,
+    "name": "Giles Fox",
+    "value": 167
+   },
+   {
+    "pos": 20,
+    "name": "Duncan Leopold",
+    "value": 179
+   }
+  ]
+ },
+ "top_of_the_twos": {
+  "season": 2026,
+  "as_of": "September 2026",
+  "rows": [
+   {
+    "pos": 1,
+    "name": "Steven Walker",
+    "value": 251
+   },
+   {
+    "pos": 2,
+    "name": "Ian Galloway",
+    "value": 249
+   },
+   {
+    "pos": 3,
+    "name": "Michael Abbott",
+    "value": 237
+   },
+   {
+    "pos": 4,
+    "name": "Ann De Jongh",
+    "value": 223
+   },
+   {
+    "pos": 5,
+    "name": "Duane Wessels",
+    "value": 212
+   },
+   {
+    "pos": 6,
+    "name": "Janice Galloway",
+    "value": 191
+   },
+   {
+    "pos": 7,
+    "name": "Scott Mirren",
+    "value": 171
+   },
+   {
+    "pos": 8,
+    "name": "Sam Tobin",
+    "value": 166
+   },
+   {
+    "pos": 9,
+    "name": "Gary Dowie",
+    "value": 162
+   },
+   {
+    "pos": 10,
+    "name": "Giles Fox",
+    "value": 147
+   },
+   {
+    "pos": 11,
+    "name": "Paul Cotterell",
+    "value": 139
+   },
+   {
+    "pos": 12,
+    "name": "Mike Hall",
+    "value": 137
+   },
+   {
+    "pos": 13,
+    "name": "Christopher Suckling",
+    "value": 135
+   },
+   {
+    "pos": 14,
+    "name": "Mary Berry",
+    "value": 133
+   },
+   {
+    "pos": 15,
+    "name": "Rebecca Smith",
+    "value": 128
+   },
+   {
+    "pos": 16,
+    "name": "Russ Wilson",
+    "value": 119
+   },
+   {
+    "pos": 17,
+    "name": "Brendan Murphy",
+    "value": 115
+   },
+   {
+    "pos": 18,
+    "name": "Richard Entwistle",
+    "value": 99
+   },
+   {
+    "pos": 19,
+    "name": "Thelma Pickard",
+    "value": 93
+   },
+   {
+    "pos": 20,
+    "name": "Simon Thomas",
+    "value": 92
+   }
+  ]
+ },
+ "interclub": {
+  "season": 2026,
+  "cup": "League Cup first round: away to Amendoeira on the Faldo course, Friday 13 March 2026.",
+  "league": [
+   {
+    "date": "2026-03-02",
+    "opponent": "Levante",
+    "venue": "Away"
+   },
+   {
+    "date": "2026-04-24",
+    "opponent": "Boavista",
+    "venue": "Home"
+   },
+   {
+    "date": "2026-05-01",
+    "opponent": "Amendoeira",
+    "venue": "Home"
+   },
+   {
+    "date": "2026-05-19",
+    "opponent": "Vila Sol",
+    "venue": "Home"
+   },
+   {
+    "date": "2026-06-10",
+    "opponent": "Vale do Lobo",
+    "venue": "Away"
+   },
+   {
+    "date": "2026-06-23",
+    "opponent": "Boavista",
+    "venue": "Away"
+   },
+   {
+    "date": "2026-06-26",
+    "opponent": "Amendoeira",
+    "venue": "Away"
+   },
+   {
+    "date": "2026-07-14",
+    "opponent": "Vila Sol",
+    "venue": "Away"
+   },
+   {
+    "date": "2026-07-24",
+    "opponent": "Alto",
+    "venue": "Home"
+   },
+   {
+    "date": "2026-08-28",
+    "opponent": "Levante",
+    "venue": "Home"
+   },
+   {
+    "date": "2026-09-10",
+    "opponent": "Alto",
+    "venue": "Away"
+   },
+   {
+    "date": "2026-10-09",
+    "opponent": "Vale do Lobo",
+    "venue": "Home"
+   }
+  ]
+ },
+ "knockouts": {
+  "season": 2026,
+  "deadlines": [
+   {
+    "round": "First round",
+    "date": "12 April"
+   },
+   {
+    "round": "Second round",
+    "date": "7 June"
+   },
+   {
+    "round": "Quarter finals",
+    "date": "2 August"
+   },
+   {
+    "round": "Semi finals",
+    "date": "27 September"
+   },
+   {
+    "round": "Final",
+    "date": "22 November"
+   }
+  ],
+  "rules": [
+   "Entry fee: 5 euros per player.",
+   "Pairs: handicap playing rules 90% of the difference in handicap.",
+   "Singles: handicap 100% of the difference in course handicap. Men play from the yellow tees, ladies from the red tees.",
+   "If you cannot play your match by the date shown, you must give your opponent the game or toss for it."
+  ]
+ },
+ "committee": [
+  {
+   "role": "Captain 2026",
+   "name": "Samantha Tobin",
+   "email": "72pricey@gmail.com"
+  },
+  {
+   "role": "Vice Captain",
+   "name": "Duane Wessels",
+   "email": "duanewessels@btinternet.com"
+  },
+  {
+   "role": "Chairman",
+   "name": "Peter Noone",
+   "email": "pjnoone@btinternet.com"
+  },
+  {
+   "role": "Secretary",
+   "name": "Linda Anthony",
+   "email": "landpanthony@sapo.pt"
+  },
+  {
+   "role": "Handicaps",
+   "name": "Ian Galloway",
+   "email": "ianmckgalloway@hotmail.com"
+  },
+  {
+   "role": "Treasurer",
+   "name": "Paul Tobin",
+   "email": "pauljamestobin@gmail.com"
+  }
+ ]
+}

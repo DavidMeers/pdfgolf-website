@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Honours boards</h1>
+    <p>Over 30 years of the club's major competition winners, preserving the history of the club for past, present and future members.</p>
+  </div>
+</div>
+<div class="wrap results-layout">
+  <div class="results-tools">
+    <div class="search">
+      <label for="honours-search">Find a name</label>
+      <input id="honours-search" type="search" placeholder="Surname, e.g. Haycock" autocomplete="off">
+      <p class="search-status" aria-live="polite"></p>
+    </div>
+    <nav class="trophy-index" aria-label="Trophies">
+      <ul>
+        {% for t in trophies %}<li><a href="#{{ t.slug }}">{{ t.name }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+  </div>
+  <div class="trophies">
+    {% for t in trophies %}
+    <section class="trophy" id="{{ t.slug }}">
+      <div class="trophy-text">
+        <h2>{{ t.name }}</h2>
+        <p class="trophy-since">{{ t.entries | length }} winners recorded, from {{ t.first }}{% if t.latest %}. Latest: {{ t.latest }}{% endif %}</p>
+        <div class="table-scroll">
+          <table class="winners">
+            <thead><tr><th scope="col">Year</th>{% for c in t.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {% for e in t.entries_desc %}
+              <tr><td class="yr">{{ e.year }}</td>{% for c in t.columns %}<td>{{ e[c] or '' }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% if t.board %}
+      <a class="trophy-board" href="{{ root }}static/img/honours/{{ t.board }}.jpg">
+        <img src="{{ root }}static/img/honours/{{ t.board }}-sm.jpg" alt="The {{ t.name }} honours board" width="560" height="840" loading="lazy">
+        <span>View the board</span>
+      </a>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var input = document.getElementById('honours-search');
+  var status = document.querySelector('.search-status');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.trophy'));
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toUpperCase(), shown = 0, rowsHit = 0;
+    sections.forEach(function (s) {
+      var any = false;
+      s.querySelectorAll('tbody tr').forEach(function (r) {
+        var hit = !q || r.textContent.toUpperCase().indexOf(q) !== -1;
+        r.hidden = !hit;
+        if (hit && q) rowsHit++;
+        if (hit) any = true;
+      });
+      s.hidden = !any;
+      if (any) shown++;
+    });
+    status.textContent = q ? (rowsHit ? rowsHit + ' win' + (rowsHit === 1 ? '' : 's') + ' across ' + shown + ' trophies' : 'No winners match "' + input.value.trim() + '"') : '';
+  });
+})();
+</script>
+{% endblock %}

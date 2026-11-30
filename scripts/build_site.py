@@ -14,6 +14,7 @@ OUT = os.path.join(ROOT, "public")
 NAV = [
     {"id": "results", "label": "Results", "href": "results/"},
     {"id": "fixtures", "label": "Fixtures", "href": "fixtures/"},
+    {"id": "competitions", "label": "Leagues & Knockouts", "href": "competitions/"},
     {"id": "honours", "label": "Honours", "href": "honours/"},
     {"id": "course", "label": "The Course", "href": "course/"},
     {"id": "membership", "label": "Membership", "href": "membership/"},
@@ -108,13 +109,53 @@ def main():
         path = "results" if y == years[0] else f"results/{y}"
         render("results.html", path + "/", "results", title=f"Results {y}", year=y, years=years,
                comps=[c for c in comps if c["year"] == y])
+    # Fixtures: grouped by month, with links to results already posted
+    by_date = {c["date"]: c for c in comps}
+    months = []
+    for f in fixtures:
+        r = by_date.get(f["date"])
+        if r and f["past"]:
+            f["result_url"] = "results/" if r["year"] == years[0] else f"results/{r['year']}/"
+        m = f["d"].strftime("%B %Y")
+        if not months or months[-1][0] != m:
+            months.append((m, []))
+        months[-1][1].append(f)
+    render("fixtures.html", "fixtures/", "fixtures", title="Fixtures", months=months)
+
+    # Honours
+    import re as _re
+    honours = json.load(open(os.path.join(ROOT, "data", "honours.json"), encoding="utf-8"))
+    boards = {os.path.basename(p)[:-4] for p in os.listdir(os.path.join(ROOT, "static", "img", "honours")) if not p.endswith("-sm.jpg")}
+    trophies = []
+    for t in honours["trophies"]:
+        name = nice_title(t["trophy"].replace("70'S", "70s"))
+        slug = _re.sub(r"[^a-z0-9]+", "-", t["trophy"].lower()).strip("-")
+        board = next((b for b in boards if b.rstrip("-i") == slug.rstrip("-i") or b == slug), None)
+        entries = t["entries"]
+        latest = entries[-1] if entries else None
+        trophies.append({"name": name, "slug": slug, "board": board, "columns": t["columns"], "entries": entries,
+                         "entries_desc": list(reversed(entries)), "first": entries[0]["year"] if entries else "",
+                         "latest": (latest["year"] + ", " + " / ".join(latest[c] for c in t["columns"] if latest.get(c))) if latest else ""})
+    trophies.sort(key=lambda t: t["name"])
+    render("honours.html", "honours/", "honours", title="Honours boards", trophies=trophies)
+
+    # Course
+    gallery = ["hole-01", "hole-03", "hole-10", "hole-18"] + [f"course-{i:02d}" for i in range(1, 18)]
+    videos = [{"title": "Holes 1 to 9", "id": "r4n-mDnz4p4", "poster": "hole-01-sm.jpg"},
+              {"title": "Holes 10 to 18", "id": "wOyNGwxd460", "poster": "hole-10-sm.jpg"}]
+    render("course.html", "course/", "course", title="The course", gallery=gallery, videos=videos)
+
+    # Club data pages
+    club = json.load(open(os.path.join(ROOT, "data", "club.json"), encoding="utf-8"))
+    for m in club["interclub"]["league"]:
+        d = dt.date.fromisoformat(m["date"])
+        m["date_short"] = f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
+    render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club)
+    render("membership.html", "membership/", "membership", title="Membership")
+    render("contact.html", "contact/", "contact", title="Contact", club=club)
+
     blurbs = {
-        "fixtures": "The full fixture list for the season, with tees and start details for every competition.",
-        "honours": "The club's honours boards, with trophy winners going back to 1987.",
-        "course": "The course, front nine and back nine videos, the photo gallery and the local rules.",
-        "membership": "Full and associate membership, what's included and how to join.",
-        "news": "Captain's Chat, the club newsletter.",
-        "contact": "Committee contacts, the club email address and how to find us.",
+        "news": "Captain's Chat, the club newsletter, is moving across from the old site next.",
     }
     for item in NAV:
         if item["id"] in blurbs:

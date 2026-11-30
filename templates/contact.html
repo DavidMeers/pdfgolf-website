@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p>For membership, competitions or anything else about the club.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Email the club</h2>
+      <p><a class="button" href="mailto:pdfgolfclubpdf@outlook.com">pdfgolfclubpdf@outlook.com</a></p>
+      <p>For golf packages and tee times, call the resort on <a href="tel:+351282690054">+351 282 690 054</a>.</p>
+      <h2 class="spaced">Committee</h2>
+      <div class="table-scroll">
+        <table class="winners committee">
+          <tbody>
+          {% for c in club.committee %}
+            <tr><th scope="row">{{ c.role }}</th><td>{{ c.name }}</td><td><a href="mailto:{{ c.email }}">{{ c.email }}</a></td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="aside-block">
+      <h2>Find us</h2>
+      <p>Golfe Santo António<br>Parque da Floresta<br>Budens, Vila do Bispo<br>Portugal</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Golfe+Santo+Antonio+Parque+da+Floresta+Budens">Open in Google Maps</a></p>
+      <h2 class="spaced">Follow the club</h2>
+      <p><a href="https://www.facebook.com/PDFgolfclub">Facebook</a><br><a href="https://www.instagram.com/parquedaflorestagolf/">Instagram</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

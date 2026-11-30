@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Fixtures</h1>
+    <p>Club competitions are played every Sunday and Wednesday. Visitors are always welcome.</p>
+  </div>
+</div>
+<div class="wrap band split">
+  <div>
+    {% for month, items in months %}
+    <h2 class="month-heading">{{ month }}</h2>
+    <ul class="fixture-list">
+      {% for f in items %}
+      <li class="fixture{% if f.past %} is-past{% endif %}">
+        <span class="fixture-date"><span class="fixture-dow">{{ f.dow }}</span><span class="fixture-day">{{ f.day }}</span><span class="fixture-mon">{{ f.mon }}</span></span>
+        <span class="fixture-body">
+          <span class="fixture-name">{{ f.name }}</span>
+          {% if f.tees_text or f.detail %}<span class="fixture-meta">{{ [f.tees_text, f.detail] | select | join('. ') }}</span>{% endif %}
+          {% if f.result_url %}<a class="fixture-result" href="{{ root }}{{ f.result_url }}">See the result</a>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+  <div>
+    <div class="aside-block">
+      <h2>Entering a competition</h2>
+      <p>To sign up for any competition, members and visitors should contact the golf reception. Tee colours are shown with each fixture.</p>
+      <p><a class="button" href="{{ root }}contact/">Contact details</a></p>
+    </div>
+    <h2 class="poster-heading">2026 golf events</h2>
+    <p>The dates for the diary for the club's main events this year.</p>
+    <a href="{{ root }}static/img/club/events-2026.jpg"><img class="poster" src="{{ root }}static/img/club/events-2026.jpg" alt="Poster listing the 2026 golf events at Parque da Floresta" width="694" height="988" loading="lazy"></a>
+  </div>
+</div>
+{% endblock %}

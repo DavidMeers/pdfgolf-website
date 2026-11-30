@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>The course</h1>
+    <p>Golfe Santo António at Parque da Floresta, Budens, in the western Algarve.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>About the club</h2>
+      <p>Floresta Parque Golf Club was officially formed in 1994, following the acquisition of Parque da Floresta by the Vigia Group. It is run as a traditional golf club with a President, Captain, Secretary and Committee, and is one of 73 clubs affiliated to the Portuguese Golf Federation.</p>
+      <p>The club has nearly 250 members, including many from overseas, and holds regular golf festivals, twice-weekly competitions and a busy social calendar for residents and visitors alike.</p>
+      <p>Handicap certificates are issued to members and calculated using the Slope Rating system, in line with European Golf Association guidance. The course has a good practice area, and the resident professional is at the driving range for the tips that make all the difference.</p>
+    </div>
+    <div class="videos">
+      {% for v in videos %}
+      <div class="video">
+        <h3>{{ v.title }}</h3>
+        <a class="video-poster" href="https://www.youtube.com/watch?v={{ v.id }}" data-yt="{{ v.id }}">
+          <img src="{{ root }}static/img/gallery/{{ v.poster }}" alt="" width="640" height="290" loading="lazy">
+          <span class="video-play">Play video</span>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <ul class="gallery">
+      {% for g in gallery %}
+      <li><a href="{{ root }}static/img/gallery/{{ g }}.jpg"><img src="{{ root }}static/img/gallery/{{ g }}-sm.jpg" alt="Parque da Floresta golf course" loading="lazy" width="640" height="430"></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Scorecard</h2>
+      <a href="{{ root }}static/img/club/scorecard.jpg"><img class="poster" src="{{ root }}static/img/club/scorecard.jpg" alt="Parque da Floresta scorecard with par, stroke index and distances for each hole" width="1600" height="1164" loading="lazy"></a>
+    </div>
+    <div>
+      <h2>Course plan</h2>
+      <a href="{{ root }}static/img/club/scorecard-holes.jpg"><img class="poster" src="{{ root }}static/img/club/scorecard-holes.jpg" alt="Plan of the holes at Parque da Floresta" width="1400" height="1925" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky" id="local-rules">
+  <div class="wrap prose">
+    <h2>FPGC local rules</h2>
+    <p>Committee clarifications and local rules with regard to the 2019 Rules of Golf. Members are expected to acquaint themselves with the Rules of Golf, 2019 edition. Members have already been penalised for breaches of the rules.</p>
+
+    <h3>Clarifications</h3>
+    <h4>7.3 Lifting your ball to identify it</h4>
+    <p>If a ball might be yours but you cannot identify it as it lies, you may lift the ball to identify it. The spot of the ball must first be marked, and the ball must not be cleaned more than needed to identify it. If the lifted ball is your ball or another player's ball, it must be replaced on its original spot.</p>
+    <p>If you lift your ball when not reasonably necessary to identify it, fail to mark the spot before lifting it, or clean it when not allowed, you get one penalty stroke. Penalty for playing an incorrectly substituted ball or playing from a wrong place in breach of Rule 7.3: general penalty. For the correct procedures for marking, lifting and replacing a ball, see Rules 14.1 and 14.2.</p>
+    <h4>Out of bounds and lost ball</h4>
+    <p>Rule 18 applies. Stroke and distance relief is to be taken. Always play a provisional ball if in any doubt that the ball is lost or out of bounds.</p>
+    <h4>Obstructions</h4>
+    <p>An obstruction is any artificial object except integral objects and boundary objects. Boundary objects are the white out of bounds stakes; integral objects are defined in Local Rule F-1/1. Examples given in the Rules of Golf are:</p>
+    <ul>
+      <li>Artificially surfaced roads and paths, including their artificial borders.</li>
+      <li>Buildings and rain shelters.</li>
+      <li>Sprinkler heads, drains and irrigation or control boxes.</li>
+      <li>Stakes, walls, railings and fences, but not when they are boundary objects.</li>
+      <li>Golf carts, mowers, cars and other vehicles.</li>
+      <li>Waste containers, signposts and benches.</li>
+      <li>Player equipment, flagsticks and rakes.</li>
+    </ul>
+    <p>Other examples include, but are not limited to, gravelled areas and wells.</p>
+    <h4>Immovable obstructions</h4>
+    <p>An immovable obstruction is any obstruction that cannot be moved without unreasonable effort or without damaging the obstruction or the course, and otherwise does not meet the definition of a movable obstruction. Rule 16 (amended 2019) specifies how to take relief. Rule 17.3 specifies that relief from an immovable obstruction may not be taken in a penalty area: for instance, bridges and cart paths may not be treated as immovable obstructions if the ball lies in a penalty area.</p>
+    <p>Rule 16 also defines when relief may not be taken in the general area, such as Rule 16.1a(3): no relief without penalty when it is clearly unreasonable to play the ball as it lies. The Rules of Golf do not allow line of sight relief.</p>
+
+    <h3>Local rules</h3>
+    <p>These local rules follow the model local rules in the Rules of Golf, and the numbering matches the model rule used. They apply to all FPGC competitions, matches (match or stroke play) and extra day rounds.</p>
+    <h4>E-1 Dropping zones</h4>
+    <p>The dropping zones on the 11th, 12th and 15th holes must be used when taking penalty relief for a ball in the penalty area under Rule 17. Each dropping zone is a relief area under Rule 14.3. Penalty for breach: the general penalty; Rule 14.7, ball played from wrong place, applies.</p>
+    <h4>E-8 No play zones</h4>
+    <p>Areas marked by blue stakes or blue paint are no play zones. The GSA logo and the bushes surrounding it are a no play zone. Full relief must be taken from these zones under Rule 16. Penalty for breach: the general penalty; Rule 14.7, ball played from wrong place, applies.</p>
+    <h4>F-1/1 Integral parts of the course</h4>
+    <p>The retaining rocks above the cart path to the right of the 1st hole, and those to the left of the 6th hole, are integral parts of the course. Stroke and distance relief under Rule 18 (lost ball) is to be taken for a ball lost in these areas.</p>
+    <h4>F-1/2 Abnormal course condition</h4>
+    <p>Areas in bunkers where sand has been removed by the movement of water, leaving deep furrows through the sand, are ground under repair, from which relief is allowed under Rule 16.1b.</p>
+    <h4>F-10 Damage by animals</h4>
+    <p>In the general area, areas of damage caused by wild boar are treated as ground under repair, from which relief is allowed under Rule 16.1b.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1';
+    f.title = a.parentNode.querySelector('h3').textContent;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    a.replaceWith(f);
+  });
+});
+</script>
+{% endblock %}

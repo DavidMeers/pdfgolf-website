@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Leagues and knockouts</h1>
+    <p>The season-long competitions: Race To Budens, Top of the Twos, the club knockouts and the Interclub league.</p>
+  </div>
+</div>
+
+<section class="band" id="race-to-budens">
+  <div class="wrap split split-even">
+    <div>
+      <h2>Race To Budens {{ club.race_to_budens.season }}</h2>
+      <p class="table-note">Standings at {{ club.race_to_budens.as_of }}. Difference is the gap to the leader.</p>
+      <ol class="standings">
+        {% for r in club.race_to_budens.rows %}
+        <li class="slat{% if r.pos == 1 %} slat-first{% endif %}"><span class="slat-pos">{{ r.pos }}</span><span class="slat-names">{{ r.name }}</span><span class="slat-score">{{ r.value }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div id="top-of-the-twos">
+      <h2>Top of the Twos {{ club.top_of_the_twos.season }}</h2>
+      <p class="table-note">Standings at {{ club.top_of_the_twos.as_of }}. Total winnings from twos, in euros.</p>
+      <ol class="standings">
+        {% for r in club.top_of_the_twos.rows %}
+        <li class="slat{% if r.pos == 1 %} slat-first{% endif %}"><span class="slat-pos">{{ r.pos }}</span><span class="slat-names">{{ r.name }}</span><span class="slat-score">€{{ r.value }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky" id="knockouts">
+  <div class="wrap split">
+    <div>
+      <h2>Knockouts {{ club.knockouts.season }}</h2>
+      <p>Pairs and singles knockouts run through the season. Arrange your match with your opponent and play it by the deadline.</p>
+      <div class="table-scroll">
+        <table class="winners">
+          <thead><tr><th scope="col">Round</th><th scope="col">Play by</th></tr></thead>
+          <tbody>{% for d in club.knockouts.deadlines %}<tr><td>{{ d.round }}</td><td class="yr">{{ d.date }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      <ul class="ticks">{% for r in club.knockouts.rules %}<li>{{ r }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h3>Singles draw</h3>
+      <a href="{{ root }}static/img/club/knockout-singles-2026.jpg"><img class="poster" src="{{ root }}static/img/club/knockout-singles-2026.jpg" alt="The 2026 singles knockout draw" width="1800" height="2111" loading="lazy"></a>
+      <p class="small">Tap the draw to open it full size.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="interclub">
+  <div class="wrap split">
+    <div>
+      <h2>Interclub {{ club.interclub.season }}</h2>
+      <p>{{ club.interclub.cup }}</p>
+      <div class="table-scroll">
+        <table class="winners">
+          <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Venue</th></tr></thead>
+          <tbody>{% for m in club.interclub.league %}<tr><td class="yr">{{ m.date_short }}</td><td>{{ m.opponent }}</td><td>{{ m.venue }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="aside-block">
+      <h2>Playing for the club</h2>
+      <p>The club plays in the Interclub Algarve league against other clubs in the region, home and away.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
