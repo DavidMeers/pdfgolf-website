@@ -314,26 +314,36 @@ def write_calendar(path, fixtures, fx_data, events):
     for f in fixtures:
         end = dt.date.fromisoformat(f.get("end", f["date"]))
         desc = ". ".join(x for x in [f.get("tees_text"), f.get("detail"), fx_data.get("note")] if x)
-        items.append((f["d"], end, "Club competition: " + f["name"], desc))
+        items.append((f["d"], end, "Club competition: " + f["name"], desc, "trip" not in f["name"].lower()))
     for m in events["months"]:
         for e in m["items"]:
             a, b = dt.date.fromisoformat(e["date"]), dt.date.fromisoformat(e.get("end", e["date"]))
             name = e["name"] + (" (GSA)" if e.get("gsa") else "")
             desc = ". ".join(x for x in [e.get("detail"), "Run by Golfe Santo Ant\u00f3nio" if e.get("gsa") else None] if x)
-            items.append((a, b, name, desc))
+            items.append((a, b, name, desc, not e.get("maintenance") and not (e.get("gsa") and b > a)))
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Floresta Parque Golf Club//Fixtures//EN", "CALSCALE:GREGORIAN",
              "METHOD:PUBLISH", "X-WR-CALNAME:Floresta Parque Golf Club", "X-WR-TIMEZONE:Europe/Lisbon",
              "X-WR-CALDESC:Club competitions and golf events at Parque da Floresta", "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
-             "X-PUBLISHED-TTL:PT12H"]
+             "X-PUBLISHED-TTL:PT12H",
+             "BEGIN:VTIMEZONE", "TZID:Europe/Lisbon",
+             "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0000", "TZOFFSETTO:+0100", "TZNAME:WEST", "DTSTART:19700329T010000",
+             "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+             "BEGIN:STANDARD", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0000", "TZNAME:WET", "DTSTART:19701025T020000",
+             "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD", "END:VTIMEZONE"]
     seen = set()
-    for a, b, name, desc in sorted(items):
+    for a, b, name, desc, timed in sorted(items):
         uid = f"{a:%Y%m%d}-{_re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}@pdfgolf.com"
         if uid in seen:
             continue
         seen.add(uid)
-        lines += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{a:%Y%m%d}",
-                  f"DTEND;VALUE=DATE:{b + dt.timedelta(days=1):%Y%m%d}", "SUMMARY:" + esc(name),
-                  "LOCATION:" + esc(where), "TRANSP:TRANSPARENT"]
+        lines += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", "SUMMARY:" + esc(name), "LOCATION:" + esc(where)]
+        if timed:
+            # Competitions show 10:00 to 13:00 local time, repeated each day for multi-day events
+            lines += [f"DTSTART;TZID=Europe/Lisbon:{a:%Y%m%d}T100000", f"DTEND;TZID=Europe/Lisbon:{a:%Y%m%d}T130000"]
+            if b > a:
+                lines.append(f"RRULE:FREQ=DAILY;COUNT={(b - a).days + 1}")
+        else:
+            lines += [f"DTSTART;VALUE=DATE:{a:%Y%m%d}", f"DTEND;VALUE=DATE:{b + dt.timedelta(days=1):%Y%m%d}", "TRANSP:TRANSPARENT"]
         if desc:
             lines.append("DESCRIPTION:" + esc(desc))
         lines.append("END:VEVENT")
