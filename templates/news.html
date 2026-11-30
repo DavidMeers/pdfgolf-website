@@ -22,7 +22,7 @@
         {% for p in sec.posts %}
         <li class="post-card{% if loop.first and loop.index0 == 0 and sec == sections[0] %} post-card-lead{% endif %}">
           <a href="{{ root }}news/{{ p.slug }}/">
-            {% if p.thumb %}<img src="{{ root }}{{ p.thumb }}" alt="" loading="lazy" width="720" height="480">{% else %}<span class="post-card-blank"><img src="{{ root }}static/img/crest-white.png" alt="" width="96" height="83"></span>{% endif %}
+            {% if p.thumb %}<img src="{{ root }}{{ p.thumb }}" alt="" loading="lazy" width="720" height="480">{% else %}<span class="post-card-blank"><img src="{{ root }}static/img/crest-white.png" alt="" width="96" height="83" loading="lazy"></span>{% endif %}
             <span class="post-card-body">
               <span class="post-card-meta">{{ p.date_long }}</span>
               <span class="post-card-title">{{ p.title }}</span>

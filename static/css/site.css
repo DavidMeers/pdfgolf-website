@@ -462,3 +462,9 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .button-quiet:hover { background: var(--navy); border-color: var(--navy); }
 .button-ghost:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
 .skip:hover, .skip:focus { color: #fff; }
+
+/* Audit round 2 */
+.split > *, .hcp-layout > *, .results-layout > *, .footer-inner > * { min-width: 0; }
+.button { max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
+.committee td a { overflow-wrap: anywhere; }
+.prose h4 { font-size: 1.25rem; }

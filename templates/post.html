@@ -10,7 +10,7 @@
   </header>
   <div class="wrap prose-wrap post-body">
     {% if post.show_cover %}
-    <a class="post-cover" href="{{ root }}{{ post.cover }}"><img src="{{ root }}{{ post.cover }}" alt="" width="1400" height="900"></a>
+    <a class="post-cover" href="{{ root }}{{ post.cover }}" aria-label="Open the cover photo full size"><img src="{{ root }}{{ post.cover }}" alt="Cover photo for {{ post.title }}" width="1400" height="900"></a>
     {% endif %}
     {% for g in post.groups %}
       {% if g.type == 'h' %}<h2>{{ g.text }}</h2>
