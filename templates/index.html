@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import board %}
+{% from "_icons.html" import icon %}
 {% block main %}
 <section class="hero">
   <picture class="hero-photo">
@@ -8,42 +9,45 @@
   </picture>
   <div class="wrap hero-inner">
     <div class="hero-copy">
+      <p class="eyebrow">Floresta Parque Golf Club</p>
       <h1>Competitions every Sunday and Wednesday at Parque da Floresta</h1>
       <p>A friendly members' club playing at Golfe Santo António in the western Algarve. Visitors and new members are always welcome.</p>
       <p class="hero-actions">
-        <a class="button" href="{{ root }}fixtures/">See what's on</a>
-        <a class="button button-quiet" href="{{ root }}membership/">Join the club</a>
+        <a class="button" href="{{ root }}fixtures/">{{ icon('calendar') }}See what's on</a>
+        <a class="button button-ghost" href="{{ root }}membership/">{{ icon('user-plus') }}Join the club</a>
       </p>
     </div>
     <div class="hero-board">
-      <p class="hero-board-label">Latest result</p>
+      <p class="hero-board-label">{{ icon('trophy') }}Latest result</p>
       {{ board(latest, limit=5, heading_level=2) }}
-      <a class="board-more" href="{{ root }}results/">All results</a>
+      <a class="board-more" href="{{ root }}results/">All results {{ icon('arrow') }}</a>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap split">
+<section class="band band-visit">
+  <div class="visit-photo" style="background-image: url('{{ root }}static/img/gallery/hole-18.jpg')"></div>
+  <div class="wrap split split-rule">
     <div>
-      <h2>Next on the tee</h2>
+      <h2 class="h-icon h-rule">{{ icon('calendar') }}Next on the tee</h2>
       <ul class="fixture-list">
         {% for f in upcoming %}
-        <li class="fixture">
+        <li><a class="fixture fixture-link" href="{{ root }}fixtures/">
           <span class="fixture-date"><span class="fixture-dow">{{ f.dow }}</span><span class="fixture-day">{{ f.day }}</span><span class="fixture-mon">{{ f.mon }}</span></span>
           <span class="fixture-body">
             <span class="fixture-name">{{ f.name }}</span>
             {% if f.tees_text or f.detail %}<span class="fixture-meta">{{ [f.tees_text, f.detail] | select | join('. ') }}</span>{% endif %}
           </span>
-        </li>
+          {{ icon('chevron', 'icon fixture-chev') }}
+        </a></li>
         {% endfor %}
       </ul>
-      <p><a href="{{ root }}fixtures/">Full fixture list</a></p>
+      <p><a class="link-arrow" href="{{ root }}fixtures/">Full fixture list {{ icon('arrow') }}</a></p>
     </div>
-    <div class="aside-block">
-      <h2>Playing as a visitor</h2>
-      <p>Visitors are welcome in every competition. To enter, contact the golf reception, and they'll put you on the start sheet.</p>
-      <p><a class="button" href="{{ root }}contact/">Contact the club</a></p>
+    <div class="visit">
+      <h2 class="h-icon">{{ icon('flag') }}Playing as a visitor</h2>
+      <p>Visitors are welcome in every competition. To enter, contact the golf reception, and they'll put you on the tee sheet.</p>
+      <p><a class="button button-outline" href="{{ root }}contact/">Visitor information {{ icon('arrow') }}</a></p>
     </div>
   </div>
 </section>
