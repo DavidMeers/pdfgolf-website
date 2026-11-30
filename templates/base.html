@@ -53,6 +53,26 @@ document.querySelector('.nav-toggle').addEventListener('click', function () {
   document.getElementById('site-nav').classList.toggle('is-open', !open);
 });
 </script>
+<dialog class="lightbox" aria-label="Full-size image">
+  <button type="button" class="lightbox-close">Close</button>
+  <img alt="">
+</dialog>
+<script>
+(function () {
+  var box = document.querySelector('.lightbox'), img = box.querySelector('img');
+  document.querySelector('main').addEventListener('click', function (e) {
+    var a = e.target.closest('a[href$=".jpg"], a[href$=".png"]');
+    if (!a || !box.showModal) return;
+    e.preventDefault();
+    var inner = a.querySelector('img');
+    img.src = a.getAttribute('href');
+    img.alt = inner ? inner.alt : '';
+    box.showModal();
+  });
+  box.querySelector('.lightbox-close').addEventListener('click', function () { box.close(); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+})();
+</script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

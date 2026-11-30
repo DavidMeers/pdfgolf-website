@@ -219,3 +219,9 @@ p { margin: 0 0 1em; max-width: 38em; }
 .prose h3 { margin-top: 2rem; }
 .prose h4 { font-family: var(--sans); font-weight: 600; font-size: 1.1rem; margin: 1.5rem 0 0.4rem; }
 .prose ul { max-width: 38em; }
+
+/* Lightbox */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+.lightbox::backdrop { background: rgba(23,35,58,0.88); }
+.lightbox img { max-width: 96vw; max-height: 86vh; width: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
+.lightbox-close { display: block; margin: 0 0 0.5rem auto; font: inherit; font-weight: 600; color: var(--navy); background: #fff; border: 0; border-radius: 4px; padding: 0.5rem 1.1rem; cursor: pointer; }
