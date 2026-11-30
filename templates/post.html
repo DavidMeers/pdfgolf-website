@@ -5,7 +5,7 @@
     <div class="wrap prose-wrap">
       <p class="post-crumb"><a href="{{ root }}news/">Captain's Chat</a></p>
       <h1>{{ post.title }}</h1>
-      <p>{{ post.date_long }} &nbsp;|&nbsp; {{ post.author }}</p>
+      <p>{{ post.date_long }} &nbsp;|&nbsp; {{ post.author }}{% if post.captain_year %}, Captain {{ post.captain_year }}{% endif %}</p>
     </div>
   </header>
   <div class="wrap prose-wrap post-body">

@@ -8,20 +8,32 @@
 </div>
 <section class="band">
   <div class="wrap">
-    <ul class="post-list">
-      {% for p in posts %}
-      <li class="post-card{% if loop.first %} post-card-lead{% endif %}">
-        <a href="{{ root }}news/{{ p.slug }}/">
-          {% if p.thumb %}<img src="{{ root }}{{ p.thumb }}" alt="" loading="lazy" width="720" height="480">{% else %}<span class="post-card-blank"><img src="{{ root }}static/img/crest-white.png" alt="" width="96" height="83"></span>{% endif %}
-          <span class="post-card-body">
-            <span class="post-card-meta">{{ p.date_long }} &nbsp;|&nbsp; {{ p.author }}</span>
-            <span class="post-card-title">{{ p.title }}</span>
-            <span class="post-card-excerpt">{{ p.excerpt }}</span>
-          </span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
+    <nav class="captain-index" aria-label="Captains">
+      <span>Jump to</span>
+      {% for sec in sections %}<a href="#{{ sec.id }}">{{ sec.year }}, {{ sec.author }}</a>{% endfor %}
+    </nav>
+    {% for sec in sections %}
+    <section class="captain-section" id="{{ sec.id }}">
+      <header class="captain-head">
+        <h2><span class="captain-year">{{ sec.year }}</span> Captain {{ sec.author }}</h2>
+        <p>{{ sec.posts | length }} Captain's Chat{{ '' if sec.posts | length == 1 else 's' }}{% if sec.range != sec.year %}, published {{ sec.range }}{% endif %}</p>
+      </header>
+      <ul class="post-list">
+        {% for p in sec.posts %}
+        <li class="post-card{% if loop.first and loop.index0 == 0 and sec == sections[0] %} post-card-lead{% endif %}">
+          <a href="{{ root }}news/{{ p.slug }}/">
+            {% if p.thumb %}<img src="{{ root }}{{ p.thumb }}" alt="" loading="lazy" width="720" height="480">{% else %}<span class="post-card-blank"><img src="{{ root }}static/img/crest-white.png" alt="" width="96" height="83"></span>{% endif %}
+            <span class="post-card-body">
+              <span class="post-card-meta">{{ p.date_long }}</span>
+              <span class="post-card-title">{{ p.title }}</span>
+              <span class="post-card-excerpt">{{ p.excerpt }}</span>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
   </div>
 </section>
 {% endblock %}

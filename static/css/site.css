@@ -408,3 +408,14 @@ h1 { font-weight: 800; }
 .post-nav-older { text-align: right; grid-column: 2; }
 .post-gallery.is-single { justify-items: center; }
 .post-gallery.is-single img { max-height: 40rem; width: auto; max-width: 100%; }
+
+.captain-index { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 2.5rem; }
+.captain-index span { font-weight: 600; margin-right: 0.25rem; }
+.captain-index a { text-decoration: none; font-weight: 600; color: var(--navy); border: 2px solid var(--navy); border-radius: 6px; padding: 0.3rem 0.9rem; }
+.captain-index a:hover { background: var(--navy); color: #fff; }
+.captain-section { scroll-margin-top: 1rem; }
+.captain-section + .captain-section { margin-top: 3.5rem; }
+.captain-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; padding-bottom: 0.8rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--teal); }
+.captain-head h2 { margin: 0; display: flex; align-items: baseline; gap: 0.75rem; }
+.captain-year { font-family: var(--cond); font-weight: 600; font-size: 1.1rem; color: #fff; background: var(--navy); border-radius: 6px; padding: 0.1rem 0.6rem; }
+.captain-head p { margin: 0; color: var(--muted); font-size: 1rem; }

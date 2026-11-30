@@ -216,8 +216,29 @@ def main():
         srcs = {b.get("src") for b in p["blocks"] if b["type"] == "img"}
         p["show_cover"] = bool(p.get("cover")) and p["cover"] not in srcs
 
+    # Match each post's author to their captaincy year from the honours board list
+    cap_entries = next(t for t in honours["trophies"] if t["trophy"] == "CLUB CAPTAINS")["entries"]
+
+    def captain_year(author):
+        surname = author.split()[-1].upper()
+        first = author.split()[0][0].upper()
+        hits = [e for e in cap_entries if e.get("Name", "").upper().split()[-1] == surname
+                and e["Name"].upper().lstrip()[0] == first]
+        return hits[-1]["year"] if hits else None
+
+    sections = []
+    for p in posts:
+        p["captain_year"] = captain_year(p["author"])
+        key = (p["captain_year"], p["author"])
+        if not sections or sections[-1]["key"] != key:
+            sections.append({"key": key, "year": p["captain_year"], "author": p["author"], "posts": []})
+        sections[-1]["posts"].append(p)
+    for sec in sections:
+        sec["id"] = f"captain-{sec['year'] or sec['author'].lower().replace(' ', '-')}"
+        dates = [q["date"][:4] for q in sec["posts"]]
+        sec["range"] = dates[-1] if dates[-1] == dates[0] else f"{dates[-1]} to {dates[0]}"
     render("news.html", "news/", "news", title="Captain's Chat",
-           description="News, results and goings-on from the Floresta Parque Golf Club Captain.", posts=posts)
+           description="News, results and goings-on from the Floresta Parque Golf Club Captain.", posts=posts, sections=sections)
     for i, p in enumerate(posts):
         root2 = "../../"
         post = dict(p)
