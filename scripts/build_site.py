@@ -99,6 +99,15 @@ def main():
         site_url = os.environ.get("SITE_URL", "https://davidmeers.github.io/pdfgolf-website/").rstrip("/") + "/"
         html = env.get_template(template).render(root=root, nav=NAV, page_id=page_id, build_id=build_id,
                                                  site_url=site_url, page_path=path, **ctx)
+        # Links to other websites open in a new tab
+        own = ("pdfgolf.com", "davidmeers.github.io")
+        def _ext(m):
+            tag, href = m.group(0), m.group(1)
+            if any(o in href for o in own) or "target=" in tag:
+                return tag
+            return tag[:-1] + ' target="_blank" rel="noopener">'
+        import re as _rx
+        html = _rx.sub(r'<a\s[^>]*?href="(https?://[^"]+)"[^>]*>', _ext, html)
         if os.environ.get("PREVIEW"):
             import re
             html = re.sub(r'href="((?:\.\./)*)([a-z0-9/-]*/)?"', lambda m: f'href="{m.group(1)}{m.group(2) or ""}index.html"', html)

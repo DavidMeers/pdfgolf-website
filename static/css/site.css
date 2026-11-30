@@ -419,3 +419,15 @@ h1 { font-weight: 800; }
 .captain-head h2 { margin: 0; display: flex; align-items: baseline; gap: 0.75rem; }
 .captain-year { font-family: var(--cond); font-weight: 600; font-size: 1.1rem; color: #fff; background: var(--navy); border-radius: 6px; padding: 0.1rem 0.6rem; }
 .captain-head p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* ===== Link hover: keep the text colour, strengthen the underline ===== */
+a:hover { color: var(--teal-ink); text-decoration-thickness: 2px; text-decoration-color: var(--teal); }
+.site-footer a:hover, .page-head a:hover, .post-crumb a:hover, .hero a:not(.button):hover, .board a:hover, .board-more:hover { color: #fff; text-decoration-thickness: 2px; text-decoration-color: var(--teal); }
+.post-crumb a:hover { color: #CFE3EC; }
+.site-nav a:hover { color: #fff; }
+.button:hover, .button-quiet:hover, .button-outline:hover, .button-ghost:hover { color: #fff; text-decoration: none; }
+.post-card a:hover, .fixture-link:hover, .trophy-board:hover, .sponsor-link:hover { color: var(--ink); text-decoration: none; }
+.trophy-board:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--teal); }
+.year-tabs a:hover:not([aria-current]) { color: var(--navy); background: var(--sky); }
+.post-nav a:hover { color: var(--navy); }
+.post-nav a:hover { text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; }
