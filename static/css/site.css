@@ -133,8 +133,13 @@ p { margin: 0 0 1em; max-width: 38em; }
 .fixture-meta { display: block; color: var(--muted); font-size: 1rem; }
 
 /* Sponsor */
-.sponsor img { background: #fff; padding: 1rem; border-radius: 4px; margin-bottom: 0.75rem; }
-.sponsor-note { font-size: 1rem; color: var(--muted); }
+.sponsor-band { background: #fff; border-top: 1px solid var(--rule); }
+.sponsor-head { display: grid; gap: 0.5rem 3rem; margin-bottom: 2rem; }
+@media (min-width: 52rem) { .sponsor-head { grid-template-columns: 1fr 1.6fr; align-items: baseline; } }
+.sponsor-link { display: grid; gap: 2rem; text-decoration: none; }
+.sponsor-logo { width: min(100%, 36rem); margin: 0 auto; }
+.sponsor-banner { width: 100%; border-radius: 4px; }
+.sponsor-link:hover .sponsor-banner { opacity: 0.92; }
 
 /* Page head */
 .page-head { background: var(--navy); color: #fff; padding: 2.5rem 0 2rem; }

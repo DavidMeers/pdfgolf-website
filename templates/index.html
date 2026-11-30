@@ -8,8 +8,8 @@
   </picture>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1>A warm welcome at the Spike Bar, and one of the finest views in golfing Algarve</h1>
-      <p>We play competitions every Sunday and Wednesday at Golfe Santo António. Members, visitors and new faces are always welcome.</p>
+      <h1>Competitions every Sunday and Wednesday at Parque da Floresta</h1>
+      <p>A friendly members' club playing at Golfe Santo António in the western Algarve. Visitors and new members are always welcome.</p>
       <p class="hero-actions">
         <a class="button" href="{{ root }}fixtures/">See what's on</a>
         <a class="button button-quiet" href="{{ root }}membership/">Join the club</a>
@@ -43,7 +43,6 @@
     <div class="aside-block">
       <h2>Playing as a visitor</h2>
       <p>Visitors are welcome in every competition. To enter, contact the golf reception, and they'll put you on the start sheet.</p>
-      <p>Opening times for the Spike Bar and the restaurants on the complex are on the <a href="https://www.saresorts.com/restaurant/">resort website</a>.</p>
       <p><a class="button" href="{{ root }}contact/">Contact the club</a></p>
     </div>
   </div>
@@ -54,14 +53,31 @@
     <div>
       <h2>Membership</h2>
       <p>Full membership is €140 a year, including the €70 Portuguese Golf Federation fee. You get an official handicap, twice-weekly competitions, the Club Championship, and discounts at the Spike Bar and pro shop.</p>
-      <p>Associate membership, for non-playing partners and friends of the club, is €70 a year.</p>
-      <p><a href="{{ root }}membership/">Membership details</a></p>
+      <p><a class="button" href="{{ root }}membership/">Membership details</a></p>
     </div>
-    <div class="sponsor">
-      <p>Our 2026 sponsor</p>
-      <a href="https://casasdobarlavento.com"><img src="{{ root }}static/img/sponsor-barlavento.png" alt="Casas do Barlavento Real Estate" width="300"></a>
-      <p class="sponsor-note">Thank you to Casas do Barlavento for their local knowledge and their support for the club this year.</p>
+    <div class="aside-block">
+      <h2>Associate membership</h2>
+      <p>For non-playing partners and friends of the club, at €70 a year. Associates join the social events, receive Captain's Chat and vote at the AGM.</p>
     </div>
+  </div>
+</section>
+
+<section class="band sponsor-band">
+  <div class="wrap">
+    <div class="sponsor-head">
+      <h2>Our 2026 sponsor</h2>
+      <p>Floresta Parque Golf Club is delighted to have Casas do Barlavento Real Estate as a valued sponsor for 2026. Their local property knowledge, global insight and support for the community make them a fantastic partner for the year ahead.</p>
+    </div>
+    <a class="sponsor-link" href="https://casasdobarlavento.com" aria-label="Casas do Barlavento Real Estate website">
+      <picture>
+        <source type="image/webp" srcset="{{ root }}static/img/barlavento-logo-1400w.webp">
+        <img class="sponsor-logo" src="{{ root }}static/img/barlavento-logo-1400w.png" alt="Casas do Barlavento Real Estate" width="1400" height="359">
+      </picture>
+      <picture>
+        <source type="image/webp" srcset="{{ root }}static/img/barlavento-hero-700w.webp 700w, {{ root }}static/img/barlavento-hero-1376w.webp 1376w" sizes="(min-width: 76rem) 68rem, 100vw">
+        <img class="sponsor-banner" src="{{ root }}static/img/barlavento-hero-1376w.png" alt="A whitewashed Algarve farmhouse lit at dusk, with the line: Local property knowledge. Global insight." width="1376" height="246">
+      </picture>
+    </a>
   </div>
 </section>
 {% endblock %}
