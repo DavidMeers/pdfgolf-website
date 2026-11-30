@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}Floresta Parque Golf Club</title>
+<meta name="description" content="{{ description or 'Floresta Parque Golf Club at Parque da Floresta, Budens, in the western Algarve. Competitions every Sunday and Wednesday, visitors always welcome.' }}">
+<link rel="icon" href="{{ root }}static/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}static/css/site.css?v={{ build_id }}">
+</head>
+<body class="page-{{ page_id }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="{{ root }}">
+      <img src="{{ root }}static/img/crest.png" alt="" width="56" height="48">
+      <span class="brand-name">Floresta Parque<br>Golf Club</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+      {% for item in nav %}
+        <li><a href="{{ root }}{{ item.href }}"{% if item.id == page_id %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <img src="{{ root }}static/img/crest-white.png" alt="" width="64" height="55">
+      <p class="footer-name">Floresta Parque Golf Club</p>
+      <p>Playing at Golfe Santo António, Parque da Floresta, Budens, Vila do Bispo</p>
+    </div>
+    <div>
+      <p><a href="mailto:pdfgolfclubpdf@outlook.com">pdfgolfclubpdf@outlook.com</a></p>
+      <p>Golf packages: <a href="tel:+351282690054">+351 282 690 054</a></p>
+      <p><a href="https://www.facebook.com/PDFgolfclub">Facebook</a> &nbsp; <a href="https://www.instagram.com/parquedaflorestagolf/">Instagram</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelector('.nav-toggle').addEventListener('click', function () {
+  var open = this.getAttribute('aria-expanded') === 'true';
+  this.setAttribute('aria-expanded', String(!open));
+  document.getElementById('site-nav').classList.toggle('is-open', !open);
+});
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

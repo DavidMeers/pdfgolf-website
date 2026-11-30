@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import board %}
+{% block main %}
+<section class="hero">
+  <picture class="hero-photo">
+    <source type="image/webp" srcset="{{ root }}static/img/hero-sunset-960.webp 960w, {{ root }}static/img/hero-sunset-1920.webp 1920w" sizes="100vw">
+    <img src="{{ root }}static/img/hero-sunset-1920.jpg" srcset="{{ root }}static/img/hero-sunset-960.jpg 960w, {{ root }}static/img/hero-sunset-1920.jpg 1920w" sizes="100vw" alt="Sunset over the fairways at Parque da Floresta, with palm trees in the foreground">
+  </picture>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>A warm welcome at the Spike Bar, and one of the finest views in golfing Algarve</h1>
+      <p>We play competitions every Sunday and Wednesday at Golfe Santo António. Members, visitors and new faces are always welcome.</p>
+      <p class="hero-actions">
+        <a class="button" href="{{ root }}fixtures/">See what's on</a>
+        <a class="button button-quiet" href="{{ root }}membership/">Join the club</a>
+      </p>
+    </div>
+    <div class="hero-board">
+      <p class="hero-board-label">Latest result</p>
+      {{ board(latest, limit=5, heading_level=2) }}
+      <a class="board-more" href="{{ root }}results/">All results</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Next on the tee</h2>
+      <ul class="fixture-list">
+        {% for f in upcoming %}
+        <li class="fixture">
+          <span class="fixture-date"><span class="fixture-dow">{{ f.dow }}</span><span class="fixture-day">{{ f.day }}</span><span class="fixture-mon">{{ f.mon }}</span></span>
+          <span class="fixture-body">
+            <span class="fixture-name">{{ f.name }}</span>
+            {% if f.tees_text or f.detail %}<span class="fixture-meta">{{ [f.tees_text, f.detail] | select | join('. ') }}</span>{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p><a href="{{ root }}fixtures/">Full fixture list</a></p>
+    </div>
+    <div class="aside-block">
+      <h2>Playing as a visitor</h2>
+      <p>Visitors are welcome in every competition. To enter, contact the golf reception, and they'll put you on the start sheet.</p>
+      <p>Opening times for the Spike Bar and the restaurants on the complex are on the <a href="https://www.saresorts.com/restaurant/">resort website</a>.</p>
+      <p><a class="button" href="{{ root }}contact/">Contact the club</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-sky">
+  <div class="wrap split">
+    <div>
+      <h2>Membership</h2>
+      <p>Full membership is €140 a year, including the €70 Portuguese Golf Federation fee. You get an official handicap, twice-weekly competitions, the Club Championship, and discounts at the Spike Bar and pro shop.</p>
+      <p>Associate membership, for non-playing partners and friends of the club, is €70 a year.</p>
+      <p><a href="{{ root }}membership/">Membership details</a></p>
+    </div>
+    <div class="sponsor">
+      <p>Our 2026 sponsor</p>
+      <a href="https://casasdobarlavento.com"><img src="{{ root }}static/img/sponsor-barlavento.png" alt="Casas do Barlavento Real Estate" width="300"></a>
+      <p class="sponsor-note">Thank you to Casas do Barlavento for their local knowledge and their support for the club this year.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

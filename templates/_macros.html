@@ -1,0 +1,33 @@
+{% macro board(c, limit=None, heading_level=3) %}
+<article class="board" data-search="{{ c.search }}">
+  <header class="board-head">
+    <h{{ heading_level }} class="board-title">{{ c.display_name }}</h{{ heading_level }}>
+    <p class="board-date"><time datetime="{{ c.date }}">{{ c.date_long }}</time></p>
+  </header>
+  {% if c.cancelled %}
+    <p class="board-cancelled">{{ c.notes[0] | title }}</p>
+  {% else %}
+  {% for s in c.sections %}
+    <div class="board-section">
+      {% if s.title %}<h{{ heading_level + 1 }} class="board-section-title">{{ s.title_display }}</h{{ heading_level + 1 }}>{% endif %}
+      {% if s.placings %}
+      <ol class="slats">
+        {% for p in (s.placings[:limit] if limit else s.placings) %}
+        <li class="slat{% if p.pos == 1 %} slat-first{% endif %}">
+          <span class="slat-pos">{{ p.pos }}</span>
+          <span class="slat-names">{% if p.team %}<span class="slat-team">{{ p.team }}</span>{% endif %}{% for n in p.names %}<span class="nm">{{ n }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</span>
+          <span class="slat-score">{{ p.score or '' }}{% if p.countback %} <abbr title="Won on countback">c/b</abbr>{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+      {% if s.prizes %}
+      <ul class="prizes">{% for pz in s.prizes %}<li>{{ pz }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  {% endfor %}
+  {% if c.twos %}<p class="board-twos"><span>2s</span> {{ c.twos }}</p>{% endif %}
+  {% for n in (c.notes or []) %}<p class="board-note">{{ n | capitalize }}</p>{% endfor %}
+  {% endif %}
+</article>
+{% endmacro %}

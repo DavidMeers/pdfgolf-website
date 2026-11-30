@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import board %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Results</h1>
+    <p>Every Sunday and Wednesday competition, newest first.</p>
+  </div>
+</div>
+<div class="wrap results-layout">
+  <div class="results-tools">
+    <nav class="year-tabs" aria-label="Season">
+      {% for y in years %}
+      <a href="{{ root }}results/{% if y != years[0] %}{{ y }}/{% endif %}"{% if y == year %} aria-current="page"{% endif %}>{{ y }}</a>
+      {% endfor %}
+    </nav>
+    <div class="search">
+      <label for="name-search">Find a player</label>
+      <input id="name-search" type="search" placeholder="Surname, e.g. Galloway" autocomplete="off">
+      <p class="search-status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="results-list">
+    {% for c in comps %}
+      {% if loop.first or c.month != loop.previtem.month %}<h2 class="month-heading">{{ c.month }}</h2>{% endif %}
+      {{ board(c, heading_level=3) }}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var input = document.getElementById('name-search');
+  var status = document.querySelector('.search-status');
+  var boards = Array.prototype.slice.call(document.querySelectorAll('.results-list .board'));
+  var months = Array.prototype.slice.call(document.querySelectorAll('.month-heading'));
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toUpperCase();
+    var shown = 0;
+    boards.forEach(function (b) {
+      var hit = !q || b.getAttribute('data-search').indexOf(q) !== -1;
+      b.hidden = !hit;
+      if (hit) shown++;
+      b.querySelectorAll('.slat').forEach(function (s) {
+        s.classList.toggle('is-match', !!q && s.textContent.toUpperCase().indexOf(q) !== -1);
+      });
+    });
+    months.forEach(function (m) {
+      var el = m.nextElementSibling, any = false;
+      while (el && !el.classList.contains('month-heading')) { if (!el.hidden) any = true; el = el.nextElementSibling; }
+      m.hidden = !any;
+    });
+    status.textContent = q ? (shown ? shown + ' competition' + (shown === 1 ? '' : 's') + ' in {{ year }} include "' + input.value.trim() + '"' : 'No results for "' + input.value.trim() + '" in {{ year }}. Try another season.') : '';
+  });
+})();
+</script>
+{% endblock %}
