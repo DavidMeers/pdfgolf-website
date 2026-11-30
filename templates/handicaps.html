@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Handicaps</h1>
+    <p>Look up any member's current handicap index, straight from the Portuguese Golf Federation.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="wrap hcp-layout">
+    <div class="hcp-steps">
+      <h2>Find a handicap</h2>
+      <ol class="steps">
+        <li>Type a surname in the <strong>Name</strong> box, or enter a federation number.</li>
+        <li>Choose <strong>Floresta Parque</strong> in the Club list. Leave it on "All" to search every club in Portugal.</li>
+        <li>Press <strong>Search</strong>. The HCP column shows the current handicap index.</li>
+      </ol>
+      <p class="small">The listing is provided by the Portuguese Golf Federation and updates as soon as scores are processed. Use the UK button in the corner of the search for English.</p>
+      <div class="aside-block hcp-help">
+        <h2>Something not right?</h2>
+        <p>If your handicap looks wrong, or a score is missing, contact the club's handicap secretary, {{ secretary.name }}, at <a href="mailto:{{ secretary.email }}">{{ secretary.email }}</a>.</p>
+      </div>
+    </div>
+    <div class="hcp-frame">
+      <iframe src="https://scoring.fpg.pt/lists/linkpage.aspx?page=searchfed&amp;club=All&amp;ack=8428ACK987" title="Portuguese Golf Federation handicap search" loading="lazy"></iframe>
+      <p class="small hcp-fallback">Search not showing? <a href="https://portal.fpg.pt/handicaps-course-rating/pesquisa-de-handicaps/">Open the handicap search on the Federation website</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="band band-sky">
+  <div class="wrap split">
+    <div>
+      <h2>How handicaps work</h2>
+      <p>Handicaps in Portugal follow the World Handicap System. Your handicap index is worked out from the best 8 of your most recent 20 qualifying scores, and is managed for members through the Portuguese Golf Federation as part of your membership.</p>
+      <p>A current handicap lets you enter our competitions and any competition in Portugal that requires one.</p>
+    </div>
+    <div>
+      <h2>Your scores and records</h2>
+      <p>Federation members can log in to myFPG to see their full scoring record, handicap history and federation card.</p>
+      <p><a class="button button-quiet" href="https://area.my.fpg.pt/">Log in to myFPG</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

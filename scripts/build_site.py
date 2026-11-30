@@ -16,6 +16,7 @@ NAV = [
     {"id": "fixtures", "label": "Fixtures", "href": "fixtures/"},
     {"id": "competitions", "label": "Leagues & Knockouts", "href": "competitions/"},
     {"id": "honours", "label": "Honours", "href": "honours/"},
+    {"id": "handicaps", "label": "Handicaps", "href": "handicaps/"},
     {"id": "course", "label": "The Course", "href": "course/"},
     {"id": "membership", "label": "Membership", "href": "membership/"},
     {"id": "news", "label": "Captain's Chat", "href": "news/"},
@@ -153,6 +154,8 @@ def main():
     render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club)
     render("membership.html", "membership/", "membership", title="Membership")
     render("contact.html", "contact/", "contact", title="Contact", club=club)
+    secretary = next(c for c in club["committee"] if c["role"] == "Handicaps")
+    render("handicaps.html", "handicaps/", "handicaps", title="Handicaps", secretary=secretary)
 
     blurbs = {
         "news": "Captain's Chat, the club newsletter, is moving across from the old site next.",

@@ -54,7 +54,7 @@ p { margin: 0 0 1em; max-width: 38em; }
 .site-nav ul { list-style: none; margin: 0; padding: 0.5rem 0; }
 .site-nav a { display: block; padding: 0.6rem 0; color: var(--navy); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--rule); }
 .site-nav a[aria-current="page"] { color: var(--teal); }
-@media (min-width: 76rem) {
+@media (min-width: 80rem) {
   .nav-toggle { display: none; }
   .site-nav { display: block; width: auto; }
   .site-nav ul { display: flex; gap: 1.3rem; padding: 0; }
@@ -225,3 +225,13 @@ p { margin: 0 0 1em; max-width: 38em; }
 .lightbox::backdrop { background: rgba(23,35,58,0.88); }
 .lightbox img { max-width: 96vw; max-height: 86vh; width: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
 .lightbox-close { display: block; margin: 0 0 0.5rem auto; font: inherit; font-weight: 600; color: var(--navy); background: #fff; border: 0; border-radius: 4px; padding: 0.5rem 1.1rem; cursor: pointer; }
+
+/* Handicaps */
+.hcp-layout { display: grid; gap: 2rem; }
+@media (min-width: 60rem) { .hcp-layout { grid-template-columns: 20rem minmax(0, 1fr); gap: 3rem; } }
+.steps { padding-left: 1.4rem; margin: 0 0 1.25rem; }
+.steps li { margin-bottom: 0.6rem; padding-left: 0.2rem; }
+.steps li::marker { font-family: var(--cond); font-weight: 600; color: var(--teal); }
+.hcp-help { margin-top: 2rem; }
+.hcp-frame iframe { width: 100%; min-height: 44rem; border: 1px solid var(--rule); border-radius: 6px; background: #F5F5F5; }
+.hcp-fallback { margin-top: 0.5rem; }
