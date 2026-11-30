@@ -69,16 +69,16 @@ document.querySelector('.nav-toggle').addEventListener('click', function () {
 </script>
 <dialog class="lightbox" aria-label="Full-size image">
   <button type="button" class="lightbox-close">Close</button>
-  <img alt="">
 </dialog>
 <script>
 (function () {
-  var box = document.querySelector('.lightbox'), img = box.querySelector('img');
+  var box = document.querySelector('.lightbox'), img = null;
   document.querySelector('main').addEventListener('click', function (e) {
     var a = e.target.closest('a[href$=".jpg"], a[href$=".png"]');
     if (!a || !box.showModal) return;
     e.preventDefault();
     var inner = a.querySelector('img');
+    if (!img) { img = document.createElement('img'); box.appendChild(img); }
     img.src = a.getAttribute('href');
     img.alt = inner ? inner.alt : '';
     box.showModal();
