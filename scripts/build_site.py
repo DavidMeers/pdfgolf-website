@@ -389,7 +389,7 @@ def main():
         root = "../" * depth
         site_url = os.environ.get("SITE_URL", "https://davidmeers.github.io/pdfgolf-website/").rstrip("/") + "/"
         html = env.get_template(template).render(root=root, nav=NAV, page_id=page_id, build_id=build_id,
-                                                 site_url=site_url, page_path=path, **ctx)
+                                                 site_url=site_url, page_path=path, preview=bool(os.environ.get("PREVIEW")), **ctx)
         # Links to other websites open in a new tab
         own = ("pdfgolf.com", "davidmeers.github.io")
         def _ext(m):
