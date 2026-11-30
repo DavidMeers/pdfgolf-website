@@ -369,3 +369,42 @@ h1 { font-weight: 800; }
 .band-sky .month-heading { margin-top: 1.5rem; font-size: 1.2rem; }
 @media (min-width: 52rem) { .poster-link { position: sticky; top: 1rem; display: block; } }
 @media (max-width: 30rem) { .event { grid-template-columns: 1fr; gap: 0.1rem; } }
+
+/* Captain's Chat */
+.post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.post-card a { display: grid; grid-template-rows: auto 1fr; height: 100%; background: #fff; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; text-decoration: none; color: var(--ink); }
+.post-card a:hover { border-color: var(--teal); }
+.post-card a:hover .post-card-title { color: var(--teal-ink); }
+.post-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.post-card-blank { display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--navy); }
+.post-card-blank img { width: 96px; aspect-ratio: auto; object-fit: contain; opacity: 0.85; }
+.post-card-body { display: block; padding: 1rem 1.2rem 1.3rem; }
+.post-card-meta { display: block; font-size: 0.92rem; color: var(--muted); margin-bottom: 0.3rem; }
+.post-card-title { display: block; font-family: var(--head); font-weight: 700; font-size: 1.25rem; line-height: 1.25; margin-bottom: 0.5rem; }
+.post-card-excerpt { display: block; font-size: 1rem; color: var(--muted); }
+@media (min-width: 60rem) {
+  .post-card-lead { grid-column: 1 / -1; }
+  .post-card-lead a { grid-template-columns: 1.3fr 1fr; grid-template-rows: none; }
+  .post-card-lead img, .post-card-lead .post-card-blank { aspect-ratio: auto; height: 100%; min-height: 20rem; }
+  .post-card-lead .post-card-body { padding: 2rem; align-self: center; }
+  .post-card-lead .post-card-title { font-size: 1.9rem; }
+}
+.prose-wrap { max-width: 50rem; }
+.post-crumb { margin-bottom: 0.75rem; }
+.post-crumb a { color: #CFE3EC; }
+.post-head h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.post-body { padding-top: 2.5rem; padding-bottom: 4rem; }
+.post-body h2 { font-size: 1.45rem; margin-top: 2.2rem; }
+.post-body p, .post-body ul { max-width: none; }
+.post-body ul { padding-left: 1.3rem; margin: 0 0 1.2rem; }
+.post-cover img { width: 100%; border-radius: 8px; margin-bottom: 2rem; height: auto; }
+.post-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0.5rem; margin: 1.5rem 0 2rem; }
+.post-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.post-gallery.is-single { grid-template-columns: 1fr; }
+.post-gallery.is-single img { aspect-ratio: auto; height: auto; }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.post-nav a { text-decoration: none; font-weight: 600; color: var(--navy); }
+.post-nav a span { display: block; font-weight: 500; font-size: 0.9rem; color: var(--muted); }
+.post-nav-older { text-align: right; grid-column: 2; }
+.post-gallery.is-single { justify-items: center; }
+.post-gallery.is-single img { max-height: 40rem; width: auto; max-width: 100%; }

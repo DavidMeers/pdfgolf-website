@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="post">
+  <header class="page-head post-head">
+    <div class="wrap prose-wrap">
+      <p class="post-crumb"><a href="{{ root }}news/">Captain's Chat</a></p>
+      <h1>{{ post.title }}</h1>
+      <p>{{ post.date_long }} &nbsp;|&nbsp; {{ post.author }}</p>
+    </div>
+  </header>
+  <div class="wrap prose-wrap post-body">
+    {% if post.show_cover %}
+    <a class="post-cover" href="{{ root }}{{ post.cover }}"><img src="{{ root }}{{ post.cover }}" alt="" width="1400" height="900"></a>
+    {% endif %}
+    {% for g in post.groups %}
+      {% if g.type == 'h' %}<h2>{{ g.text }}</h2>
+      {% elif g.type == 'p' %}<p>{{ g.html | safe }}</p>
+      {% elif g.type == 'ul' %}<ul>{% for li in g['items'] %}<li>{{ li | safe }}</li>{% endfor %}</ul>
+      {% elif g.type == 'gallery' %}
+        <div class="post-gallery{% if g['items'] | length == 1 %} is-single{% endif %}">
+          {% for im in g['items'] %}<a href="{{ root }}{{ im.src }}"><img src="{{ root }}{{ im.src }}" alt="Photo from {{ post.title }}" width="{{ im.w }}" height="{{ im.h }}" loading="lazy"></a>{% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    <nav class="post-nav" aria-label="More Captain's Chat">
+      {% if newer %}<a class="post-nav-newer" href="{{ root }}news/{{ newer.slug }}/"><span>Newer</span>{{ newer.title }}</a>{% else %}<span></span>{% endif %}
+      {% if older %}<a class="post-nav-older" href="{{ root }}news/{{ older.slug }}/"><span>Older</span>{{ older.title }}</a>{% endif %}
+    </nav>
+  </div>
+</article>
+{% endblock %}

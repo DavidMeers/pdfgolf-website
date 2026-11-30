@@ -165,9 +165,74 @@ def main():
     secretary = next(c for c in club["committee"] if c["role"] == "Handicaps")
     render("handicaps.html", "handicaps/", "handicaps", title="Handicaps", secretary=secretary)
 
-    blurbs = {
-        "news": "Captain's Chat, the club newsletter, is moving across from the old site next.",
-    }
+    # Captain's Chat
+    import glob as _glob
+    import re as _re2
+    from markupsafe import escape as _esc
+    posts = []
+    for f in _glob.glob(os.path.join(ROOT, "data", "news", "*.json")):
+        posts.append(json.load(open(f, encoding="utf-8")))
+    posts.sort(key=lambda p: p["date"], reverse=True)
+
+    def link_html(text, root):
+        def rep(m):
+            href, label = m.group(1), m.group(2)
+            href = href.replace("@@ROOT@@", root)
+            ext = href.startswith("http")
+            return f'<a href="{_esc(href)}"{" rel=\"noopener\"" if ext else ""}>{_esc(label)}</a>'
+        parts = _re2.split(r"(\[\[[^|\]]+\|[^\]]*\]\])", text)
+        out = ""
+        for part in parts:
+            m = _re2.match(r"\[\[([^|\]]+)\|([^\]]*)\]\]", part)
+            out += rep(m) if m else str(_esc(part))
+        return out
+
+    for p in posts:
+        d = dt.date.fromisoformat(p["date"])
+        p["date_long"] = date_long(d)
+        thumb = f"static/img/news/{p['slug']}/thumb.jpg"
+        p["thumb"] = thumb if os.path.exists(os.path.join(ROOT, thumb)) else None
+        first_p = next((b["html"] for b in p["blocks"] if b["type"] == "p" and len(b["html"]) > 80), "")
+        plain = _re2.sub(r"\[\[[^|\]]+\|([^\]]*)\]\]", r"\1", first_p)
+        p["excerpt"] = (plain[:200].rsplit(" ", 1)[0] + "...") if len(plain) > 200 else plain
+        groups = []
+        for b in p["blocks"]:
+            t = b["type"]
+            if t == "img":
+                if groups and groups[-1]["type"] == "gallery":
+                    groups[-1]["items"].append(b)
+                else:
+                    groups.append({"type": "gallery", "items": [b]})
+            elif t == "li":
+                if groups and groups[-1]["type"] == "ul":
+                    groups[-1]["items"].append(b["html"])
+                else:
+                    groups.append({"type": "ul", "items": [b["html"]]})
+            elif t == "h":
+                groups.append({"type": "h", "text": b["text"]})
+            else:
+                groups.append({"type": "p", "html": b["html"]})
+        p["groups_raw"] = groups
+        srcs = {b.get("src") for b in p["blocks"] if b["type"] == "img"}
+        p["show_cover"] = bool(p.get("cover")) and p["cover"] not in srcs
+
+    render("news.html", "news/", "news", title="Captain's Chat",
+           description="News, results and goings-on from the Floresta Parque Golf Club Captain.", posts=posts)
+    for i, p in enumerate(posts):
+        root2 = "../../"
+        post = dict(p)
+        post["groups"] = []
+        for g in p["groups_raw"]:
+            g = dict(g)
+            if g["type"] == "p":
+                g["html"] = link_html(g["html"], root2)
+            elif g["type"] == "ul":
+                g["items"] = [link_html(x, root2) for x in g["items"]]
+            post["groups"].append(g)
+        render("post.html", f"news/{p['slug']}/", "news", title=p["title"], description=p["excerpt"], post=post,
+               newer=posts[i - 1] if i > 0 else None, older=posts[i + 1] if i + 1 < len(posts) else None)
+
+    blurbs = {}
     for item in NAV:
         if item["id"] in blurbs:
             render("placeholder.html", item["href"], item["id"], title=item["label"], blurb=blurbs[item["id"]])
