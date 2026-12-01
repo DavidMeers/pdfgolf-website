@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>The club on your phone</h1>
+    <p>Add the website to your home screen and it opens like an app: full screen, with the club crest as its icon. Results, fixtures and Captain's Chat are one tap away.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="wrap app-layout">
+    <div class="app-icon-demo">
+      <img src="{{ root }}static/img/app/icon-512.png" alt="The app icon: the white club crest on navy" width="160" height="160">
+      <p class="app-icon-label">FPGC</p>
+      <p class="app-ready" id="app-ready" hidden>You're already using the app.</p>
+      <p id="app-install-wrap" hidden><button type="button" class="button" id="app-install">Install the app</button></p>
+    </div>
+    <div class="app-steps">
+      <section>
+        <h2>iPhone or iPad</h2>
+        <ol>
+          <li>Open this website in <strong>Safari</strong>.</li>
+          <li>Tap the <strong>Share</strong> button, the square with an arrow pointing up, at the bottom of the screen (at the top on an iPad).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong>. The crest appears on your home screen.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Android</h2>
+        <ol>
+          <li>Open this website in <strong>Chrome</strong>.</li>
+          <li>Tap the <strong>three dots</strong> at the top right.</li>
+          <li>Tap <strong>Add to home screen</strong> or <strong>Install app</strong>.</li>
+          <li>Tap <strong>Install</strong> or <strong>Add</strong> to confirm.</li>
+        </ol>
+      </section>
+      <p class="app-note">It always shows the latest results when you have signal, and the pages you've opened before still work without signal on the course. There's nothing to download from an app store and nothing to update.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (standalone) { document.getElementById('app-ready').hidden = false; return; }
+  var deferred = null, wrap = document.getElementById('app-install-wrap');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; wrap.hidden = false; });
+  document.getElementById('app-install').addEventListener('click', function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.finally(function () { deferred = null; wrap.hidden = true; });
+  });
+})();
+</script>
+{% endblock %}

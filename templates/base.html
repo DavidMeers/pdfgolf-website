@@ -6,7 +6,13 @@
 <title>{% if title %}{{ title }} | {% endif %}Floresta Parque Golf Club</title>
 <meta name="description" content="{{ description or 'Floresta Parque Golf Club at Parque da Floresta, Budens, in the western Algarve. Competitions every Sunday and Wednesday, visitors always welcome.' }}">
 <link rel="icon" href="{{ root }}static/img/favicon.png">
-<link rel="apple-touch-icon" href="{{ site_url }}static/img/crest.png">
+<link rel="apple-touch-icon" href="{{ root }}static/img/app/apple-touch-icon.png">
+{% if not preview %}<link rel="manifest" href="{{ root }}static/manifest.webmanifest">{% endif %}
+<meta name="theme-color" content="#0E2236">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FPGC">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="canonical" href="{{ site_url }}{{ page_path }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Floresta Parque Golf Club">
@@ -57,6 +63,7 @@
       <p><a href="mailto:pdfgolfclubpdf@outlook.com">pdfgolfclubpdf@outlook.com</a></p>
       <p>Golf packages: <a href="tel:+351282690054">+351 282 690 054</a></p>
       <p><a href="https://www.facebook.com/PDFgolfclub">Facebook</a> &nbsp; <a href="https://www.instagram.com/parquedaflorestagolf/">Instagram</a></p>
+      <p><a href="{{ root }}app/">Put the club on your phone's home screen</a></p>
     </div>
   </div>
 </footer>
@@ -87,6 +94,11 @@ document.querySelector('.nav-toggle').addEventListener('click', function () {
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
 })();
 </script>
+{% if not preview %}<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('{{ root }}sw.js').catch(function () {}); });
+}
+</script>{% endif %}
 {% block scripts %}{% endblock %}
 </body>
 </html>

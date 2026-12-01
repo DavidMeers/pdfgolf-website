@@ -586,3 +586,19 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .map-info address { font-style: normal; margin: 0 0 1.25rem; line-height: 1.6; }
 .map-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .map-blocked { margin: 0; padding: 4rem 2rem; text-align: center; color: var(--muted); max-width: none; }
+
+/* Home screen app page */
+.app-layout { display: grid; gap: 2.5rem; align-items: start; }
+.app-layout > * { min-width: 0; }
+@media (min-width: 52rem) { .app-layout { grid-template-columns: 16rem 1fr; gap: 4rem; } }
+.app-icon-demo { text-align: center; background: var(--sky); padding: 2rem 1.5rem; border-top: 4px solid var(--teal); }
+.app-icon-demo img { border-radius: 22%; box-shadow: 0 6px 18px rgba(14,34,54,0.25); margin: 0 auto; }
+.app-icon-label { font-weight: 600; margin: 0.75rem 0 0; }
+.app-ready { font-weight: 600; color: var(--teal-deep); margin: 1rem 0 0; }
+#app-install-wrap { margin: 1.25rem 0 0; }
+.app-steps { display: grid; gap: 2rem; }
+@media (min-width: 40rem) { .app-steps { grid-template-columns: 1fr 1fr; } .app-note { grid-column: 1 / -1; } }
+.app-steps h2 { font-size: 1.5rem; }
+.app-steps ol { margin: 0; padding-left: 1.25rem; }
+.app-steps li { margin-bottom: 0.6rem; }
+.app-note { color: var(--muted); margin: 0; }

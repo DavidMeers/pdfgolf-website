@@ -352,6 +352,49 @@ def write_calendar(path, fixtures, fx_data, events):
         fh.write("\r\n".join(fold(l) for l in lines) + "\r\n")
 
 
+SERVICE_WORKER = """// Floresta Parque Golf Club: lets the site open from the home screen and work offline.
+// Pages always come fresh from the network when there is signal; the saved copy is only used offline.
+const CACHE = 'fpgc-__BUILD__';
+const CORE = ['./', 'results/', 'fixtures/', 'news/', 'contact/', 'static/css/site.css',
+  'static/img/crest.png', 'static/img/crest-white.png', 'static/img/app/icon-192.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('fpgc-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy));
+      return res;
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match('./'))));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => {
+    const net = fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => hit);
+    return hit || net;
+  }));
+});
+"""
+
+
+def write_service_worker(path, build_id):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(SERVICE_WORKER.replace("__BUILD__", build_id))
+
+
 def prepare_fixtures(today):
     data = json.load(open(os.path.join(ROOT, "data", "fixtures.json"), encoding="utf-8"))
     out = []
@@ -377,6 +420,8 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "static"), os.path.join(OUT, "static"))
     build_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
+    if not os.environ.get("PREVIEW"):
+        write_service_worker(os.path.join(OUT, "sw.js"), build_id)
 
     # Current captain: the latest entry on the Club Captains honours list
     _hon = json.load(open(os.path.join(ROOT, "data", "honours.json"), encoding="utf-8"))
@@ -474,6 +519,8 @@ def main():
         m["date_short"] = f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
     render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club)
     render("membership.html", "membership/", "membership", title="Membership")
+    render("app.html", "app/", "app", title="The club on your phone",
+           description="Add Floresta Parque Golf Club to your phone's home screen and open it like an app.")
     if os.environ.get("PROTOTYPES"):
         build_prototypes(render, played, club)
     render("contact.html", "contact/", "contact", title="Contact", club=club)
