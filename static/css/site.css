@@ -650,5 +650,9 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .wx-meta { font-size: 0.9rem; color: var(--sky); }
 .weather-credit { margin: 1.25rem 0 0; font-size: 0.9rem; color: var(--sky); max-width: none; }
 @media (min-width: 40rem) { .weather-days { grid-template-columns: repeat(6, 1fr); } }
-@media (min-width: 64rem) { .weather { grid-template-columns: minmax(20rem, 1fr) 3fr; align-items: center; } }
+@media (min-width: 84rem) { .weather { grid-template-columns: minmax(20rem, 1fr) 3fr; align-items: center; } }
 .wx-comp-name { font-size: 0.85rem; line-height: 1.25; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.wx-comp-slot { min-height: 3.9rem; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; width: 100%; }
+.wx-comp-name { overflow-wrap: anywhere; }
+.wx-meta { white-space: nowrap; }

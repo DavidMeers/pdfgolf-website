@@ -153,11 +153,11 @@
       var rain = dd.precipitation_probability_max[i];
       h += '<li class="wx-day' + (comp ? ' wx-comp' : '') + '">'
         + '<p class="wx-dayname">' + name + (i > 1 ? ' <span>' + dt.getDate() + '</span>' : '') + '</p>'
-        + (comp ? '<p class="wx-tag">Comp day</p><p class="wx-comp-name">' + comp.replace(/[&<>]/g, '') + '</p>' : '')
+        + '<div class="wx-comp-slot">' + (comp ? '<p class="wx-tag">Comp day</p><p class="wx-comp-name">' + comp.replace(/[&<>]/g, '') + '</p>' : '') + '</div>'
         + glyph(dk[0], 'wx-small') + '<p class="sr">' + dk[1] + '</p>'
         + '<p class="wx-range"><strong>' + r(dd.temperature_2m_max[i]) + '&deg;</strong> ' + r(dd.temperature_2m_min[i]) + '&deg;</p>'
         + '<p class="wx-meta">Rain ' + (rain == null ? '?' : rain) + '%</p>'
-        + '<p class="wx-meta">Wind ' + r(dd.wind_speed_10m_max[i]) + ' km/h</p></li>';
+        + '<p class="wx-meta">Wind ' + r(dd.wind_speed_10m_max[i]) + '&nbsp;km/h</p></li>';
     }
     box.innerHTML = h + '</ol>';
   }).catch(fail);
