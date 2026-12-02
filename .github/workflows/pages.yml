@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Daily rebuild so the Interclub league table stays current
+    - cron: "23 5 * * *"
 
 permissions:
   contents: read
@@ -25,6 +28,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Build site
         run: |
+          python scripts/fetch_interclub.py
           python scripts/build_results.py
           python scripts/build_site.py
           touch public/.nojekyll

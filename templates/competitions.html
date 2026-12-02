@@ -52,9 +52,27 @@
 </section>
 
 <section class="band" id="interclub">
+  {% if league and league.us %}
+  {% set us = league.us %}
+  <div class="wrap league">
+    <h2>Interclub Algarve league table</h2>
+    <p class="league-lead">{% if us.final %}Final standings: the club finished <strong>{{ ordinal(us.pos) }} in Division {{ us.division }}</strong>{% else %}The club is currently <strong>{{ ordinal(us.pos) }} in Division {{ us.division }}</strong>{% endif %} with {{ us.overall.total }} points ({{ us.home.points }} at home, {{ us.away.total }} away).</p>
+    {% for d in league.divisions %}
+    {% if not d.ours %}<details class="league-more"><summary>Division {{ d.division }}</summary>{% else %}<h3>Division {{ d.division }}{% if d.final %} <span class="league-tag">Final</span>{% endif %}</h3>{% endif %}
+    <div class="table-scroll">
+      <table class="winners league-table">
+        <thead><tr><th scope="col" class="num">#</th><th scope="col">Team</th><th scope="col" class="num"><span class="lg">Played</span><span class="sh" aria-hidden="true">P</span></th><th scope="col" class="num opt">Won</th><th scope="col" class="num opt">Lost</th><th scope="col" class="num opt">Drawn</th><th scope="col" class="num"><span class="lg">Points</span><span class="sh" aria-hidden="true">Pts</span></th><th scope="col" class="num"><span class="lg">Bonus</span><span class="sh" aria-hidden="true">Bon</span></th><th scope="col" class="num">Total</th></tr></thead>
+        <tbody>{% for t in d.teams %}<tr{% if t.ours %} class="is-us"{% endif %}><td class="num">{{ t.pos }}</td><th scope="row"><a href="https://interclubalgarve.com/teams/{{ t.slug }}">{{ t.team }}</a></th><td class="num">{{ t.overall.played }}</td><td class="num opt">{{ t.overall.won }}</td><td class="num opt">{{ t.overall.lost }}</td><td class="num opt">{{ t.overall.drawn }}</td><td class="num">{{ t.overall.points }}</td><td class="num">{{ t.overall.bonus }}</td><td class="num total">{{ t.overall.total }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    {% if not d.ours %}</details>{% endif %}
+    {% endfor %}
+    <p class="table-note">Won, lost and drawn count the individual games within each fixture. Tables from <a href="https://interclubalgarve.com/leaderboard/">interclubalgarve.com</a>, last checked {{ league.checked_long }}. Results are entered there by each club.</p>
+  </div>
+  {% endif %}
   <div class="wrap split">
     <div>
-      <h2>Interclub {{ club.interclub.season }}</h2>
+      <h2>Our {{ club.interclub.season }} fixtures</h2>
       <p>{{ club.interclub.cup }}</p>
       <div class="table-scroll">
         <table class="winners">

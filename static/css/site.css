@@ -656,3 +656,24 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .wx-comp-slot { min-height: 3.9rem; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; width: 100%; }
 .wx-comp-name { overflow-wrap: anywhere; }
 .wx-meta { white-space: nowrap; }
+
+/* Interclub league table */
+.league { margin-bottom: 3rem; }
+.league-lead { font-size: 1.2rem; max-width: 40em; }
+.league h3 { margin: 1.5rem 0 0.5rem; display: flex; align-items: center; gap: 0.6rem; }
+.league-tag { font-family: var(--cond); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; background: var(--sky); color: var(--teal-ink); padding: 0.1rem 0.5rem; border-radius: 3px; }
+.league-table { font-variant-numeric: tabular-nums; }
+.league-table .num { text-align: right; white-space: nowrap; }
+.league-table thead th.num { text-align: right; }
+.league-table tbody th { font-weight: 500; white-space: nowrap; }
+.league-table tbody th a { color: var(--ink); text-decoration: none; }
+.league-table tbody th a:hover { text-decoration: underline; color: var(--teal-ink); }
+.league-table .total { font-weight: 700; }
+.league-table tr.is-us td, .league-table tr.is-us th { background: var(--sky); font-weight: 700; }
+.league-table tr.is-us td:first-child { box-shadow: inset 4px 0 0 var(--teal); }
+.league-more { margin: 0.75rem 0; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+.league-more summary { cursor: pointer; padding: 0.6rem 0.9rem; font-family: var(--head); font-weight: 700; color: var(--navy); }
+.league-more .table-scroll { margin: 0; }
+@media (max-width: 40rem) { .league-table th, .league-table td { padding: 0.45rem 0.4rem; } .league-table .opt { display: none; } .league-table .lg { display: none; } }
+.league-table .sh { display: none; }
+@media (max-width: 40rem) { .league-table .sh { display: inline; } }

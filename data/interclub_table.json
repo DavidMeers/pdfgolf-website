@@ -1,0 +1,652 @@
+{
+ "source": "https://interclubalgarve.com/leaderboard/",
+ "checked": "2026-12-02",
+ "divisions": [
+  {
+   "division": 1,
+   "teams": [
+    {
+     "team": "Vale do Lobo",
+     "slug": "vale-do-lobo",
+     "home": {
+      "played": 6,
+      "won": 20,
+      "lost": 7,
+      "drawn": 3,
+      "points": 43
+     },
+     "away": {
+      "played": 6,
+      "won": 11,
+      "lost": 14,
+      "drawn": 5,
+      "points": 27,
+      "bonus": 3,
+      "total": 30
+     },
+     "overall": {
+      "played": 12,
+      "won": 31,
+      "lost": 21,
+      "drawn": 8,
+      "points": 70,
+      "bonus": 3,
+      "total": 73
+     },
+     "pos": 1
+    },
+    {
+     "team": "Alto",
+     "slug": "alto",
+     "home": {
+      "played": 6,
+      "won": 21,
+      "lost": 5,
+      "drawn": 4,
+      "points": 46
+     },
+     "away": {
+      "played": 6,
+      "won": 11,
+      "lost": 17,
+      "drawn": 2,
+      "points": 24,
+      "bonus": 2,
+      "total": 26
+     },
+     "overall": {
+      "played": 12,
+      "won": 32,
+      "lost": 22,
+      "drawn": 6,
+      "points": 70,
+      "bonus": 2,
+      "total": 72
+     },
+     "pos": 2
+    },
+    {
+     "team": "Parque da Floresta",
+     "slug": "parque-da-floresta",
+     "home": {
+      "played": 6,
+      "won": 22,
+      "lost": 4,
+      "drawn": 4,
+      "points": 48
+     },
+     "away": {
+      "played": 6,
+      "won": 7,
+      "lost": 19,
+      "drawn": 4,
+      "points": 18,
+      "bonus": 0,
+      "total": 18
+     },
+     "overall": {
+      "played": 12,
+      "won": 29,
+      "lost": 23,
+      "drawn": 8,
+      "points": 66,
+      "bonus": 0,
+      "total": 66
+     },
+     "pos": 3
+    },
+    {
+     "team": "Amendoeira",
+     "slug": "amendoeira",
+     "home": {
+      "played": 6,
+      "won": 18,
+      "lost": 9,
+      "drawn": 3,
+      "points": 39
+     },
+     "away": {
+      "played": 6,
+      "won": 7,
+      "lost": 20,
+      "drawn": 3,
+      "points": 17,
+      "bonus": 1,
+      "total": 18
+     },
+     "overall": {
+      "played": 12,
+      "won": 25,
+      "lost": 29,
+      "drawn": 6,
+      "points": 56,
+      "bonus": 1,
+      "total": 57
+     },
+     "pos": 4
+    },
+    {
+     "team": "Vila Sol",
+     "slug": "vila-sol",
+     "home": {
+      "played": 6,
+      "won": 15,
+      "lost": 13,
+      "drawn": 2,
+      "points": 32
+     },
+     "away": {
+      "played": 6,
+      "won": 9,
+      "lost": 15,
+      "drawn": 6,
+      "points": 24,
+      "bonus": 0,
+      "total": 24
+     },
+     "overall": {
+      "played": 12,
+      "won": 24,
+      "lost": 28,
+      "drawn": 8,
+      "points": 56,
+      "bonus": 0,
+      "total": 56
+     },
+     "pos": 5
+    },
+    {
+     "team": "Levante",
+     "slug": "levante",
+     "home": {
+      "played": 6,
+      "won": 18,
+      "lost": 6,
+      "drawn": 6,
+      "points": 42
+     },
+     "away": {
+      "played": 6,
+      "won": 5,
+      "lost": 24,
+      "drawn": 1,
+      "points": 11,
+      "bonus": 0,
+      "total": 11
+     },
+     "overall": {
+      "played": 12,
+      "won": 23,
+      "lost": 30,
+      "drawn": 7,
+      "points": 53,
+      "bonus": 0,
+      "total": 53
+     },
+     "pos": 6
+    },
+    {
+     "team": "Boavista",
+     "slug": "boavista",
+     "home": {
+      "played": 6,
+      "won": 17,
+      "lost": 10,
+      "drawn": 3,
+      "points": 37
+     },
+     "away": {
+      "played": 6,
+      "won": 4,
+      "lost": 22,
+      "drawn": 4,
+      "points": 12,
+      "bonus": 0,
+      "total": 12
+     },
+     "overall": {
+      "played": 12,
+      "won": 21,
+      "lost": 32,
+      "drawn": 7,
+      "points": 49,
+      "bonus": 0,
+      "total": 49
+     },
+     "pos": 7
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "teams": [
+    {
+     "team": "Tavira",
+     "slug": "tavira",
+     "home": {
+      "played": 6,
+      "won": 22,
+      "lost": 8,
+      "drawn": 0,
+      "points": 44
+     },
+     "away": {
+      "played": 6,
+      "won": 13,
+      "lost": 13,
+      "drawn": 4,
+      "points": 30,
+      "bonus": 3,
+      "total": 33
+     },
+     "overall": {
+      "played": 12,
+      "won": 35,
+      "lost": 21,
+      "drawn": 4,
+      "points": 74,
+      "bonus": 3,
+      "total": 77
+     },
+     "pos": 1
+    },
+    {
+     "team": "Espiche",
+     "slug": "espiche",
+     "home": {
+      "played": 6,
+      "won": 17,
+      "lost": 8,
+      "drawn": 5,
+      "points": 39
+     },
+     "away": {
+      "played": 6,
+      "won": 12,
+      "lost": 16,
+      "drawn": 2,
+      "points": 26,
+      "bonus": 2,
+      "total": 28
+     },
+     "overall": {
+      "played": 12,
+      "won": 29,
+      "lost": 24,
+      "drawn": 7,
+      "points": 65,
+      "bonus": 2,
+      "total": 67
+     },
+     "pos": 2
+    },
+    {
+     "team": "Palmares",
+     "slug": "palmares",
+     "home": {
+      "played": 6,
+      "won": 21,
+      "lost": 8,
+      "drawn": 1,
+      "points": 43
+     },
+     "away": {
+      "played": 6,
+      "won": 10,
+      "lost": 17,
+      "drawn": 3,
+      "points": 23,
+      "bonus": 1,
+      "total": 24
+     },
+     "overall": {
+      "played": 12,
+      "won": 31,
+      "lost": 25,
+      "drawn": 4,
+      "points": 66,
+      "bonus": 1,
+      "total": 67
+     },
+     "pos": 3
+    },
+    {
+     "team": "Quinta do Lago",
+     "slug": "quinta-do-lago",
+     "home": {
+      "played": 6,
+      "won": 16,
+      "lost": 7,
+      "drawn": 7,
+      "points": 39
+     },
+     "away": {
+      "played": 6,
+      "won": 8,
+      "lost": 17,
+      "drawn": 5,
+      "points": 21,
+      "bonus": 2,
+      "total": 23
+     },
+     "overall": {
+      "played": 12,
+      "won": 24,
+      "lost": 24,
+      "drawn": 12,
+      "points": 60,
+      "bonus": 2,
+      "total": 62
+     },
+     "pos": 4
+    },
+    {
+     "team": "Penina",
+     "slug": "penina",
+     "home": {
+      "played": 6,
+      "won": 19,
+      "lost": 8,
+      "drawn": 3,
+      "points": 41
+     },
+     "away": {
+      "played": 6,
+      "won": 6,
+      "lost": 23,
+      "drawn": 1,
+      "points": 13,
+      "bonus": 1,
+      "total": 14
+     },
+     "overall": {
+      "played": 12,
+      "won": 25,
+      "lost": 31,
+      "drawn": 4,
+      "points": 54,
+      "bonus": 1,
+      "total": 55
+     },
+     "pos": 5
+    },
+    {
+     "team": "Laranjal",
+     "slug": "laranjal",
+     "home": {
+      "played": 6,
+      "won": 17,
+      "lost": 9,
+      "drawn": 4,
+      "points": 38
+     },
+     "away": {
+      "played": 6,
+      "won": 5,
+      "lost": 20,
+      "drawn": 5,
+      "points": 15,
+      "bonus": 0,
+      "total": 15
+     },
+     "overall": {
+      "played": 12,
+      "won": 22,
+      "lost": 29,
+      "drawn": 9,
+      "points": 53,
+      "bonus": 0,
+      "total": 53
+     },
+     "pos": 6
+    },
+    {
+     "team": "Carvoiero",
+     "slug": "carvoeiro",
+     "home": {
+      "played": 6,
+      "won": 12,
+      "lost": 16,
+      "drawn": 2,
+      "points": 26
+     },
+     "away": {
+      "played": 6,
+      "won": 10,
+      "lost": 18,
+      "drawn": 2,
+      "points": 22,
+      "bonus": 1,
+      "total": 23
+     },
+     "overall": {
+      "played": 12,
+      "won": 22,
+      "lost": 34,
+      "drawn": 4,
+      "points": 48,
+      "bonus": 1,
+      "total": 49
+     },
+     "pos": 7
+    }
+   ]
+  },
+  {
+   "division": 3,
+   "teams": [
+    {
+     "team": "Pinheiros Altos",
+     "slug": "pinheiros-altos",
+     "home": {
+      "played": 6,
+      "won": 22,
+      "lost": 7,
+      "drawn": 1,
+      "points": 45
+     },
+     "away": {
+      "played": 6,
+      "won": 11,
+      "lost": 14,
+      "drawn": 5,
+      "points": 27,
+      "bonus": 2,
+      "total": 29
+     },
+     "overall": {
+      "played": 12,
+      "won": 33,
+      "lost": 21,
+      "drawn": 6,
+      "points": 72,
+      "bonus": 2,
+      "total": 74
+     },
+     "pos": 1
+    },
+    {
+     "team": "Quinta do Vale",
+     "slug": "quinta-do-vale",
+     "home": {
+      "played": 6,
+      "won": 17,
+      "lost": 10,
+      "drawn": 3,
+      "points": 37
+     },
+     "away": {
+      "played": 6,
+      "won": 11,
+      "lost": 13,
+      "drawn": 6,
+      "points": 28,
+      "bonus": 1,
+      "total": 29
+     },
+     "overall": {
+      "played": 12,
+      "won": 28,
+      "lost": 23,
+      "drawn": 9,
+      "points": 65,
+      "bonus": 1,
+      "total": 66
+     },
+     "pos": 2
+    },
+    {
+     "team": "Serra de Monchique",
+     "slug": "serra-de-monchique",
+     "home": {
+      "played": 6,
+      "won": 17,
+      "lost": 10,
+      "drawn": 3,
+      "points": 37
+     },
+     "away": {
+      "played": 6,
+      "won": 12,
+      "lost": 16,
+      "drawn": 2,
+      "points": 26,
+      "bonus": 2,
+      "total": 28
+     },
+     "overall": {
+      "played": 12,
+      "won": 29,
+      "lost": 26,
+      "drawn": 5,
+      "points": 63,
+      "bonus": 2,
+      "total": 65
+     },
+     "pos": 3
+    },
+    {
+     "team": "Vilamoura",
+     "slug": "vilamoura",
+     "home": {
+      "played": 6,
+      "won": 16,
+      "lost": 12,
+      "drawn": 2,
+      "points": 34
+     },
+     "away": {
+      "played": 6,
+      "won": 10,
+      "lost": 13,
+      "drawn": 7,
+      "points": 27,
+      "bonus": 1,
+      "total": 28
+     },
+     "overall": {
+      "played": 12,
+      "won": 26,
+      "lost": 25,
+      "drawn": 9,
+      "points": 61,
+      "bonus": 1,
+      "total": 62
+     },
+     "pos": 4
+    },
+    {
+     "team": "Silves International",
+     "slug": "silves-international",
+     "home": {
+      "played": 6,
+      "won": 13,
+      "lost": 12,
+      "drawn": 5,
+      "points": 31
+     },
+     "away": {
+      "played": 6,
+      "won": 13,
+      "lost": 16,
+      "drawn": 1,
+      "points": 27,
+      "bonus": 3,
+      "total": 30
+     },
+     "overall": {
+      "played": 12,
+      "won": 26,
+      "lost": 28,
+      "drawn": 6,
+      "points": 58,
+      "bonus": 3,
+      "total": 61
+     },
+     "pos": 5
+    },
+    {
+     "team": "Salgados",
+     "slug": "salgados",
+     "home": {
+      "played": 6,
+      "won": 14,
+      "lost": 11,
+      "drawn": 5,
+      "points": 33
+     },
+     "away": {
+      "played": 6,
+      "won": 9,
+      "lost": 17,
+      "drawn": 4,
+      "points": 22,
+      "bonus": 1,
+      "total": 23
+     },
+     "overall": {
+      "played": 12,
+      "won": 23,
+      "lost": 28,
+      "drawn": 9,
+      "points": 55,
+      "bonus": 1,
+      "total": 56
+     },
+     "pos": 6
+    },
+    {
+     "team": "Morgado",
+     "slug": "morgado",
+     "home": {
+      "played": 6,
+      "won": 11,
+      "lost": 11,
+      "drawn": 8,
+      "points": 30
+     },
+     "away": {
+      "played": 6,
+      "won": 7,
+      "lost": 21,
+      "drawn": 2,
+      "points": 16,
+      "bonus": 1,
+      "total": 17
+     },
+     "overall": {
+      "played": 12,
+      "won": 18,
+      "lost": 32,
+      "drawn": 10,
+      "points": 46,
+      "bonus": 1,
+      "total": 47
+     },
+     "pos": 7
+    }
+   ]
+  }
+ ],
+ "changed": "2026-12-02"
+}

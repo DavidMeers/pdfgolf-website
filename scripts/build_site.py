@@ -439,6 +439,8 @@ def main():
     _notice = json.load(open(os.path.join(ROOT, "data", "notice.json"), encoding="utf-8"))
     notice = _notice if _notice.get("active") else None
 
+    env.globals["ordinal"] = ordinal
+
     def render(template, path, page_id, **ctx):
         ctx.setdefault("captain_surname", captain_surname)
         ctx.setdefault("notice", notice)
@@ -538,7 +540,23 @@ def main():
     for m in club["interclub"]["league"]:
         d = dt.date.fromisoformat(m["date"])
         m["date_short"] = f"{d.strftime('%a')} {d.day} {d.strftime('%b')}"
-    render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club)
+    # Interclub Algarve league tables (refreshed by scripts/fetch_interclub.py)
+    league = None
+    _lt = os.path.join(ROOT, "data", "interclub_table.json")
+    if os.path.exists(_lt):
+        league = json.load(open(_lt, encoding="utf-8"))
+        for d in league["divisions"]:
+            n = len(d["teams"])
+            d["ours"] = any(t["slug"] == "parque-da-floresta" for t in d["teams"])
+            d["final"] = all(t["overall"]["played"] == 2 * (n - 1) for t in d["teams"])
+            for t in d["teams"]:
+                t["ours"] = t["slug"] == "parque-da-floresta"
+                if t["ours"]:
+                    league["us"] = dict(t, division=d["division"], final=d["final"])
+        league["divisions"].sort(key=lambda d: not d["ours"])
+        _c = dt.date.fromisoformat(league["checked"])
+        league["checked_long"] = f"{_c.day} {_c.strftime('%B %Y')}"
+    render("competitions.html", "competitions/", "competitions", title="Leagues and knockouts", club=club, league=league)
     render("membership.html", "membership/", "membership", title="Membership")
     render("app.html", "app/", "app", title="The club on your phone",
            description="Add Floresta Parque Golf Club to your phone's home screen and open it like an app.")
