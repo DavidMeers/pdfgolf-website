@@ -119,7 +119,14 @@ document.querySelector('.nav-toggle').addEventListener('click', function () {
 </script>
 {% if not preview %}<script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('{{ root }}sw.js').catch(function () {}); });
+  // When a new version of the site is published, swap in its offline helper and refresh once
+  var hadHelper = !!navigator.serviceWorker.controller, refreshed = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadHelper || refreshed) return;
+    refreshed = true;
+    window.location.reload();
+  });
+  window.addEventListener('load', function () { navigator.serviceWorker.register('{{ root }}sw.js', { updateViaCache: 'none' }).catch(function () {}); });
 }
 </script>{% endif %}
 {% block scripts %}{% endblock %}

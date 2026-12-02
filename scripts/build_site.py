@@ -379,13 +379,20 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => caches.match(req).then((hit) => hit || caches.match('./'))));
     return;
   }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => {
-    const net = fetch(req).then((res) => {
+  // Stylesheets and scripts: always the latest from the network, the saved copy only when offline
+  const path = new URL(req.url).pathname;
+  if (path.endsWith('.css') || path.endsWith('.js') || path.endsWith('.webmanifest')) {
+    e.respondWith(fetch(req).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
       return res;
-    }).catch(() => hit);
-    return hit || net;
-  }));
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
+  // Images: the saved copy if we have exactly this one, otherwise fetch and save it
+  e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+    return res;
+  })));
 });
 """
 
