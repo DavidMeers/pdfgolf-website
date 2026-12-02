@@ -1,6 +1,74 @@
 {
  "competitions": [
   {
+   "date": "2026-12-02",
+   "name": "MONTHLY MEDAL",
+   "sections": [
+    {
+     "title": "DIVISION 1",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "R ENTWISTLE"
+       ],
+       "score": "70"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "S MIRREN"
+       ],
+       "score": "71"
+      }
+     ]
+    },
+    {
+     "title": "DIVISION 2",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "B MURPHY"
+       ],
+       "score": "69",
+       "countback": true
+      },
+      {
+       "pos": 2,
+       "names": [
+        "M BERRY"
+       ],
+       "score": "69"
+      }
+     ]
+    },
+    {
+     "title": "LADIES",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "A DE JONGH"
+       ],
+       "score": "78",
+       "countback": true
+      },
+      {
+       "pos": 2,
+       "names": [
+        "J DALLING"
+       ],
+       "score": "78"
+      }
+     ]
+    }
+   ],
+   "twos": "S MIRREN X2, P MCDONAGH, M HALL, B DAVIES, A DE JONGH X2, P NOONE",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-11-29",
    "name": "20/20",
    "sections": [
