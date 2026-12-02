@@ -428,8 +428,13 @@ def main():
     _caps = next(t for t in _hon["trophies"] if t["trophy"] == "CLUB CAPTAINS")["entries"]
     captain_surname = _caps[-1]["Name"].split()[-1].title()
 
+    # Site-wide notice banner (data/notice.json)
+    _notice = json.load(open(os.path.join(ROOT, "data", "notice.json"), encoding="utf-8"))
+    notice = _notice if _notice.get("active") else None
+
     def render(template, path, page_id, **ctx):
         ctx.setdefault("captain_surname", captain_surname)
+        ctx.setdefault("notice", notice)
         depth = path.count("/")
         root = "../" * depth
         site_url = os.environ.get("SITE_URL", "https://davidmeers.github.io/pdfgolf-website/").rstrip("/") + "/"

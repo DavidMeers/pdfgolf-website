@@ -33,6 +33,29 @@
 </head>
 <body class="page-{{ page_id }}">
 <a class="skip" href="#main">Skip to content</a>
+{% if notice %}
+<aside class="notice" id="notice" aria-label="Site notice" data-notice="{{ notice.id }}">
+  <div class="wrap notice-inner">
+    <p class="notice-text">{% if notice.label %}<span class="notice-label">{{ notice.label }}</span> {% endif %}<strong>{{ notice.headline }}</strong>{% if notice.text %} {{ notice.text }}{% endif %}</p>
+    {% if notice.links %}
+    <ul class="notice-links">
+      {% for l in notice.links %}<li><a href="{{ root }}{{ l.href }}">{{ l.text }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+    <button type="button" class="notice-close" aria-label="Close this notice">&times;</button>
+  </div>
+</aside>
+<script>
+(function () {
+  var n = document.getElementById('notice'), key = 'notice-closed:' + n.getAttribute('data-notice');
+  try { if (localStorage.getItem(key)) { n.hidden = true; return; } } catch (e) {}
+  n.querySelector('.notice-close').addEventListener('click', function () {
+    n.hidden = true;
+    try { localStorage.setItem(key, '1'); } catch (e) {}
+  });
+})();
+</script>
+{% endif %}
 <header class="masthead">
   <div class="wrap masthead-inner">
     <a class="brand" href="{{ root }}">
