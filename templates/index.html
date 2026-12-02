@@ -108,6 +108,7 @@
     + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day'
     + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max'
     + '&timezone=Europe%2FLisbon&forecast_days=6&wind_speed_unit=kmh';
+  var COMPS = {{ comp_days | tojson }};
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   function kind(c) {
@@ -147,12 +148,12 @@
     var dd = d.daily;
     for (var i = 0; i < dd.time.length; i++) {
       var p = dd.time[i].split('-'), dt = new Date(+p[0], p[1] - 1, +p[2]), dow = dt.getDay();
-      var comp = dow === 0 || dow === 3, dk = kind(dd.weather_code[i]);
+      var comp = COMPS[dd.time[i]], dk = kind(dd.weather_code[i]);
       var name = i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : DAYS[dow]);
       var rain = dd.precipitation_probability_max[i];
       h += '<li class="wx-day' + (comp ? ' wx-comp' : '') + '">'
         + '<p class="wx-dayname">' + name + (i > 1 ? ' <span>' + dt.getDate() + '</span>' : '') + '</p>'
-        + (comp ? '<p class="wx-tag">Comp day</p>' : '')
+        + (comp ? '<p class="wx-tag">Comp day</p><p class="wx-comp-name">' + comp.replace(/[&<>]/g, '') + '</p>' : '')
         + glyph(dk[0], 'wx-small') + '<p class="sr">' + dk[1] + '</p>'
         + '<p class="wx-range"><strong>' + r(dd.temperature_2m_max[i]) + '&deg;</strong> ' + r(dd.temperature_2m_min[i]) + '&deg;</p>'
         + '<p class="wx-meta">Rain ' + (rain == null ? '?' : rain) + '%</p>'

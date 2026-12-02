@@ -464,7 +464,16 @@ def main():
     fx_data, fixtures = prepare_fixtures(today)
     upcoming = [f for f in fixtures if not f["past"]][:4]
 
-    render("index.html", "", "home", latest=played[0], upcoming=upcoming)
+    # Competition days for the weather panel: every fixture and event day from today on
+    comp_days = {}
+    _ev = json.load(open(os.path.join(ROOT, "data", "events.json"), encoding="utf-8"))
+    for f in fixtures + [dict(e, d=dt.date.fromisoformat(e["date"])) for m in _ev.get("months", []) for e in m.get("items", [])]:
+        start = f["d"]; end = dt.date.fromisoformat(f.get("end", f["date"]))
+        while start <= end:
+            if start >= today:
+                comp_days.setdefault(start.isoformat(), nice_title(f["name"]) if f["name"].isupper() else f["name"])
+            start += dt.timedelta(days=1)
+    render("index.html", "", "home", latest=played[0], upcoming=upcoming, comp_days=comp_days)
     for y in years:
         path = "results" if y == years[0] else f"results/{y}"
         render("results.html", path + "/", "results", title=f"Results {y}", year=y, years=years,
