@@ -52,6 +52,20 @@
   </div>
 </section>
 
+<section class="band weather-band" aria-labelledby="weather-h">
+  <div class="wrap">
+    <div class="weather-head">
+      <h2 id="weather-h" class="h-icon">{{ icon('sun') }}Weather at the course</h2>
+      <p class="weather-place">Parque da Floresta, Budens</p>
+    </div>
+    <div class="weather" id="weather" aria-live="polite">
+      <p class="weather-loading">Loading the forecast&hellip;</p>
+    </div>
+    <noscript><p>The live forecast needs JavaScript turned on.</p></noscript>
+    <p class="weather-credit">Forecast from <a href="https://open-meteo.com/">Open-Meteo</a>, updated hourly. If a competition is in doubt, check with the golf reception.</p>
+  </div>
+</section>
+
 <section class="band band-sky">
   <div class="wrap split">
     <div>
@@ -84,4 +98,68 @@
     </a>
   </div>
 </section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var box = document.getElementById('weather');
+  if (!box || !window.fetch) return;
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=37.083&longitude=-8.842'
+    + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day'
+    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max'
+    + '&timezone=Europe%2FLisbon&forecast_days=6&wind_speed_unit=kmh';
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  function kind(c) {
+    if (c === 0 || c === 1) return ['sun', c === 0 ? 'Clear' : 'Mostly sunny'];
+    if (c === 2) return ['part', 'Partly cloudy'];
+    if (c === 3) return ['cloud', 'Cloudy'];
+    if (c === 45 || c === 48) return ['fog', 'Fog'];
+    if (c >= 51 && c <= 57) return ['rain', 'Drizzle'];
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ['rain', c >= 80 ? 'Showers' : (c >= 65 ? 'Heavy rain' : 'Rain')];
+    if (c >= 71 && c <= 86) return ['rain', 'Wintry showers'];
+    if (c >= 95) return ['storm', 'Thunderstorms'];
+    return ['cloud', 'Cloudy'];
+  }
+  var G = {
+    sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    part: '<path d="M8 3.5v1.3M3.7 5.7l.9.9M2.5 10h1.3M12.3 5.7l-.9.9"/><path d="M5.6 12.2A4 4 0 1 1 12 8"/><path d="M8 20h9.5a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 8.4 14 3 3 0 0 0 8 20z"/>',
+    cloud: '<path d="M7 19h10.5a4 4 0 0 0 .4-8A6 6 0 0 0 6.4 12.6 3.3 3.3 0 0 0 7 19z"/>',
+    fog: '<path d="M7 14h10.5a3.5 3.5 0 0 0 .3-7A5.5 5.5 0 0 0 7.2 8.5 3 3 0 0 0 7 14zM4 17.5h16M6 21h12"/>',
+    rain: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .3-7A5.5 5.5 0 0 0 7.2 9.5 3 3 0 0 0 7 15zM8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',
+    storm: '<path d="M7 14h10.5a3.5 3.5 0 0 0 .3-7A5.5 5.5 0 0 0 7.2 8.5 3 3 0 0 0 7 14zM13 15.5l-2.5 3.5h3l-2.5 3.5"/>'
+  };
+  function glyph(k, cls) {
+    return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + G[k] + '</svg>';
+  }
+  function r(n) { return Math.round(n); }
+  function fail() {
+    box.innerHTML = '<p class="weather-loading">The forecast isn\'t available right now. Try again in a little while.</p>';
+  }
+  fetch(url).then(function (res) { if (!res.ok) throw 0; return res.json(); }).then(function (d) {
+    var c = d.current, k = kind(c.weather_code), icon = (k[0] === 'sun' && !c.is_day) ? 'moon' : k[0];
+    var h = '<div class="weather-now">' + glyph(icon, 'wx-big')
+      + '<div><p class="wx-temp">' + r(c.temperature_2m) + '&deg;C</p>'
+      + '<p class="wx-desc">' + (k[0] === 'sun' && !c.is_day ? 'Clear night' : k[1]) + ', feels like ' + r(c.apparent_temperature) + '&deg;</p>'
+      + '<p class="wx-wind">Wind ' + r(c.wind_speed_10m) + ' km/h ' + DIRS[Math.round(c.wind_direction_10m / 45) % 8]
+      + ', gusting ' + r(c.wind_gusts_10m) + '</p></div></div><ol class="weather-days">';
+    var dd = d.daily;
+    for (var i = 0; i < dd.time.length; i++) {
+      var p = dd.time[i].split('-'), dt = new Date(+p[0], p[1] - 1, +p[2]), dow = dt.getDay();
+      var comp = dow === 0 || dow === 3, dk = kind(dd.weather_code[i]);
+      var name = i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : DAYS[dow]);
+      var rain = dd.precipitation_probability_max[i];
+      h += '<li class="wx-day' + (comp ? ' wx-comp' : '') + '">'
+        + '<p class="wx-dayname">' + name + (i > 1 ? ' <span>' + dt.getDate() + '</span>' : '') + '</p>'
+        + (comp ? '<p class="wx-tag">Comp day</p>' : '')
+        + glyph(dk[0], 'wx-small') + '<p class="sr">' + dk[1] + '</p>'
+        + '<p class="wx-range"><strong>' + r(dd.temperature_2m_max[i]) + '&deg;</strong> ' + r(dd.temperature_2m_min[i]) + '&deg;</p>'
+        + '<p class="wx-meta">Rain ' + (rain == null ? '?' : rain) + '%</p>'
+        + '<p class="wx-meta">Wind ' + r(dd.wind_speed_10m_max[i]) + ' km/h</p></li>';
+    }
+    box.innerHTML = h + '</ol>';
+  }).catch(fail);
+})();
+</script>
 {% endblock %}

@@ -1,13 +1,26 @@
 {
  "_how_to_use": "Set active to false to hide the banner. Change id whenever the message changes, so people who closed the old one see the new one. Links use site paths, e.g. fixtures/#calendar.",
  "active": true,
- "id": "new-website-2026-12",
+ "id": "new-website-2026-12b",
  "label": "New",
  "headline": "Welcome to the new club website.",
  "text": "Have a look around. A few things you can now do:",
  "links": [
-  {"text": "Add every fixture to your phone's calendar", "href": "fixtures/#calendar"},
-  {"text": "Find your name in every result since 2023", "href": "results/"},
-  {"text": "Put the club on your home screen as an app", "href": "app/"}
+  {
+   "text": "Add every fixture to your phone's calendar",
+   "href": "fixtures/#calendar"
+  },
+  {
+   "text": "Find your name in every result since 2023",
+   "href": "results/"
+  },
+  {
+   "text": "Put the club on your home screen as an app",
+   "href": "app/"
+  },
+  {
+   "text": "Check the weather at the course",
+   "href": "#weather-h"
+  }
  ]
 }

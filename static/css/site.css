@@ -615,3 +615,34 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .notice-close { position: absolute; top: 0.45rem; right: 0.6rem; width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--navy); font-size: 1.7rem; line-height: 1; cursor: pointer; border-radius: 4px; }
 .notice-close:hover { background: rgba(31,45,69,0.08); }
 @media (min-width: 48rem) { .notice-inner { padding-right: 4rem; } .notice-close { right: 1.25rem; } }
+
+/* Weather at the course (homepage) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.weather-band { background: var(--navy); color: #fff; }
+.weather-band .wrap { max-width: 92rem; }
+.weather-band a { color: #fff; }
+.weather-band .icon { color: var(--laurel); }
+.weather-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; margin-bottom: 1.25rem; }
+.weather-head h2 { margin: 0; }
+.weather-place { margin: 0; color: var(--sky); font-family: var(--cond); font-size: 1.15rem; letter-spacing: 0.03em; }
+.weather { display: grid; gap: 1.5rem; min-height: 9rem; }
+.weather p { margin: 0; }
+.weather-loading { color: var(--sky); }
+.weather-now { display: flex; align-items: center; gap: 1.25rem; }
+.wx-big { width: 4.5rem; height: 4.5rem; flex: none; color: var(--laurel); }
+.wx-temp { font-family: "Montserrat", var(--sans); font-weight: 700; font-size: 2.8rem; line-height: 1; margin-bottom: 0.35rem !important; }
+.wx-desc { font-weight: 600; }
+.wx-wind { color: var(--sky); }
+.weather-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.wx-day { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 0.7rem 0.6rem 0.75rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.wx-comp { border-color: var(--laurel); background: rgba(242,162,60,0.12); }
+.wx-dayname { font-family: var(--cond); font-weight: 600; font-size: 1.1rem; }
+.wx-dayname span { font-weight: 500; color: var(--sky); }
+.wx-tag { font-family: var(--cond); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--laurel); color: var(--navy); border-radius: 3px; padding: 0 0.4rem; }
+.wx-small { width: 2.4rem; height: 2.4rem; color: var(--laurel); margin: 0.2rem 0; }
+.wx-range { font-size: 1.1rem; }
+.wx-range strong { font-weight: 600; }
+.wx-meta { font-size: 0.9rem; color: var(--sky); }
+.weather-credit { margin: 1.25rem 0 0; font-size: 0.9rem; color: var(--sky); max-width: none; }
+@media (min-width: 40rem) { .weather-days { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 64rem) { .weather { grid-template-columns: minmax(20rem, 1fr) 3fr; align-items: center; } }
