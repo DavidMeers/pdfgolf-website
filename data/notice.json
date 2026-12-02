@@ -1,7 +1,7 @@
 {
  "_how_to_use": "Set active to false to hide the banner. Change id whenever the message changes, so people who closed the old one see the new one. Links use site paths, e.g. fixtures/#calendar.",
  "active": true,
- "id": "new-website-2026-12b",
+ "id": "new-website-2026-12c",
  "label": "New",
  "headline": "Welcome to the new club website.",
  "text": "Here's what's new:",
@@ -11,8 +11,16 @@
    "href": "fixtures/#calendar"
   },
   {
+   "text": "Look up your handicap",
+   "href": "handicaps/"
+  },
+  {
    "text": "Find your results since 2023",
    "href": "results/"
+  },
+  {
+   "text": "Interclub league table",
+   "href": "competitions/#interclub"
   },
   {
    "text": "The club app for your phone",
