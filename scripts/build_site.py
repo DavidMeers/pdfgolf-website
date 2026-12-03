@@ -487,13 +487,13 @@ def main():
         path = "results" if y == years[0] else f"results/{y}"
         render("results.html", path + "/", "results", title=f"Results {y}", year=y, years=years,
                comps=[c for c in comps if c["year"] == y])
-    # Fixtures: grouped by month, with links to results already posted
-    by_date = {c["date"]: c for c in comps}
+    # Fixtures: grouped by month. A fixture comes off the page once its result is posted,
+    # along with anything earlier (so nothing older than the latest result lingers).
+    latest_result = max(c["date"] for c in comps)
     months = []
     for f in fixtures:
-        r = by_date.get(f["date"])
-        if r and f["past"]:
-            f["result_url"] = "results/" if r["year"] == years[0] else f"results/{r['year']}/"
+        if f.get("end", f["date"]) <= latest_result:
+            continue
         m = f["d"].strftime("%B %Y")
         if not months or months[-1][0] != m:
             months.append((m, []))
