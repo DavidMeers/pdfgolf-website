@@ -1,0 +1,59 @@
+name: Publish live site to HostPapa (pdfgolf.com)
+
+# Builds the site for https://pdfgolf.com/ and uploads it to the HostPapa
+# hosting account over FTPS. Runs on every push to main, once a day (so the
+# Interclub table stays current), and on demand from the Actions tab.
+#
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   HOSTPAPA_FTP_SERVER    the hostname or IP HostPapa gave for publishing
+#   HOSTPAPA_FTP_USERNAME  the FTP username, e.g. dm@pdfgolf.com
+#   HOSTPAPA_FTP_PASSWORD  the FTP password
+# Optional repository variable:
+#   HOSTPAPA_FTP_DIR       folder on the server to upload into (default ./)
+# Until the secrets exist the upload step is skipped, so nothing fails.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostpapa
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://pdfgolf.com/
+      HAS_FTP: ${{ secrets.HOSTPAPA_FTP_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build site for pdfgolf.com
+        run: |
+          python scripts/fetch_interclub.py
+          python scripts/build_results.py
+          python scripts/build_site.py
+      - name: Upload to HostPapa
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTPAPA_FTP_SERVER }}
+          username: ${{ secrets.HOSTPAPA_FTP_USERNAME }}
+          password: ${{ secrets.HOSTPAPA_FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./public/
+          server-dir: ${{ vars.HOSTPAPA_FTP_DIR || './' }}
+      - name: Note when secrets are missing
+        if: env.HAS_FTP != 'true'
+        run: echo "::notice::HostPapa FTP secrets not set yet, so the site was built but not uploaded."
