@@ -285,11 +285,322 @@
    "Singles: handicap 100% of the difference in course handicap. Men play from the yellow tees, ladies from the red tees."
   ],
   "pairs": {
-   "status": "Complete",
-   "winners": "Pete and Tess Noone"
+   "title": "Pairs",
+   "rows": 16,
+   "rounds": [
+    {
+     "name": "1st round",
+     "span": 1,
+     "matches": [
+      {
+       "a": "Walter Mclean & Mike Esam",
+       "b": "Brendon Murphy & Chris Suckling",
+       "w": "a"
+      },
+      {
+       "a": "Pete & Tess Noone",
+       "b": "Andy & Deb Wood",
+       "w": "a"
+      }
+     ]
+    },
+    {
+     "name": "2nd round",
+     "span": 2,
+     "matches": [
+      {
+       "a": "Walter Mclean & Mike Esam",
+       "b": "Pete & Tess Noone",
+       "w": "b"
+      },
+      {
+       "a": "Ian & Jan Galloway",
+       "b": "Graham Hill & Oliver Klatt",
+       "w": "a"
+      },
+      {
+       "a": "Rui Gloria & Alberto Castro",
+       "b": "Jean Wilson & Frank Finan",
+       "w": "a"
+      },
+      {
+       "a": "Gary Dowie & Russ Wilson",
+       "b": "George Beattie & Jim Reid",
+       "w": "a"
+      },
+      {
+       "a": "Duane Wessels & Scott Mirren",
+       "b": "Giles Fox & Duncan Leopold",
+       "w": "a"
+      },
+      {
+       "a": "Peter McDonagh & Paul Tobin",
+       "b": "Mike Abbott & Dave Meers",
+       "w": "b"
+      },
+      {
+       "a": "Graham & Jane Terry",
+       "b": "Dave Cockerton & Adrian Ratcliffe",
+       "w": "b"
+      },
+      {
+       "a": "Ann De Jongh & Steve Walker",
+       "b": "Paul Cotterell & Dave Clutterbuck",
+       "w": "a"
+      }
+     ]
+    },
+    {
+     "name": "3rd round",
+     "span": 4,
+     "matches": [
+      {
+       "a": "Pete & Tess Noone",
+       "b": "Ian & Jan Galloway",
+       "w": "a"
+      },
+      {
+       "a": "Rui Gloria & Alberto Castro",
+       "b": "Gary Dowie & Russ Wilson",
+       "w": "b"
+      },
+      {
+       "a": "Duane Wessels & Scott Mirren",
+       "b": "Mike Abbott & Dave Meers",
+       "w": "b"
+      },
+      {
+       "a": "Dave Cockerton & Adrian Ratcliffe",
+       "b": "Ann De Jongh & Steve Walker",
+       "w": "a"
+      }
+     ]
+    },
+    {
+     "name": "Semi finals",
+     "span": 8,
+     "matches": [
+      {
+       "a": "Pete & Tess Noone",
+       "b": "Gary Dowie & Russ Wilson",
+       "w": "a"
+      },
+      {
+       "a": "Mike Abbott & Dave Meers",
+       "b": "Dave Cockerton & Adrian Ratcliffe",
+       "w": "a"
+      }
+     ]
+    },
+    {
+     "name": "Final",
+     "span": 16,
+     "matches": [
+      {
+       "a": "Pete & Tess Noone",
+       "b": "Mike Abbott & Dave Meers",
+       "w": "a"
+      }
+     ]
+    }
+   ],
+   "champion": "Pete & Tess Noone",
+   "winners": "Pete and Tess Noone",
+   "status": "Complete"
   },
   "singles": {
-   "status": "Final",
+   "title": "Singles",
+   "rows": 16,
+   "rounds": [
+    {
+     "name": "1st round",
+     "span": 1,
+     "matches": [
+      {
+       "a": "Graham Hill",
+       "b": "Mike Abbott",
+       "w": "b"
+      },
+      {
+       "a": "Peter Noone",
+       "b": "Tom Dalling",
+       "w": "b"
+      },
+      {
+       "a": "Dave Clutterbuck",
+       "b": "Scott Mirren",
+       "w": "b"
+      },
+      {
+       "a": "Andy Wood",
+       "b": "Sam Tobin",
+       "w": "a"
+      },
+      {
+       "a": "Walter Mclean",
+       "b": "Gary Dowie",
+       "w": "b"
+      },
+      {
+       "a": "Jean Wilson",
+       "b": "Mike Esam",
+       "w": "a"
+      },
+      {
+       "a": "Dave Cockerton",
+       "b": "Jo Dalling",
+       "w": "a",
+       "note": "withdrew"
+      },
+      {
+       "a": "Duane Wessels",
+       "b": "Adrian Ratcliffe",
+       "w": "a"
+      },
+      {
+       "a": "Ian Galloway",
+       "b": "Ben Davies",
+       "w": "a"
+      },
+      {
+       "a": "Brendan Murphy",
+       "b": "Rui Gloria",
+       "w": "b"
+      },
+      {
+       "a": "George Beattie",
+       "b": "Paul Cotterell",
+       "w": "b"
+      },
+      {
+       "a": "Ann De Jongh",
+       "b": "Chris Suckling",
+       "w": "a"
+      },
+      {
+       "a": "Tess Noone",
+       "b": "Graham Terry",
+       "w": "a"
+      },
+      {
+       "a": "Giles Fox",
+       "b": "Duncan Leopold",
+       "w": "a"
+      },
+      {
+       "a": "Russ Wilson",
+       "b": null,
+       "w": "a"
+      },
+      {
+       "a": "Peter McDonagh",
+       "b": null,
+       "w": "a"
+      }
+     ]
+    },
+    {
+     "name": "2nd round",
+     "span": 2,
+     "matches": [
+      {
+       "a": "Mike Abbott",
+       "b": "Tom Dalling",
+       "w": "b"
+      },
+      {
+       "a": "Scott Mirren",
+       "b": "Andy Wood",
+       "w": "a"
+      },
+      {
+       "a": "Gary Dowie",
+       "b": "Jean Wilson",
+       "w": "b"
+      },
+      {
+       "a": "Dave Cockerton",
+       "b": "Duane Wessels",
+       "w": "a"
+      },
+      {
+       "a": "Ian Galloway",
+       "b": "Rui Gloria",
+       "w": "a"
+      },
+      {
+       "a": "Paul Cotterell",
+       "b": "Ann De Jongh",
+       "w": "b"
+      },
+      {
+       "a": "Tess Noone",
+       "b": "Giles Fox",
+       "w": "a"
+      },
+      {
+       "a": "Russ Wilson",
+       "b": "Peter McDonagh",
+       "w": "b"
+      }
+     ]
+    },
+    {
+     "name": "Quarter finals",
+     "span": 4,
+     "matches": [
+      {
+       "a": "Tom Dalling",
+       "b": "Scott Mirren",
+       "w": "b"
+      },
+      {
+       "a": "Jean Wilson",
+       "b": "Dave Cockerton",
+       "w": "a"
+      },
+      {
+       "a": "Ian Galloway",
+       "b": "Ann De Jongh",
+       "w": "a"
+      },
+      {
+       "a": "Tess Noone",
+       "b": "Peter McDonagh",
+       "w": "b"
+      }
+     ]
+    },
+    {
+     "name": "Semi finals",
+     "span": 8,
+     "matches": [
+      {
+       "a": "Scott Mirren",
+       "b": "Jean Wilson",
+       "w": "a"
+      },
+      {
+       "a": "Ian Galloway",
+       "b": "Peter McDonagh",
+       "w": "a"
+      }
+     ]
+    },
+    {
+     "name": "Final",
+     "span": 16,
+     "matches": [
+      {
+       "a": "Scott Mirren",
+       "b": "Ian Galloway",
+       "w": null
+      }
+     ]
+    }
+   ],
+   "champion": null,
+   "status": "Down to the final",
    "finalists": [
     "Scott Mirren",
     "Ian Galloway"

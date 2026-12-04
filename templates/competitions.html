@@ -30,24 +30,46 @@
   </div>
 </section>
 
+{% macro bracket(b, season) %}
+<div class="bracket-scroll" tabindex="0" role="region" aria-label="{{ b.title }} knockout draw {{ season }}">
+  <ol class="bracket" style="--rows: {{ b.rows }}; --cols: {{ b.rounds|length + 1 }}">
+    {% for r in b.rounds %}{% set ri = loop.index %}{% set last = loop.last %}
+    <li class="br-round" style="grid-column: {{ ri }}">
+      <h4 class="br-head">{{ r.name }}</h4>
+      <ol class="br-matches">
+        {% for m in r.matches %}
+        <li class="br-match{% if ri > 1 %} br-fed{% endif %}{% if last %} br-final{% elif loop.index0 is even %} br-top{% else %} br-bottom{% endif %}" style="grid-row: {{ loop.index0 * r.span + 1 }} / span {{ r.span }}">
+          <div class="br-card">
+            {% for side in ['a', 'b'] %}{% set name = m[side] %}
+            <div class="br-slot{% if m.w == side %} br-win{% elif m.w %} br-lose{% endif %}{% if not name %} br-bye{% endif %}">{{ name or 'Bye' }}{% if m.note and m.w and side != m.w %} <span class="br-note">({{ m.note }})</span>{% endif %}</div>
+            {% endfor %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </li>
+    {% endfor %}
+    <li class="br-round br-champ-col" style="grid-column: {{ b.rounds|length + 1 }}">
+      <h4 class="br-head">Winner{% if b.champion and ' & ' in b.champion %}s{% endif %}</h4>
+      <ol class="br-matches"><li class="br-match br-fed" style="grid-row: 1 / span {{ b.rows }}">
+        <div class="br-champ{% if not b.champion %} br-tbc{% endif %}">{% if b.champion %}<span class="br-trophy" aria-hidden="true">&#127942;</span>{{ b.champion }}{% else %}To be decided{% endif %}</div>
+      </li></ol>
+    </li>
+  </ol>
+</div>
+{% endmacro %}
 <section class="band band-sky" id="knockouts">
-  <div class="wrap split">
-    <div>
-      <h2>Knockouts {{ club.knockouts.season }}</h2>
-      <p>The pairs knockout is complete, and congratulations to <strong>{{ club.knockouts.pairs.winners }}</strong>, the {{ club.knockouts.season }} pairs champions.</p>
-      <p>The singles knockout is down to the final: <strong>{{ club.knockouts.singles.finalists[0] }}</strong> against <strong>{{ club.knockouts.singles.finalists[1] }}</strong>.</p>
+  <div class="wrap">
+    <h2>Knockouts {{ club.knockouts.season }}</h2>
+    <div class="ko-intro">
+      <p>The pairs knockout is complete, and congratulations to <strong>{{ club.knockouts.pairs.winners }}</strong>, the {{ club.knockouts.season }} pairs champions. The singles knockout is down to the final: <strong>{{ club.knockouts.singles.finalists[0] }}</strong> against <strong>{{ club.knockouts.singles.finalists[1] }}</strong>.</p>
       <ul class="ticks">{% for r in club.knockouts.rules %}<li>{{ r }}</li>{% endfor %}</ul>
     </div>
-    <div>
-      <h3>Singles draw</h3>
-      <a href="{{ root }}static/img/club/knockout-singles-2026.jpg"><img class="poster" src="{{ root }}static/img/club/knockout-singles-2026.jpg" alt="The 2026 singles knockout draw, down to the final between Scott Mirren and Ian Galloway" width="1137" height="1720" loading="lazy"></a>
-      <p class="small">Tap the draw to open it full size.</p>
-    </div>
-  </div>
-  <div class="wrap">
-    <h3 class="poster-heading">Pairs draw</h3>
-    <a href="{{ root }}static/img/club/knockout-pairs-2026.jpg"><img class="poster" src="{{ root }}static/img/club/knockout-pairs-2026.jpg" alt="The completed 2026 pairs knockout draw, won by Pete and Tess Noone" width="1870" height="1130" loading="lazy"></a>
-    <p class="small">Tap the draw to open it full size.</p>
+    <h3 class="ko-title">Singles draw</h3>
+    {{ bracket(club.knockouts.singles, club.knockouts.season) }}
+    <h3 class="ko-title">Pairs draw</h3>
+    {{ bracket(club.knockouts.pairs, club.knockouts.season) }}
+    <p class="small br-hint">Winners are in bold. On a phone, swipe sideways to follow the draw through to the final.</p>
   </div>
 </section>
 
