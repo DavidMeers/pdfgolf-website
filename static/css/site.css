@@ -235,6 +235,10 @@ p { margin: 0 0 1em; max-width: 38em; }
 .hcp-help { margin-top: 2rem; }
 .hcp-frame iframe { width: 100%; min-height: 44rem; border: 1px solid var(--rule); border-radius: 6px; background: #F5F5F5; }
 .hcp-fallback { margin-top: 0.5rem; }
+.hcp-phone { margin: 0 0 1.5rem; }
+.hcp-phone .button { width: 100%; justify-content: center; }
+@media (max-width: 59.99rem) { .hcp-frame { display: none; } }
+@media (min-width: 60rem) { .hcp-phone { display: none; } }
 
 /* ===== 2026 redesign: navy header, teal accents, Montserrat headings ===== */
 :root {
