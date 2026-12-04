@@ -43,6 +43,14 @@ jobs:
           python scripts/fetch_interclub.py
           python scripts/build_results.py
           python scripts/build_site.py
+      - name: Send http and www visitors to https://pdfgolf.com
+        run: |
+          cat > public/.htaccess <<'EOF'
+          RewriteEngine On
+          RewriteCond %{HTTPS} off [OR]
+          RewriteCond %{HTTP_HOST} ^www\. [NC]
+          RewriteRule ^ https://pdfgolf.com%{REQUEST_URI} [L,R=301]
+          EOF
       - name: Upload to HostPapa
         if: env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
