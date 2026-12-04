@@ -34,20 +34,20 @@
   <div class="wrap split">
     <div>
       <h2>Knockouts {{ club.knockouts.season }}</h2>
-      <p>Pairs and singles knockouts run through the season. Arrange your match with your opponent and play it by the deadline.</p>
-      <div class="table-scroll">
-        <table class="winners">
-          <thead><tr><th scope="col">Round</th><th scope="col">Play by</th></tr></thead>
-          <tbody>{% for d in club.knockouts.deadlines %}<tr><td>{{ d.round }}</td><td class="yr">{{ d.date }}</td></tr>{% endfor %}</tbody>
-        </table>
-      </div>
+      <p>The pairs knockout is complete, and congratulations to <strong>{{ club.knockouts.pairs.winners }}</strong>, the {{ club.knockouts.season }} pairs champions.</p>
+      <p>The singles knockout is down to the final: <strong>{{ club.knockouts.singles.finalists[0] }}</strong> against <strong>{{ club.knockouts.singles.finalists[1] }}</strong>.</p>
       <ul class="ticks">{% for r in club.knockouts.rules %}<li>{{ r }}</li>{% endfor %}</ul>
     </div>
     <div>
       <h3>Singles draw</h3>
-      <a href="{{ root }}static/img/club/knockout-singles-2026.jpg"><img class="poster" src="{{ root }}static/img/club/knockout-singles-2026.jpg" alt="The 2026 singles knockout draw" width="1800" height="2111" loading="lazy"></a>
+      <a href="{{ root }}static/img/club/knockout-singles-2026.jpg"><img class="poster" src="{{ root }}static/img/club/knockout-singles-2026.jpg" alt="The 2026 singles knockout draw, down to the final between Scott Mirren and Ian Galloway" width="1137" height="1720" loading="lazy"></a>
       <p class="small">Tap the draw to open it full size.</p>
     </div>
+  </div>
+  <div class="wrap">
+    <h3 class="poster-heading">Pairs draw</h3>
+    <a href="{{ root }}static/img/club/knockout-pairs-2026.jpg"><img class="poster" src="{{ root }}static/img/club/knockout-pairs-2026.jpg" alt="The completed 2026 pairs knockout draw, won by Pete and Tess Noone" width="1870" height="1130" loading="lazy"></a>
+    <p class="small">Tap the draw to open it full size.</p>
   </div>
 </section>
 

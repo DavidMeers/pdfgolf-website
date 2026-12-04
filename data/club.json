@@ -279,34 +279,22 @@
  },
  "knockouts": {
   "season": 2026,
-  "deadlines": [
-   {
-    "round": "First round",
-    "date": "12 April"
-   },
-   {
-    "round": "Second round",
-    "date": "7 June"
-   },
-   {
-    "round": "Quarter finals",
-    "date": "2 August"
-   },
-   {
-    "round": "Semi finals",
-    "date": "27 September"
-   },
-   {
-    "round": "Final",
-    "date": "22 November"
-   }
-  ],
   "rules": [
    "Entry fee: 5 euros per player.",
    "Pairs: handicap playing rules 90% of the difference in handicap.",
-   "Singles: handicap 100% of the difference in course handicap. Men play from the yellow tees, ladies from the red tees.",
-   "If you cannot play your match by the date shown, you must give your opponent the game or toss for it."
-  ]
+   "Singles: handicap 100% of the difference in course handicap. Men play from the yellow tees, ladies from the red tees."
+  ],
+  "pairs": {
+   "status": "Complete",
+   "winners": "Pete and Tess Noone"
+  },
+  "singles": {
+   "status": "Final",
+   "finalists": [
+    "Scott Mirren",
+    "Ian Galloway"
+   ]
+  }
  },
  "committee": [
   {
