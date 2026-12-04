@@ -440,6 +440,7 @@ def main():
     notice = _notice if _notice.get("active") else None
 
     env.globals["ordinal"] = ordinal
+    env.globals["goatcounter"] = os.environ.get("GOATCOUNTER_CODE", "").strip()
 
     def render(template, path, page_id, **ctx):
         ctx.setdefault("captain_surname", captain_surname)

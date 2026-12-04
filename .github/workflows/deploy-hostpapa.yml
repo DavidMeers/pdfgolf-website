@@ -31,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_URL: https://pdfgolf.com/
+      GOATCOUNTER_CODE: ""
       HAS_FTP: ${{ secrets.HOSTPAPA_FTP_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4

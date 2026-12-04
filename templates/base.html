@@ -130,5 +130,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>{% endif %}
 {% block scripts %}{% endblock %}
+{% if goatcounter %}<script data-goatcounter="https://{{ goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
 </body>
 </html>
