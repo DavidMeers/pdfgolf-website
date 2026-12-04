@@ -22,6 +22,44 @@
         </div>
       {% endif %}
     {% endfor %}
+    {% set share_url = site_url ~ page_path %}
+    <section class="feedback" aria-labelledby="feedback-title" data-api="{{ root }}api/feedback.php" data-post="{{ post.slug }}" data-url="{{ share_url }}" data-title="{{ post.title }}">
+      <div class="feedback-live" hidden>
+        <h2 id="feedback-title">Enjoyed this Chat?</h2>
+        <div class="reactions" role="group" aria-label="React to this post">
+          {% for e, label in [('👏', 'Applause'), ('❤️', 'Love it'), ('😂', 'Made me laugh'), ('⛳', 'Golf'), ('🍷', 'Cheers')] %}
+          <button type="button" class="react" data-emoji="{{ e }}" aria-pressed="false" aria-label="{{ label }}"><span aria-hidden="true">{{ e }}</span><span class="react-n"></span></button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="share">
+        <h2 class="share-title">Share it</h2>
+        <div class="share-buttons">
+          <button type="button" class="share-btn share-native" hidden>Share…</button>
+          <a class="share-btn" href="https://wa.me/?text={{ (post.title ~ ' ' ~ share_url) | urlencode }}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | urlencode }}" target="_blank" rel="noopener">Facebook</a>
+          <a class="share-btn" href="https://twitter.com/intent/tweet?url={{ share_url | urlencode }}&amp;text={{ post.title | urlencode }}" target="_blank" rel="noopener">X</a>
+          <a class="share-btn" href="mailto:?subject={{ post.title | urlencode }}&amp;body={{ share_url | urlencode }}">Email</a>
+          <button type="button" class="share-btn share-copy">Copy link</button>
+        </div>
+      </div>
+
+      <div class="feedback-live comments" hidden>
+        <h2>Comments <span class="comment-count"></span></h2>
+        <ol class="comment-list"></ol>
+        <form class="comment-form">
+          <label>Your name <input name="name" maxlength="40" autocomplete="name" required></label>
+          <label>Your comment <textarea name="text" rows="4" maxlength="1000" required></textarea></label>
+          <label class="comment-hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="comment-note">Your name and comment will show on this page for everyone to see.</p>
+          <button type="submit" class="button">Post comment</button>
+          <p class="comment-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <script src="{{ root }}static/js/feedback.js?v={{ build_id }}" defer></script>
+
     <nav class="post-nav" aria-label="More Captain's Chat">
       {% if newer %}<a class="post-nav-newer" href="{{ root }}news/{{ newer.slug }}/"><span>Newer</span>{{ newer.title }}</a>{% else %}<span></span>{% endif %}
       {% if older %}<a class="post-nav-older" href="{{ root }}news/{{ older.slug }}/"><span>Older</span>{{ older.title }}</a>{% endif %}

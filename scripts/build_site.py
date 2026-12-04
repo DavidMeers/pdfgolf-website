@@ -371,6 +371,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Reactions and comments are always live, never from the offline copy
+  if (new URL(req.url).pathname.indexOf('/api/') !== -1) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((res) => {
       const copy = res.clone();
@@ -426,6 +428,8 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "static"), os.path.join(OUT, "static"))
+    # Reactions and comments service (PHP on the HostPapa server); its data/ folder only ever gets the .htaccess
+    shutil.copytree(os.path.join(ROOT, "api"), os.path.join(OUT, "api"))
     build_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     if not os.environ.get("PREVIEW"):
         write_service_worker(os.path.join(OUT, "sw.js"), build_id)

@@ -1,0 +1,3 @@
+# Reactions and comments live here; never serve these files to the web
+Require all denied
+Deny from all
