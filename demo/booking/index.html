@@ -119,6 +119,10 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
     <div class="me-row">
       <input id="myname" autocomplete="name" placeholder="e.g. Dave Meers" maxlength="40">
     </div>
+    <div class="label" style="margin-top:12px">Nicknames, if people write you down differently <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></div>
+    <div class="me-row">
+      <input id="aliases" placeholder="e.g. Meersy, Mr M" maxlength="120">
+    </div>
     <div id="mine-wrap"></div>
   </section>
 
@@ -176,6 +180,25 @@ function toast(msg, err) {
   clearTimeout(toast.h); toast.h = setTimeout(() => t.className = 'toast', 2600);
 }
 function myName() { return $('#myname').value.trim(); }
+
+// Does a name on a sheet look like the person using this device?
+// Matches the exact name, any nickname they listed, the same surname with the same first initial
+// (Dave Meers = David Meers = D Meers = D. Meers), the bare surname, and a one-word nickname
+// built on the surname (Meersy, Foxy).
+function words(n) { return norm(n).replace(/[.,']/g, ' ').split(' ').filter(Boolean); }
+function isMe(n) {
+  const me = words(myName());
+  if (!me.length) return false;
+  const nn = norm(n);
+  if (nn === norm(myName())) return true;
+  const aliases = ($('#aliases').value || '').split(',').map(norm).filter(Boolean);
+  if (aliases.includes(nn)) return true;
+  const w = words(n);
+  if (me.length < 2 || !w.length) return false;
+  const mySur = me[me.length - 1];
+  if (w.length === 1) return w[0] === mySur || (mySur.length >= 3 && w[0].startsWith(mySur));
+  return w[w.length - 1] === mySur && w[0][0] === me[0][0];
+}
 function countIn(comp) { return Object.values(state.bookings[comp] || {}).reduce((a, g) => a + g.length, 0); }
 
 // ---- Data: the PHP service on HostPapa, or this device when it is not there ----
@@ -231,17 +254,19 @@ function renderChips() {
 }
 
 function renderMine() {
-  const me = norm(myName());
+  const me = myName();
   const wrap = $('#mine-wrap');
   if (!me) { wrap.innerHTML = '<p class="empty-note">Type your name to see all your tee times in one place. This device will remember it for next time.</p>'; return; }
   const rows = [];
   for (const c of COMPS) {
     for (const [t, g] of Object.entries(state.bookings[c.id] || {})) {
-      if (g.some((n) => norm(n) === me)) rows.push({ c, t, others: g.filter((n) => norm(n) !== me) });
+      const mine = g.filter(isMe);
+      if (mine.length) rows.push({ c, t, as: mine.join(', '), others: g.filter((n) => !isMe(n)) });
     }
   }
   wrap.innerHTML = rows.length
     ? '<ul class="mine">' + rows.map((r) => `<li><div><div><strong>${esc(fmtDate(r.c.id))}</strong>, ${esc(r.c.name)}</div>
+        ${norm(r.as) !== norm(me) ? `<div class="with">Down as ${esc(r.as)}</div>` : ''}
         <div class="with">${r.others.length ? 'With ' + esc(r.others.join(', ')) : 'Nobody else in this group yet'}</div></div>
         <div class="t">${r.t}</div></li>`).join('') + '</ul>'
     : '<p class="empty-note">You are not down for any of the competitions below yet.</p>';
@@ -260,12 +285,11 @@ function renderSheet() {
     el.innerHTML = head + `<div class="notice">${esc(c.detail || 'Shotgun start')}. Everyone starts at once, so there are no tee times to book. Enter with the golf reception.</div>`;
     bindPrint(); return;
   }
-  const me = norm(myName());
   const sheet = state.bookings[c.id] || {};
   el.innerHTML = head + (c.detail ? `<div class="notice">${esc(c.detail)}</div>` : '') + '<div class="grid">' + TIMES.map((t) => {
     const g = sheet[t] || [];
-    const hasMe = me && g.some((n) => norm(n) === me);
-    let slots = g.map((n) => `<div class="slot${norm(n) === me ? ' me' : ''}"><span class="who">${esc(n)}</span>
+    const hasMe = g.some(isMe);
+    let slots = g.map((n) => `<div class="slot${isMe(n) ? ' me' : ''}"><span class="who">${esc(n)}</span>
       <button class="x" type="button" data-cancel="${esc(n)}" data-time="${t}" aria-label="Remove ${esc(n)} from ${t}">×</button></div>`).join('');
     for (let i = g.length; i < 4; i++) {
       if (i === g.length && openSlot === t) {
@@ -299,7 +323,7 @@ $('#sheet').addEventListener('click', async (e) => {
   const x = e.target.closest('[data-cancel]');
   if (x) {
     const name = x.dataset.cancel, t = x.dataset.time;
-    if (norm(name) !== norm(myName()) && !confirm('Take ' + name + ' out of the ' + t + ' group?')) return;
+    if (!isMe(name) && !confirm('Take ' + name + ' out of the ' + t + ' group?')) return;
     const r = await send('cancel', current, t, name);
     if (r.error) toast(r.error, true); else toast(name + ' removed from ' + t);
     render();
@@ -327,6 +351,7 @@ $('#sheet').addEventListener('submit', async (e) => {
   render();
 });
 $('#sheet').addEventListener('keydown', (e) => { if (e.key === 'Escape' && openSlot) { openSlot = null; renderSheet(); } });
+$('#aliases').addEventListener('input', () => { store.set('fpgc-booking-aliases', $('#aliases').value); renderMine(); if (!openSlot) renderSheet(); });
 $('#myname').addEventListener('input', () => { store.set('fpgc-booking-name', myName()); renderMine(); if (!openSlot) renderSheet(); });
 $('#reset').addEventListener('click', async () => {
   if (!confirm('Put the test back to the names from the clubhouse board, for everyone?')) return;
@@ -335,6 +360,7 @@ $('#reset').addEventListener('click', async () => {
 
 (async function start() {
   $('#myname').value = store.get('fpgc-booking-name') || '';
+  $('#aliases').value = store.get('fpgc-booking-aliases') || '';
   const saved = store.get('fpgc-booking-comp');
   current = COMPS.some((c) => c.id === saved) ? saved : (COMPS.find((c) => !c.shotgun) || COMPS[0] || {}).id;
   await load();
