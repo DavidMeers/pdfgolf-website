@@ -421,6 +421,28 @@ def prepare_fixtures(today):
     return data, out
 
 
+def write_booking_demo(today):
+    """Unlinked demo of online tee time booking at /booking-demo/, filled with the next few fixtures."""
+    src = os.path.join(ROOT, "demo", "booking", "index.html")
+    if not os.path.exists(src):
+        return
+    fx = json.load(open(os.path.join(ROOT, "data", "fixtures.json"), encoding="utf-8"))
+    key = fx.get("tees_key", {})
+    comps = []
+    for f in fx["fixtures"]:
+        if f["date"] < today.isoformat() or "end" in f:
+            continue
+        detail = f.get("detail", "")
+        comps.append({"id": f["date"], "name": f["name"], "tees": key.get(f.get("tees", ""), ""),
+                      "detail": detail, "shotgun": "shotgun" in detail.lower()})
+        if len(comps) == 8:
+            break
+    html = open(src, encoding="utf-8").read().replace("__COMPS__", json.dumps(comps, ensure_ascii=False))
+    os.makedirs(os.path.join(OUT, "booking-demo"), exist_ok=True)
+    with open(os.path.join(OUT, "booking-demo", "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(html)
+
+
 def main():
     today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, "templates")), autoescape=select_autoescape(["html"]),
@@ -430,6 +452,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static"), os.path.join(OUT, "static"))
     # Reactions and comments service (PHP on the HostPapa server); its data/ folder only ever gets the .htaccess
     shutil.copytree(os.path.join(ROOT, "api"), os.path.join(OUT, "api"))
+    write_booking_demo(today)
     build_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     if not os.environ.get("PREVIEW"):
         write_service_worker(os.path.join(OUT, "sw.js"), build_id)

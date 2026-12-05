@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tee Time Booking Demo</title>
+<link rel="icon" href="../static/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1F2D45; --teal: #2D6E73; --teal-light: #4A9C97; --sky: #DCEFF7; --laurel: #F2A23C;
+  --paper: #F7F9F8; --card: #fff; --ink: #1F2D45; --muted: #4E5D6E; --rule: #D5DEE2; --red: #B03A2E;
+  --serif: "Young Serif", Georgia, serif; --sans: "Barlow", system-ui, sans-serif; --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.45; }
+button, input { font: inherit; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+
+.demo-band { background: var(--laurel); color: var(--navy); font-weight: 600; text-align: center; padding: 8px 16px; font-size: 0.92rem; }
+header.top { background: var(--navy); color: #fff; padding: 20px 0 18px; }
+header.top h1 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin: 0 0 4px; }
+header.top p { margin: 0; color: var(--sky); font-size: 0.95rem; }
+header.top a { color: var(--sky); }
+
+section { margin: 22px 0; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin: 0 0 10px; }
+.label { font-family: var(--cond); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+/* Me */
+.me { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }
+.me-row { display: flex; gap: 8px; margin-top: 6px; }
+.me-row input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: var(--ink); }
+.mine { margin: 12px 0 0; padding: 0; list-style: none; }
+.mine li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--rule); }
+.mine li:first-child { border-top: 0; }
+.mine .t { font-family: var(--cond); font-weight: 600; font-size: 1.15rem; color: var(--teal); white-space: nowrap; }
+.mine .with { color: var(--muted); font-size: 0.9rem; }
+.empty-note { color: var(--muted); font-size: 0.95rem; margin: 10px 0 0; }
+
+/* Competition chips */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.chip { flex: 0 0 auto; text-align: left; border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; cursor: pointer; min-width: 7.5rem; }
+.chip .d { font-family: var(--cond); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; color: var(--muted); letter-spacing: 0.04em; }
+.chip .n { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+.chip .c { font-size: 0.8rem; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chip[aria-pressed="true"] .d, .chip[aria-pressed="true"] .c { color: var(--sky); }
+
+/* Sheet */
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.sheet-head h2 { margin: 0; }
+.meta { color: var(--muted); font-size: 0.95rem; margin: 2px 0 0; }
+.updated { font-size: 0.85rem; color: var(--muted); }
+.notice { background: var(--sky); border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; margin: 12px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 8px; margin-top: 12px; }
+.group { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.group-head { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 12px; border-bottom: 1px solid var(--rule); }
+.group-head .t { font-family: var(--cond); font-weight: 600; font-size: 1.2rem; }
+.group-head .s { font-size: 0.82rem; color: var(--muted); }
+.group.full .group-head { background: #EEF2F3; }
+.group.has-me { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.slot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 12px; border-top: 1px solid var(--rule); }
+.slot:first-of-type { border-top: 0; }
+.slot.blank { display: none; }
+.slot .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot.me .who { font-weight: 600; color: var(--teal); }
+.add { width: 100%; text-align: left; background: none; border: 0; color: var(--teal); cursor: pointer; padding: 0; min-height: 44px; font-weight: 500; }
+.add:hover { text-decoration: underline; }
+.x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.3rem; line-height: 1; width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto; }
+.x:hover { background: #F1E1DF; color: var(--red); }
+.adding { display: flex; gap: 6px; width: 100%; padding: 6px 0; }
+.adding input { flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--teal); border-radius: 6px; }
+
+.btn { border: 0; border-radius: 8px; padding: 10px 14px; background: var(--teal); color: #fff; font-weight: 600; cursor: pointer; }
+.btn.small { padding: 7px 10px; font-size: 0.92rem; }
+.btn.ghost { background: none; color: var(--navy); border: 1px solid var(--rule); }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.95rem; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100% - 32px); text-align: center; }
+.toast.show { opacity: 1; }
+.toast.err { background: var(--red); }
+footer { color: var(--muted); font-size: 0.88rem; padding: 10px 0 40px; border-top: 1px solid var(--rule); margin-top: 30px; }
+footer button { background: none; border: 0; color: var(--red); text-decoration: underline; cursor: pointer; padding: 0; }
+
+/* Printable sheet for the notice board */
+.print-only { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body { background: #fff; font-size: 11pt; }
+  .demo-band, header.top, #me, #comps, .tools, .notice, footer, .add, .x, .updated, .toast { display: none !important; }
+  .print-only { display: block; }
+  .wrap { max-width: none; padding: 0; }
+  section { margin: 0; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .group { break-inside: avoid; border-color: #888; box-shadow: none !important; }
+  .slot { min-height: 9mm; border-color: #aaa; }
+  .slot.blank { display: flex; }
+  .slot:has(.add) { color: transparent; }
+  .slot.me .who { color: var(--ink); font-weight: 400; }
+}
+</style>
+</head>
+<body>
+<div class="demo-band">DEMO ONLY. Bookings here are not real. The sheet on the clubhouse board is the official list.</div>
+<header class="top">
+  <div class="wrap">
+    <h1>Tee times</h1>
+    <p>Floresta Parque Golf Club competitions. <a href="../">Back to the club site</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="me" class="me" aria-labelledby="me-h">
+    <div class="label" id="me-h">Your name</div>
+    <div class="me-row">
+      <input id="myname" autocomplete="name" placeholder="e.g. Dave Meers" maxlength="40">
+    </div>
+    <div id="mine-wrap"></div>
+  </section>
+
+  <section id="comps" aria-label="Competitions">
+    <div class="label">Upcoming competitions</div>
+    <div class="chips" id="chips" role="group"></div>
+  </section>
+
+  <section id="sheet" aria-live="polite"></section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <p id="mode-note">Changes show for everyone within about 20 seconds.</p>
+    <p>Testing it out? <button id="reset" type="button">Clear every demo booking</button></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// Filled in when the site is built, from data/fixtures.json
+const COMPS = __COMPS__;
+const API = '../api/booking-demo.php';
+const TIMES = [];
+for (let m = 10 * 60; m <= 12 * 60 + 30; m += 10) TIMES.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+
+let state = { bookings: {}, updated: {} };
+let current = null;
+let offline = false;   // true when the server part is not there (e.g. the GitHub preview), so we save on this device only
+let openSlot = null;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (s) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+
+function fmtDate(iso, long) {
+  const d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString('en-GB', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'short' });
+}
+function ago(ts) {
+  if (!ts) return 'No names yet';
+  const s = Math.max(0, Math.round(Date.now() / 1000 - ts));
+  if (s < 60) return 'Updated just now';
+  if (s < 3600) return 'Updated ' + Math.round(s / 60) + ' min ago';
+  if (s < 86400) return 'Updated ' + Math.round(s / 3600) + ' h ago';
+  return 'Updated ' + new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+}
+function toast(msg, err) {
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.className = 'toast', 2600);
+}
+function myName() { return $('#myname').value.trim(); }
+function countIn(comp) { return Object.values(state.bookings[comp] || {}).reduce((a, g) => a + g.length, 0); }
+
+// ---- Data: the PHP service on HostPapa, or this device when it is not there ----
+async function load() {
+  if (offline) { state = JSON.parse(store.get('fpgc-booking-demo') || '{"bookings":{},"updated":{}}'); return; }
+  try {
+    const r = await fetch(API, { cache: 'no-store' });
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw 0;
+    state = await r.json();
+  } catch (e) {
+    offline = true;
+    $('#mode-note').textContent = 'Preview mode: bookings save on this device only. On pdfgolf.com they are shared with everyone.';
+    return load();
+  }
+}
+function localApply(action, comp, time, name) {
+  const b = state.bookings; const sheet = b[comp] || (b[comp] = {});
+  if (action === 'book') {
+    for (const [t, g] of Object.entries(sheet)) if (g.some((n) => norm(n) === norm(name))) return { error: name + ' is already down for ' + t };
+    const g = sheet[time] || (sheet[time] = []);
+    if (g.length >= 4) return { error: 'The ' + time + ' four ball is full' };
+    g.push(name);
+  } else if (action === 'cancel') {
+    sheet[time] = (sheet[time] || []).filter((n) => norm(n) !== norm(name));
+    if (!sheet[time].length) delete sheet[time];
+  }
+  state.updated[comp] = Math.floor(Date.now() / 1000);
+  store.set('fpgc-booking-demo', JSON.stringify(state));
+  return state;
+}
+async function send(action, comp, time, name) {
+  if (offline) {
+    const res = action === 'reset' ? (state = { bookings: {}, updated: {} }, store.set('fpgc-booking-demo', JSON.stringify(state)), state) : localApply(action, comp, time, name);
+    return res;
+  }
+  const body = new URLSearchParams({ action, comp: comp || '', time: time || '', name: name || '' });
+  try {
+    const r = await fetch(API, { method: 'POST', body });
+    const j = await r.json();
+    if (!j.error) state = j;
+    return j;
+  } catch (e) { return { error: 'Could not reach the server. Try again.' }; }
+}
+
+// ---- Rendering ----
+function renderChips() {
+  $('#chips').innerHTML = COMPS.map((c) => {
+    const n = countIn(c.id);
+    return `<button class="chip" type="button" data-id="${c.id}" aria-pressed="${c.id === current}">
+      <div class="d">${esc(fmtDate(c.id))}</div><div class="n">${esc(c.name)}</div>
+      <div class="c">${c.shotgun ? 'Shotgun start' : n + (n === 1 ? ' player' : ' players')}</div></button>`;
+  }).join('');
+}
+
+function renderMine() {
+  const me = norm(myName());
+  const wrap = $('#mine-wrap');
+  if (!me) { wrap.innerHTML = '<p class="empty-note">Add your name once and this phone will show your tee times here.</p>'; return; }
+  const rows = [];
+  for (const c of COMPS) {
+    for (const [t, g] of Object.entries(state.bookings[c.id] || {})) {
+      if (g.some((n) => norm(n) === me)) rows.push({ c, t, others: g.filter((n) => norm(n) !== me) });
+    }
+  }
+  wrap.innerHTML = rows.length
+    ? '<ul class="mine">' + rows.map((r) => `<li><div><div><strong>${esc(fmtDate(r.c.id))}</strong>, ${esc(r.c.name)}</div>
+        <div class="with">${r.others.length ? 'With ' + esc(r.others.join(', ')) : 'Nobody else in this group yet'}</div></div>
+        <div class="t">${r.t}</div></li>`).join('') + '</ul>'
+    : '<p class="empty-note">You are not down for any of the competitions below yet.</p>';
+}
+
+function renderSheet() {
+  const c = COMPS.find((x) => x.id === current);
+  const el = $('#sheet');
+  if (!c) { el.innerHTML = '<p class="empty-note">No competitions coming up.</p>'; return; }
+  const head = `<div class="print-only label">Floresta Parque Golf Club</div>
+    <div class="sheet-head"><div><h2>${esc(c.name)}</h2>
+    <p class="meta">${esc(fmtDate(c.id, true))}${c.tees ? ' · ' + esc(c.tees) : ''}</p></div>
+    <div class="tools"><button class="btn small ghost" type="button" id="print">Print for the board</button></div></div>
+    <p class="updated">${esc(ago(state.updated[c.id]))}</p>`;
+  if (c.shotgun) {
+    el.innerHTML = head + `<div class="notice">${esc(c.detail || 'Shotgun start')}. Everyone starts at once, so there are no tee times to book. Enter with the golf reception.</div>`;
+    bindPrint(); return;
+  }
+  const me = norm(myName());
+  const sheet = state.bookings[c.id] || {};
+  el.innerHTML = head + (c.detail ? `<div class="notice">${esc(c.detail)}</div>` : '') + '<div class="grid">' + TIMES.map((t) => {
+    const g = sheet[t] || [];
+    const hasMe = me && g.some((n) => norm(n) === me);
+    let slots = g.map((n) => `<div class="slot${norm(n) === me ? ' me' : ''}"><span class="who">${esc(n)}</span>
+      <button class="x" type="button" data-cancel="${esc(n)}" data-time="${t}" aria-label="Remove ${esc(n)} from ${t}">×</button></div>`).join('');
+    for (let i = g.length; i < 4; i++) {
+      if (i === g.length && openSlot === t) {
+        slots += `<div class="slot"><form class="adding" data-time="${t}"><input name="n" maxlength="40" placeholder="Name" value="${esc(myName())}" aria-label="Name for ${t}">
+          <button class="btn small" type="submit">Add</button></form></div>`;
+      } else if (i === g.length) {
+        slots += `<div class="slot"><button class="add" type="button" data-add="${t}">+ Add a name</button></div>`;
+      } else {
+        slots += '<div class="slot blank"></div>';
+      }
+    }
+    const left = 4 - g.length;
+    return `<div class="group${left === 0 ? ' full' : ''}${hasMe ? ' has-me' : ''}">
+      <div class="group-head"><span class="t">${t}</span><span class="s">${left === 0 ? 'Full' : left + ' free'}</span></div>${slots}</div>`;
+  }).join('') + '</div>';
+  bindPrint();
+  const f = el.querySelector('form.adding input');
+  if (f) { f.focus(); f.select(); }
+}
+function bindPrint() { const p = $('#print'); if (p) p.onclick = () => window.print(); }
+function render() { renderChips(); renderMine(); renderSheet(); }
+
+// ---- Events ----
+$('#chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  current = b.dataset.id; openSlot = null; store.set('fpgc-booking-comp', current); render();
+});
+$('#sheet').addEventListener('click', async (e) => {
+  const add = e.target.closest('[data-add]');
+  if (add) { openSlot = add.dataset.add; renderSheet(); return; }
+  const x = e.target.closest('[data-cancel]');
+  if (x) {
+    const name = x.dataset.cancel, t = x.dataset.time;
+    if (norm(name) !== norm(myName()) && !confirm('Take ' + name + ' out of the ' + t + ' group?')) return;
+    const r = await send('cancel', current, t, name);
+    if (r.error) toast(r.error, true); else toast(name + ' removed from ' + t);
+    render();
+  }
+});
+$('#sheet').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target, t = form.dataset.time, name = form.n.value.trim().replace(/\s+/g, ' ');
+  if (name.length < 2) { toast('Please enter a name', true); return; }
+  const r = await send('book', current, t, name);
+  if (r.error) { toast(r.error, true); return; }
+  openSlot = null;
+  if (!myName()) { $('#myname').value = name; store.set('fpgc-booking-name', name); }
+  toast(name + ' is down for ' + t);
+  render();
+});
+$('#sheet').addEventListener('keydown', (e) => { if (e.key === 'Escape' && openSlot) { openSlot = null; renderSheet(); } });
+$('#myname').addEventListener('input', () => { store.set('fpgc-booking-name', myName()); renderMine(); if (!openSlot) renderSheet(); });
+$('#reset').addEventListener('click', async () => {
+  if (!confirm('Clear every booking in the demo, for everyone?')) return;
+  await send('reset'); toast('Demo cleared'); render();
+});
+
+(async function start() {
+  $('#myname').value = store.get('fpgc-booking-name') || '';
+  const saved = store.get('fpgc-booking-comp');
+  current = COMPS.some((c) => c.id === saved) ? saved : (COMPS.find((c) => !c.shotgun) || COMPS[0] || {}).id;
+  await load();
+  render();
+  // Keep the sheet fresh while it is open, but never while someone is typing a name in
+  setInterval(async () => {
+    if (offline || openSlot || document.hidden) return;
+    await load(); renderChips(); renderMine(); renderSheet();
+  }, 20000);
+})();
+</script>
+</body>
+</html>
