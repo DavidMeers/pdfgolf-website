@@ -233,7 +233,7 @@ function renderChips() {
 function renderMine() {
   const me = norm(myName());
   const wrap = $('#mine-wrap');
-  if (!me) { wrap.innerHTML = '<p class="empty-note">Type your name to see all your tee times in one place. We'll remember it for next time on this device.</p>'; return; }
+  if (!me) { wrap.innerHTML = '<p class="empty-note">Type your name to see all your tee times in one place. This device will remember it for next time.</p>'; return; }
   const rows = [];
   for (const c of COMPS) {
     for (const [t, g] of Object.entries(state.bookings[c.id] || {})) {
