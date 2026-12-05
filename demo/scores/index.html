@@ -151,6 +151,7 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
     <summary>How to use this page</summary>
     <ol class="steps">
       <li><strong>Start with a photo of your card.</strong> Take one, or choose one you've already taken. The details and scores are read off it and filled in for you. If it's a four ball card, tap which player you are.</li>
+      <li><strong>Sending in the whole four ball?</strong> After the photo is read, pick the competition and tap <em>Submit the whole card</em> to put everyone on the leaderboard at once.</li>
       <li><strong>Pick the competition.</strong> Today's or the most recent one is chosen for you. Use a practice round if you just want to try it out.</li>
       <li><strong>Check your details.</strong> Your name, the <em>Strokes Received</em> figure from your card, and who marked it. This phone remembers them for next time.</li>
       <li><strong>Check each hole</strong>, or enter them yourself. Tap <span class="k">+</span> and the score starts at par, then use <span class="k">+</span> and <span class="k">&minus;</span> to adjust. Tap <span class="k">P</span> if you picked up.</li>
@@ -188,6 +189,10 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
       <div id="pick" hidden>
         <div class="label" style="margin-top:12px">Which player are you?</div>
         <div class="who" id="who"></div>
+        <div id="all-wrap" style="margin-top:12px">
+          <button class="btn" type="button" id="submit-all">Submit the whole card</button>
+          <button class="tip" type="button" aria-label="Help: Puts every player on this card onto the leaderboard in one go, using the competition chosen below. Handy when one person in the group sends the card in." data-tip="Puts every player on this card onto the leaderboard in one go, using the competition chosen below. Handy when one person in the group sends the card in.">?</button>
+        </div>
       </div>
     </section>
 
@@ -399,7 +404,7 @@ async function readCard() {
   if (readPlayers.length === 1) { usePlayer(0); return; }
   $("who").innerHTML = readPlayers.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="false">${esc(p.name)}<small>${p.handicap_index != null ? "Index " + p.handicap_index + " · " : ""}${p.strokes_received ?? "?"} strokes${p.total_points != null ? " · " + p.total_points + " pts" : ""}</small></button>`).join("");
   $("pick").hidden = false;
-  status("Read " + readPlayers.length + " players" + (card.competition ? " from the " + card.competition + " card" : "") + (card.tees ? ", " + card.tees + " tees" : "") + ". Tap which one you are.");
+  status("Read " + readPlayers.length + " players" + (card.competition ? " from the " + card.competition + " card" : "") + (card.tees ? ", " + card.tees + " tees" : "") + ". Tap which one you are, or submit the whole card.");
   // If this phone already knows who you are, pick you
   const me = (store.get("me") || {}).name || "";
   const first = me.toLowerCase().split(" ")[0];
@@ -423,6 +428,44 @@ function usePlayer(i) {
   status(`Filled in ${p.name}'s card.` + (gaps ? ` ${gaps} hole${gaps > 1 ? "s" : ""} couldn't be read, please fill ${gaps > 1 ? "them" : "it"} in.` : "")
     + (bad ? ` Check the hole${bad > 1 ? "s" : ""} shaded orange.` : " Everything adds up, just check and submit."));
 }
+// Submit every player on the card in one go
+function cardProblems(p) {
+  const sc = p.holes.map(h => h.picked_up ? 0 : (Number.isInteger(h.gross) && h.gross > 0 ? h.gross : null));
+  const gaps = sc.filter(x => x === null).length;
+  const h = p.strokes_received;
+  const bad = h == null ? 0 : sc.filter((x, i) => x !== null && Number.isInteger(p.holes[i].points) && points(x, h, i) !== p.holes[i].points).length;
+  return { sc, gaps, bad, noHcp: h == null };
+}
+$("submit-all").onclick = async () => {
+  const c = comp();
+  for (let i = 0; i < readPlayers.length; i++) {
+    const p = readPlayers[i], pr = cardProblems(p);
+    if (pr.noHcp || pr.gaps || (c.format !== "medal" && pr.bad)) {
+      usePlayer(i);
+      toast(`${p.name}'s card needs checking first` + (pr.gaps ? ` (${pr.gaps} hole${pr.gaps > 1 ? "s" : ""} unreadable)` : pr.noHcp ? " (no strokes received)" : " (holes shaded orange)") + ". Submit them on their own, then the rest.", true);
+      return;
+    }
+  }
+  const list = readPlayers.map(p => { const r = summary(cardProblems(p).sc, p.strokes_received, c.format); return `${p.name}: ${c.format === "medal" ? (r.score === null ? "NR" : "net " + r.score) : r.score + " pts"}`; }).join("\n");
+  if (!confirm(`Submit all ${readPlayers.length} players for ${c.name}?\n\n${list}`)) return;
+  $("submit-all").disabled = true;
+  let cards = null;
+  try {
+    for (let i = 0; i < readPlayers.length; i++) {
+      const p = readPlayers[i], fd = new FormData();
+      fd.append("action", "submit"); fd.append("comp", c.id); fd.append("name", p.name); fd.append("marker", "");
+      fd.append("hcp", p.strokes_received); fd.append("scores", JSON.stringify(cardProblems(p).sc));
+      if (photoBlob) fd.append("photo", photoBlob, "card.jpg");
+      const r = await fetch(API, { method: "POST", body: fd }); const j = await r.json();
+      if (!r.ok) throw new Error(p.name + ": " + (j.error || "could not be submitted"));
+      cards = j.cards;
+    }
+    toast(`All ${readPlayers.length} players submitted. Thank you!`);
+    showBoard(cards);
+  } catch (err) { toast(err.message || "Could not reach the club website, please try again", true); }
+  $("submit-all").disabled = false;
+};
+
 // Holes where the points written on the card differ from the points the score earns
 function checkHoles() {
   const h = hcp();
