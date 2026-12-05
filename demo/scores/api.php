@@ -81,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         readfile($path);
         exit;
     }
+    if (isset($_GET['readlog'])) { out(read_store("$DATA/scores-test-readlog.php")); }
     $comp = (string)($_GET['comp'] ?? '');
     if (!valid_comp($comp)) { out(['error' => 'Unknown competition'], 400); }
     out(['cards' => cards(read_store($FILE), $comp)]);
@@ -185,7 +186,13 @@ if ($action === 'read') {
         return [$d, true];
     });
     if (!$ok) { out(['error' => 'The card reader has done its limit for today. Please type your scores in.'], 429); }
-    out(['card' => read_card($key, (string)file_get_contents($f['tmp_name']))]);
+    $card = read_card($key, (string)file_get_contents($f['tmp_name']));
+    // TEST ONLY: keep the last few readings so they can be checked against the cards
+    with_store("$DATA/scores-test-readlog.php", function ($d) use ($card) {
+        $d[] = ['at' => date('c'), 'card' => $card];
+        return [array_slice($d, -5), null];
+    });
+    out(['card' => $card]);
 }
 
 $comp = (string)($_POST['comp'] ?? '');

@@ -276,7 +276,7 @@ let scores = Array(18).fill(null);   // null = not entered, 0 = pick up
 let photoBlob = null;
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.className = "toast", 3000); }
+function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.className = "toast", err ? 9000 : 3000); }
 function comp() { return COMPS.find(c => c.id === $("comp").value) || COMPS[0]; }
 
 // Shots received on a hole for a playing handicap (handles plus handicaps too)
@@ -442,7 +442,8 @@ $("submit-all").onclick = async () => {
     const p = readPlayers[i], pr = cardProblems(p);
     if (pr.noHcp || pr.gaps || (c.format !== "medal" && pr.bad)) {
       usePlayer(i);
-      toast(`${p.name}'s card needs checking first` + (pr.gaps ? ` (${pr.gaps} hole${pr.gaps > 1 ? "s" : ""} unreadable)` : pr.noHcp ? " (no strokes received)" : " (holes shaded orange)") + ". Submit them on their own, then the rest.", true);
+      const msg = `${p.name}'s card needs checking first` + (pr.gaps ? ` (${pr.gaps} hole${pr.gaps > 1 ? "s" : ""} couldn't be read)` : pr.noHcp ? " (no strokes received)" : ` (${pr.bad} hole${pr.bad > 1 ? "s" : ""} shaded orange below)`) + ". Fix and submit " + p.name + " on their own, then submit the rest.";
+      toast(msg, true); status(msg);
       return;
     }
   }
