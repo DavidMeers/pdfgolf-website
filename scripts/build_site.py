@@ -422,11 +422,12 @@ def prepare_fixtures(today):
 
 
 def write_booking_demo(today):
-    """Demo of online tee time booking at /booking-demo/ on the preview only, filled with the next few fixtures."""
-    # Only built for the GitHub Pages preview (BOOKING_DEMO=1 in pages.yml), never for pdfgolf.com
+    """Test of online tee time booking at /tee-times-test/: not in the navigation, sitemap or search engines.
+    Dave shares the address with the few people testing it. Bookings are stored by api/booking-demo.php."""
     src = os.path.join(ROOT, "demo", "booking", "index.html")
-    if not os.environ.get("BOOKING_DEMO") or not os.path.exists(src):
+    if not os.path.exists(src):
         return
+    shutil.copy(os.path.join(ROOT, "demo", "booking", "api.php"), os.path.join(OUT, "api", "booking-demo.php"))
     fx = json.load(open(os.path.join(ROOT, "data", "fixtures.json"), encoding="utf-8"))
     key = fx.get("tees_key", {})
     comps = []
@@ -439,8 +440,8 @@ def write_booking_demo(today):
         if len(comps) == 8:
             break
     html = open(src, encoding="utf-8").read().replace("__COMPS__", json.dumps(comps, ensure_ascii=False))
-    os.makedirs(os.path.join(OUT, "booking-demo"), exist_ok=True)
-    with open(os.path.join(OUT, "booking-demo", "index.html"), "w", encoding="utf-8") as fh:
+    os.makedirs(os.path.join(OUT, "tee-times-test"), exist_ok=True)
+    with open(os.path.join(OUT, "tee-times-test", "index.html"), "w", encoding="utf-8") as fh:
         fh.write(html)
 
 

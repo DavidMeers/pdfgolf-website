@@ -27,8 +27,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Build site
-        env:
-          BOOKING_DEMO: "1"
         run: |
           python scripts/fetch_interclub.py
           python scripts/build_results.py

@@ -105,7 +105,7 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
 </style>
 </head>
 <body>
-<div class="demo-band">DEMO ONLY. Bookings here are not real. The sheet on the clubhouse board is the official list.</div>
+<div class="demo-band">TEST ONLY. Bookings here are not real. The sheet on the clubhouse board is still the official list.</div>
 <header class="top">
   <div class="wrap">
     <h1>Tee times</h1>
@@ -187,7 +187,7 @@ async function load() {
     state = await r.json();
   } catch (e) {
     offline = true;
-    $('#mode-note').textContent = 'Demo mode: bookings save on this phone or computer only, so other people will not see them.';
+    $('#mode-note').textContent = 'Preview mode: bookings save on this phone or computer only, so other people will not see them.';
     return load();
   }
 }
