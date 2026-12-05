@@ -100,6 +100,30 @@ table.lb { width: 100%; border-collapse: collapse; background: var(--card); bord
 .toast.err { background: var(--red); }
 footer { color: var(--muted); font-size: 0.88rem; padding: 10px 0 30px; border-top: 1px solid var(--rule); margin-top: 30px; }
 footer button { background: none; border: 0; color: var(--red); text-decoration: underline; cursor: pointer; padding: 0; }
+/* Help panel beside the card on wide screens, and ? tooltips */
+.help { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; margin-top: 22px; font-size: 0.95rem; }
+.help summary { font-family: var(--serif); font-size: 1.1rem; cursor: pointer; color: var(--navy); }
+.help[open] summary { margin-bottom: 8px; }
+.steps { padding-left: 1.2rem; margin: 0 0 14px; }
+.steps li { margin-bottom: 8px; }
+.notes { padding-left: 1.1rem; margin: 6px 0 0; color: var(--muted); }
+.notes li { margin-bottom: 6px; }
+.k { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 4px; border: 1px solid var(--rule); border-radius: 50%; font-weight: 600; font-size: 0.85rem; background: #fff; }
+.label label { cursor: pointer; }
+@media (min-width: 960px) {
+  .wrap { max-width: 72rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 32px; align-items: start; }
+  .main-col { grid-column: 1; grid-row: 1; }
+  .help-col { grid-column: 2; grid-row: 1; position: sticky; top: 16px; }
+  .help summary { pointer-events: none; list-style: none; }
+  .help summary::-webkit-details-marker { display: none; }
+  .totals .wrap { max-width: calc(52rem - 32px); margin-left: max(0px, calc((100vw - 72rem) / 2)); }
+  .help-col { max-height: calc(100vh - 100px); overflow-y: auto; }
+}
+.tip { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; margin-left: 4px; vertical-align: 1px; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--muted); font: 600 0.72rem/1 var(--sans); letter-spacing: 0; text-transform: none; cursor: help; position: relative; }
+.tip::after { content: attr(data-tip); position: absolute; left: -8px; bottom: calc(100% + 8px); width: max-content; max-width: min(16rem, 80vw); background: var(--navy); color: #fff; padding: 8px 10px; border-radius: 6px; font: 400 0.85rem/1.35 var(--sans); text-align: left; white-space: normal; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.tip:hover::after, .tip:focus-visible::after, .tip.on::after { opacity: 1; }
+.tip:hover, .tip.on { border-color: var(--teal); color: var(--teal); }
 [hidden] { display: none !important; }
 @media (max-width: 380px) { .hole { grid-template-columns: 2.4rem 1fr auto 2.6rem; padding: 6px 8px; } .stepper button { width: 36px; height: 36px; } }
 </style>
@@ -111,7 +135,28 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
   <p>Floresta Parque Golf Club</p>
 </div></header>
 
-<main class="wrap">
+<div class="wrap layout">
+<aside class="help-col">
+  <details class="help" id="help">
+    <summary>How to use this page</summary>
+    <ol class="steps">
+      <li><strong>Pick the competition.</strong> Today's or the most recent one is chosen for you. Use a practice round if you just want to try it out.</li>
+      <li><strong>Fill in your details.</strong> Your name, the <em>Strokes Received</em> figure from your card, and who marked it. This phone remembers them for next time.</li>
+      <li><strong>Enter each hole.</strong> Tap <span class="k">+</span> and the score starts at par, then use <span class="k">+</span> and <span class="k">&minus;</span> to adjust. Tap <span class="k">P</span> if you picked up.</li>
+      <li><strong>Add a photo of your card</strong> if you like, so the committee can check it.</li>
+      <li><strong>Press Submit.</strong> You'll go straight to the leaderboard.</li>
+    </ol>
+    <div class="label">Good to know</div>
+    <ul class="notes">
+      <li>The dots under each hole show where you get a shot. Points (or net for a medal) work out as you go, with your running total along the bottom.</li>
+      <li>A score in green beat net par, red is over net par.</li>
+      <li>Made a mistake? Fix it and submit again. Your new card replaces the old one.</li>
+      <li>On the leaderboard, tap a name to see that player's full card, or the photo link to see the card itself.</li>
+      <li>This is a test. Your signed paper card is still the official one, so hand it in as usual.</li>
+    </ul>
+  </details>
+</aside>
+<main class="main-col">
   <section>
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-card" aria-selected="true">My card</button>
@@ -123,19 +168,19 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
     <section class="panel">
       <div class="fields">
         <div class="wide">
-          <label class="label" for="comp">Competition</label>
+          <div class="label"><label for="comp">Competition</label> <button class="tip" type="button" aria-label="Help: Today's competition, or the most recent one, is picked for you. Practice rounds are there to try the page any day." data-tip="Today's competition, or the most recent one, is picked for you. Practice rounds are there to try the page any day.">?</button></div>
           <select id="comp"></select>
         </div>
         <div class="wide">
-          <label class="label" for="name">Your name</label>
+          <div class="label"><label for="name">Your name</label> <button class="tip" type="button" aria-label="Help: Use the same name each time, the way it appears on the results. Submitting again under the same name replaces your earlier card." data-tip="Use the same name each time, the way it appears on the results. Submitting again under the same name replaces your earlier card.">?</button></div>
           <input id="name" autocomplete="name" placeholder="e.g. Dave Meers" maxlength="40">
         </div>
         <div>
-          <label class="label" for="hcp">Strokes received</label>
+          <div class="label"><label for="hcp">Strokes received</label> <button class="tip" type="button" aria-label="Help: The Strokes Received box on your card, not your handicap index. It decides which holes you get a shot on." data-tip="The Strokes Received box on your card, not your handicap index. It decides which holes you get a shot on.">?</button></div>
           <input id="hcp" type="number" inputmode="numeric" min="-10" max="54" placeholder="e.g. 18">
         </div>
         <div>
-          <label class="label" for="marker">Marker</label>
+          <div class="label"><label for="marker">Marker</label> <button class="tip" type="button" aria-label="Help: The player who marked your card. It shows on the leaderboard so scores can be checked." data-tip="The player who marked your card. It shows on the leaderboard so scores can be checked.">?</button></div>
           <input id="marker" placeholder="Who marked your card" maxlength="40">
         </div>
       </div>
@@ -143,13 +188,13 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
     </section>
 
     <section>
-      <h2>Hole by hole</h2>
+      <h2>Hole by hole <button class="tip" type="button" aria-label="Help: Tap + to start at par, then + or minus to adjust. P means you picked up and scored nothing on that hole. SI is the stroke index." data-tip="Tap + to start at par, then + or minus to adjust. P means you picked up and scored nothing on that hole. SI is the stroke index.">?</button></h2>
       <p class="hint" style="margin:-4px 0 10px">Tap + and the score starts at par. Dots show the shots you get. P is a pick up (no score on that hole).</p>
       <div class="holes" id="holes"></div>
     </section>
 
     <section class="panel">
-      <span class="label">Photo of your card (optional)</span>
+      <div class="label">Photo of your card (optional) <button class="tip" type="button" aria-label="Help: Take a clear photo of the whole card, flat and in good light. It's kept with your scores for the committee to check." data-tip="Take a clear photo of the whole card, flat and in good light. It's kept with your scores for the committee to check.">?</button></div>
       <div class="photo-row">
         <label class="filebtn btn ghost small">Take or choose photo<input id="photo" type="file" accept="image/*" capture="environment"></label>
         <img id="thumb" alt="Your card" hidden>
@@ -167,7 +212,7 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
   <div id="view-board" hidden>
     <section>
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
-        <h2 id="lb-title" style="margin:0">Leaderboard</h2>
+        <h2 style="margin:0"><span id="lb-title">Leaderboard</span> <button class="tip" type="button" aria-label="Help: Most points wins in a Stableford, lowest net in a medal. Ties are split on countback. Tap a name to see the card." data-tip="Most points wins in a Stableford, lowest net in a medal. Ties are split on countback. Tap a name to see the card.">?</button></h2>
         <button class="btn ghost small" id="refresh">Refresh</button>
       </div>
       <p class="hint" id="lb-meta"></p>
@@ -178,9 +223,10 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
 
   <footer>
     This is a test page shared by link only. Par and stroke index are from the current club card (06/2025).
-    <br><button id="reset">Clear every test card</button>
+    <br><button id="reset">Clear every test card</button> <button class="tip" type="button" aria-label="Help: Removes every test card and photo, for every competition and everyone using the test." data-tip="Removes every test card and photo, for every competition and everyone using the test.">?</button>
   </footer>
 </main>
+</div>
 
 <div class="totals"><div class="wrap">
   <div class="tot">
@@ -399,6 +445,17 @@ $("reset").onclick = async () => {
   const fd = new FormData(); fd.append("action", "reset");
   await fetch(API, { method: "POST", body: fd }); toast("All test cards cleared"); loadBoard();
 };
+
+// Tooltips: tap to show on phones, tap anywhere else to hide
+document.addEventListener("click", (e) => {
+  const t = e.target.closest(".tip");
+  document.querySelectorAll(".tip.on").forEach((x) => { if (x !== t) x.classList.remove("on"); });
+  if (t) t.classList.toggle("on");
+});
+// Instructions: always open beside the card on wide screens; one tap away on phones
+const wide = window.matchMedia("(min-width: 960px)");
+const syncHelp = () => { $("help").open = wide.matches; };
+syncHelp(); wide.addEventListener ? wide.addEventListener("change", syncHelp) : wide.addListener(syncHelp);
 
 // Start up
 $("comp").innerHTML = COMPS.map(c => `<option value="${c.id}">${esc((c.label ? c.label + ": " : "") + c.name)}</option>`).join("");
