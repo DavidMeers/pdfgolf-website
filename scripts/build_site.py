@@ -450,6 +450,36 @@ def write_booking_demo(today):
         fh.write(html)
 
 
+# Team formats left out of the score entry test, which only scores one player's own ball
+SCORES_TEAM = ("pairs", "am am", "4 ball", "four ball", "better ball", "greensomes", "foursomes", "20/20",
+               "scramble", "yellow ball", "multiplier", "cha cha", "tri colour", "texas", "odds & evens")
+
+
+def write_scores_test(today):
+    """Test of online score entry at /scores-test/: not in the navigation, sitemap or search engines.
+    Dave shares the address with the few people testing it. Cards are stored by api/scores-test.php."""
+    src = os.path.join(ROOT, "demo", "scores", "index.html")
+    if not os.path.exists(src):
+        return
+    shutil.copy(os.path.join(ROOT, "demo", "scores", "api.php"), os.path.join(OUT, "api", "scores-test.php"))
+    fx = json.load(open(os.path.join(ROOT, "data", "fixtures.json"), encoding="utf-8"))
+    lo, hi = (today - dt.timedelta(days=7)).isoformat(), (today + dt.timedelta(days=14)).isoformat()
+    comps = []
+    for f in fx["fixtures"]:
+        name = f["name"]
+        if not lo <= f["date"] <= hi or any(t in name.lower() for t in SCORES_TEAM):
+            continue
+        d = dt.date.fromisoformat(f["date"])
+        comps.append({"id": f["date"], "date": f["date"], "label": f"{d:%a} {d.day} {d:%b}", "name": name,
+                      "format": "medal" if "medal" in name.lower() else "stableford"})
+    comps += [{"id": "practice", "name": "Practice round (Stableford)", "format": "stableford"},
+              {"id": "practice-medal", "name": "Practice round (Medal)", "format": "medal"}]
+    html = open(src, encoding="utf-8").read().replace("__COMPS__", json.dumps(comps, ensure_ascii=False))
+    os.makedirs(os.path.join(OUT, "scores-test"), exist_ok=True)
+    with open(os.path.join(OUT, "scores-test", "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(html)
+
+
 def main():
     today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, "templates")), autoescape=select_autoescape(["html"]),
@@ -460,6 +490,7 @@ def main():
     # Reactions and comments service (PHP on the HostPapa server); its data/ folder only ever gets the .htaccess
     shutil.copytree(os.path.join(ROOT, "api"), os.path.join(OUT, "api"))
     write_booking_demo(today)
+    write_scores_test(today)
     build_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     if not os.environ.get("PREVIEW"):
         write_service_worker(os.path.join(OUT, "sw.js"), build_id)

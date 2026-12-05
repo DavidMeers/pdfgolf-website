@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Score Entry Test</title>
+<link rel="icon" href="../static/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1F2D45; --teal: #2D6E73; --teal-light: #4A9C97; --sky: #DCEFF7; --laurel: #F2A23C;
+  --paper: #F7F9F8; --card: #fff; --ink: #1F2D45; --muted: #4E5D6E; --rule: #D5DEE2; --red: #B03A2E;
+  --serif: "Young Serif", Georgia, serif; --sans: "Barlow", system-ui, sans-serif; --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.45; padding-bottom: 90px; }
+button, input, select { font: inherit; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+.demo-band { background: var(--laurel); color: var(--navy); font-weight: 600; text-align: center; padding: 8px 16px; font-size: 0.92rem; }
+header.top { background: var(--navy); color: #fff; padding: 20px 0 18px; }
+header.top h1 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin: 0 0 4px; }
+header.top p { margin: 0; color: var(--sky); font-size: 0.95rem; }
+section { margin: 22px 0; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin: 0 0 10px; }
+.label { display: block; font-family: var(--cond); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields select { width: 100%; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: var(--ink); }
+.hint { color: var(--muted); font-size: 0.88rem; margin: 4px 0 0; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--card); }
+.tabs button { flex: 1; border: 0; background: none; padding: 10px; cursor: pointer; color: var(--navy); font-weight: 600; }
+.tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
+
+/* Holes */
+.holes { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.hole { display: grid; grid-template-columns: 3.2rem 1fr auto 3.2rem; align-items: center; gap: 8px; padding: 6px 12px; border-top: 1px solid var(--rule); min-height: 56px; }
+.hole:first-child { border-top: 0; }
+.hole.turn { border-top: 2px solid var(--navy); }
+.hole .no { font-family: var(--cond); font-weight: 600; font-size: 1.35rem; }
+.hole .info { font-size: 0.85rem; color: var(--muted); line-height: 1.25; }
+.dots { color: var(--teal); letter-spacing: 1px; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: #fff; color: var(--navy); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.stepper button.pu { font-size: 0.85rem; font-weight: 600; width: 34px; height: 34px; color: var(--muted); }
+.stepper button.pu[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.stepper .sc { width: 2.4rem; text-align: center; font-family: var(--cond); font-weight: 600; font-size: 1.5rem; }
+.sc.blank { color: var(--rule); }
+.sc.birdie { color: var(--teal); }
+.sc.over { color: var(--red); }
+.pts { text-align: right; font-family: var(--cond); font-weight: 600; font-size: 1.15rem; color: var(--muted); }
+.pts small { display: block; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Photo */
+.photo-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.photo-row img { max-width: 120px; max-height: 90px; border-radius: 6px; border: 1px solid var(--rule); }
+.filebtn { display: inline-block; }
+.filebtn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+/* Totals bar */
+.totals { position: fixed; left: 0; right: 0; bottom: 0; background: var(--navy); color: #fff; z-index: 4; }
+.totals .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+.tot { display: flex; gap: 16px; }
+.tot div { text-align: center; }
+.tot b { display: block; font-family: var(--cond); font-size: 1.5rem; line-height: 1.1; }
+.tot span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sky); }
+
+.btn { border: 0; border-radius: 8px; padding: 11px 16px; background: var(--teal); color: #fff; font-weight: 600; cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.light { background: var(--laurel); color: var(--navy); }
+.btn.ghost { background: none; color: var(--navy); border: 1px solid var(--rule); }
+.btn.small { padding: 7px 10px; font-size: 0.92rem; }
+
+/* Leaderboard */
+table.lb { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.lb th, .lb td { padding: 9px 10px; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.lb th { font-family: var(--cond); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.8rem; color: var(--muted); border-top: 0; }
+.lb .num { text-align: right; font-family: var(--cond); font-weight: 600; font-size: 1.15rem; white-space: nowrap; }
+.lb .pos { width: 2.2rem; font-family: var(--cond); font-weight: 600; }
+.lb .sub { font-size: 0.82rem; color: var(--muted); }
+.lb .cb { font-size: 0.72rem; color: var(--teal); font-family: var(--sans); font-weight: 500; display: block; }
+.lb a { color: var(--teal); }
+.lb .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.2rem; }
+.lb tr.detail td { background: #FAFBFB; font-size: 0.85rem; }
+.mini { border-collapse: collapse; width: 100%; font-family: var(--cond); }
+.mini td { border: 1px solid var(--rule); text-align: center; padding: 2px; }
+.mini tr:first-child td { color: var(--muted); }
+.empty-note { color: var(--muted); }
+.notice { background: var(--sky); border-radius: 8px; padding: 10px 12px; font-size: 0.92rem; margin: 12px 0; }
+
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.95rem; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100% - 32px); text-align: center; z-index: 6; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.toast.show { opacity: 1; }
+.toast.err { background: var(--red); }
+footer { color: var(--muted); font-size: 0.88rem; padding: 10px 0 30px; border-top: 1px solid var(--rule); margin-top: 30px; }
+footer button { background: none; border: 0; color: var(--red); text-decoration: underline; cursor: pointer; padding: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 380px) { .hole { grid-template-columns: 2.4rem 1fr auto 2.6rem; padding: 6px 8px; } .stepper button { width: 36px; height: 36px; } }
+</style>
+</head>
+<body>
+<div class="demo-band">TEST ONLY. Scores here are not official. Please still hand in your signed card as usual.</div>
+<header class="top"><div class="wrap">
+  <h1>Enter your score</h1>
+  <p>Floresta Parque Golf Club</p>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-card" aria-selected="true">My card</button>
+      <button role="tab" id="tab-board" aria-selected="false">Leaderboard</button>
+    </div>
+  </section>
+
+  <div id="view-card">
+    <section class="panel">
+      <div class="fields">
+        <div class="wide">
+          <label class="label" for="comp">Competition</label>
+          <select id="comp"></select>
+        </div>
+        <div class="wide">
+          <label class="label" for="name">Your name</label>
+          <input id="name" autocomplete="name" placeholder="e.g. Dave Meers" maxlength="40">
+        </div>
+        <div>
+          <label class="label" for="hcp">Playing handicap</label>
+          <input id="hcp" type="number" inputmode="numeric" min="-10" max="54" placeholder="e.g. 18">
+        </div>
+        <div>
+          <label class="label" for="marker">Marker</label>
+          <input id="marker" placeholder="Who marked your card" maxlength="40">
+        </div>
+      </div>
+      <p class="hint">Your playing handicap is the one shown on the card for the tees you played. It sets the shots you get on each hole.</p>
+    </section>
+
+    <section>
+      <h2>Hole by hole</h2>
+      <p class="hint" style="margin:-4px 0 10px">Tap + and the score starts at par. Dots show the shots you get. P is a pick up (no score on that hole).</p>
+      <div class="holes" id="holes"></div>
+    </section>
+
+    <section class="panel">
+      <span class="label">Photo of your card (optional)</span>
+      <div class="photo-row">
+        <label class="filebtn btn ghost small">Take or choose photo<input id="photo" type="file" accept="image/*" capture="environment"></label>
+        <img id="thumb" alt="Your card" hidden>
+        <button class="btn ghost small" id="nophoto" hidden>Remove</button>
+      </div>
+      <p class="hint">Saved with your scores so the committee can check them against the card.</p>
+    </section>
+
+    <section style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="submit">Submit my card</button>
+      <button class="btn ghost" id="clear">Start again</button>
+    </section>
+  </div>
+
+  <div id="view-board" hidden>
+    <section>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+        <h2 id="lb-title" style="margin:0">Leaderboard</h2>
+        <button class="btn ghost small" id="refresh">Refresh</button>
+      </div>
+      <p class="hint" id="lb-meta"></p>
+      <div id="lb"></div>
+      <p class="notice">Ties are split on countback: best last 9, then last 6, last 3 and the 18th. Tap a name to see the card.</p>
+    </section>
+  </div>
+
+  <footer>
+    This is a test page shared by link only. Par and stroke index are taken from the club card and can be corrected.
+    <br><button id="reset">Clear every test card</button>
+  </footer>
+</main>
+
+<div class="totals"><div class="wrap">
+  <div class="tot">
+    <div><b id="t-out">-</b><span>Out</span></div>
+    <div><b id="t-in">-</b><span>In</span></div>
+    <div><b id="t-gross">-</b><span>Gross</span></div>
+    <div><b id="t-res">-</b><span id="t-res-l">Points</span></div>
+  </div>
+  <button class="btn light small" id="submit2">Submit</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// Course: par and stroke index for holes 1 to 18 (check these against the club scorecard)
+const PAR = [4,4,3,5,3,4,3,4,5, 5,3,5,4,4,3,4,4,4];
+const SI  = [11,13,12,4,17,8,7,14,1, 16,15,3,5,6,10,18,2,9];
+const COMPS = __COMPS__;
+const API = "../api/scores-test.php";
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem("fpgc-scores-" + k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem("fpgc-scores-" + k, JSON.stringify(v)); } catch (e) {} },
+};
+let scores = Array(18).fill(null);   // null = not entered, 0 = pick up
+let photoBlob = null;
+
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function toast(msg, err) { const t = $("toast"); t.textContent = msg; t.className = "toast show" + (err ? " err" : ""); clearTimeout(t._h); t._h = setTimeout(() => t.className = "toast", 3000); }
+function comp() { return COMPS.find(c => c.id === $("comp").value) || COMPS[0]; }
+
+// Shots received on a hole for a playing handicap (handles plus handicaps too)
+function shots(hcp, i) {
+  const base = Math.floor(hcp / 18), extra = ((hcp % 18) + 18) % 18;
+  return base + (SI[i] <= extra ? 1 : 0);
+}
+function points(gross, hcp, i) { return gross ? Math.max(0, PAR[i] + shots(hcp, i) + 2 - gross) : 0; }
+
+function summary(sc, hcp, format) {
+  const done = sc.every(s => s !== null), pickups = sc.some(s => s === 0);
+  const gross = sc.reduce((a, s) => a + (s || 0), 0);
+  const pts = sc.map((s, i) => points(s, hcp, i));
+  const sum = (a, from, to) => a.slice(from, to).reduce((x, y) => x + y, 0);
+  const res = { done, pickups, gross, out: sum(sc.map(s => s || 0), 0, 9), in_: sum(sc.map(s => s || 0), 9, 18) };
+  if (format === "medal") {
+    res.score = pickups ? null : gross - hcp;
+    // Countback on net over the last 9, 6, 3 and 1 holes
+    res.cb = pickups ? [] : [[9, 2], [6, 3], [3, 6], [1, 18]].map(([n, d]) => sum(sc, 18 - n, 18) - hcp / d);
+  } else {
+    res.score = sum(pts, 0, 18);
+    res.cb = [9, 6, 3, 1].map(n => sum(pts, 18 - n, 18));
+  }
+  res.pts = pts;
+  return res;
+}
+
+function hcp() { const v = parseInt($("hcp").value, 10); return isNaN(v) ? 0 : Math.max(-10, Math.min(54, v)); }
+
+function renderHoles() {
+  const h = hcp(), medal = comp().format === "medal";
+  $("holes").innerHTML = PAR.map((p, i) => {
+    const s = scores[i], st = shots(h, i);
+    const dots = st > 0 ? "&bull;".repeat(st) : (st < 0 ? "+" + -st : "");
+    let cls = "sc", txt = "-";
+    if (s === 0) { txt = "P"; cls += " over"; }
+    else if (s) { txt = s; const net = s - st; cls += net < p ? " birdie" : (net > p ? " over" : ""); }
+    else cls += " blank";
+    const right = medal ? (s ? s - st : (s === 0 ? "NR" : "")) : (s === null ? "" : points(s, h, i));
+    return `<div class="hole${i === 9 ? " turn" : ""}">
+      <div class="no">${i + 1}</div>
+      <div class="info">Par ${p}<br>SI ${SI[i]} <span class="dots" title="Shots received">${dots}</span></div>
+      <div class="stepper">
+        <button aria-label="One less on hole ${i + 1}" data-i="${i}" data-d="-1">&minus;</button>
+        <span class="${cls}" aria-live="polite">${txt}</span>
+        <button aria-label="One more on hole ${i + 1}" data-i="${i}" data-d="1">+</button>
+        <button class="pu" aria-label="Pick up on hole ${i + 1}" aria-pressed="${s === 0}" data-i="${i}" data-d="p">P</button>
+      </div>
+      <div class="pts">${right}<small>${medal ? "Net" : "Pts"}</small></div>
+    </div>`;
+  }).join("");
+  renderTotals();
+}
+
+function renderTotals() {
+  const r = summary(scores, hcp(), comp().format), any = scores.some(s => s !== null);
+  $("t-out").textContent = any ? r.out : "-";
+  $("t-in").textContent = any ? r.in_ : "-";
+  $("t-gross").textContent = any ? r.gross : "-";
+  const medal = comp().format === "medal";
+  $("t-res-l").textContent = medal ? "Net" : "Points";
+  $("t-res").textContent = !any ? "-" : (medal ? (r.pickups ? "NR" : r.gross - hcp()) : r.score);
+  store.set("draft", { comp: $("comp").value, scores });
+}
+
+$("holes").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const i = +b.dataset.i, d = b.dataset.d, s = scores[i];
+  if (d === "p") scores[i] = s === 0 ? null : 0;
+  else if (s === null || s === 0) scores[i] = d === "1" ? PAR[i] : PAR[i] - 1;
+  else scores[i] = Math.max(1, Math.min(15, s + +d));
+  renderHoles();
+});
+
+// Photo: shrink on the phone before sending so it uploads quickly
+$("photo").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const img = await createImageBitmap(f, { imageOrientation: "from-image" });
+    const k = Math.min(1, 1800 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    photoBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.82));
+    $("thumb").src = URL.createObjectURL(photoBlob); $("thumb").hidden = false; $("nophoto").hidden = false;
+  } catch (err) { toast("That photo could not be read, please try another", true); }
+  e.target.value = "";
+});
+$("nophoto").onclick = () => { photoBlob = null; $("thumb").hidden = true; $("nophoto").hidden = true; };
+
+async function submit() {
+  const name = $("name").value.trim(), h = parseInt($("hcp").value, 10);
+  if (name.length < 2) { toast("Please enter your name", true); $("name").focus(); return; }
+  if (isNaN(h)) { toast("Please enter your playing handicap", true); $("hcp").focus(); return; }
+  const missing = scores.map((s, i) => s === null ? i + 1 : null).filter(Boolean);
+  if (missing.length) { toast("Still to enter: hole" + (missing.length > 1 ? "s " : " ") + missing.slice(0, 6).join(", ") + (missing.length > 6 ? "..." : ""), true); return; }
+  const fd = new FormData();
+  fd.append("action", "submit"); fd.append("comp", comp().id); fd.append("name", name);
+  fd.append("marker", $("marker").value.trim()); fd.append("hcp", h); fd.append("scores", JSON.stringify(scores));
+  if (photoBlob) fd.append("photo", photoBlob, "card.jpg");
+  $("submit").disabled = $("submit2").disabled = true;
+  try {
+    const r = await fetch(API, { method: "POST", body: fd }); const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Something went wrong");
+    store.set("me", { name, hcp: h, marker: $("marker").value.trim() });
+    toast("Card submitted. Thank you!");
+    showBoard(j.cards);
+  } catch (err) { toast(err.message || "Could not reach the club website, please try again", true); }
+  $("submit").disabled = $("submit2").disabled = false;
+}
+$("submit").onclick = submit; $("submit2").onclick = submit;
+$("clear").onclick = () => { if (confirm("Clear all the scores on this card?")) { scores = Array(18).fill(null); photoBlob = null; $("nophoto").onclick(); renderHoles(); } };
+
+// Leaderboard
+function rank(cards, format) {
+  const rows = cards.map(c => ({ c, r: summary(c.scores, c.hcp, format) }));
+  const better = format === "medal" ? (a, b) => a - b : (a, b) => b - a;
+  rows.sort((a, b) => {
+    if (a.r.score === null || b.r.score === null) return (a.r.score === null) - (b.r.score === null);
+    const d = better(a.r.score, b.r.score); if (d) return d;
+    for (let k = 0; k < 4; k++) { const e = better(a.r.cb[k], b.r.cb[k]); if (e) return e; }
+    return 0;
+  });
+  // Show where countback decided a place
+  rows.forEach((row, i) => {
+    const nb = rows[i + 1] || rows[i - 1];
+    row.tie = nb && row.r.score !== null && nb.r.score === row.r.score;
+  });
+  return rows;
+}
+
+let lastCards = [];
+function renderBoard(cards) {
+  lastCards = cards;
+  const c = comp(), medal = c.format === "medal";
+  $("lb-title").textContent = c.name;
+  $("lb-meta").textContent = (c.date ? c.date + " · " : "") + (medal ? "Medal, lowest net wins" : "Stableford, most points wins") + " · " + cards.length + " card" + (cards.length === 1 ? "" : "s");
+  if (!cards.length) { $("lb").innerHTML = '<p class="empty-note">No cards in yet.</p>'; return; }
+  const rows = rank(cards, c.format);
+  $("lb").innerHTML = `<table class="lb"><thead><tr><th>#</th><th>Player</th><th class="num">Gross</th><th class="num">${medal ? "Net" : "Pts"}</th><th></th></tr></thead><tbody>` +
+    rows.map((row, i) => {
+      const { c: card, r } = row;
+      const score = r.score === null ? "NR" : (medal ? r.score : r.score);
+      const cb = row.tie ? `<span class="cb">Back 9: ${medal ? r.cb[0].toFixed(1) : r.cb[0]}</span>` : "";
+      return `<tr><td class="pos">${r.score === null ? "" : i + 1}</td>
+        <td><a href="#" data-open="${card.id}">${esc(card.name)}</a><div class="sub">Hcp ${card.hcp}${card.marker ? " · marked by " + esc(card.marker) : ""}${card.photo ? ` · <a href="${API}?photo=${card.photo}" target="_blank" rel="noopener">photo</a>` : ""}</div></td>
+        <td class="num">${r.pickups ? "-" : r.gross}</td><td class="num">${score}${cb}</td>
+        <td><button class="x" title="Remove this card" data-del="${card.id}">&times;</button></td></tr>
+        <tr class="detail" id="d-${card.id}" hidden><td colspan="5">${miniCard(card, r, medal)}</td></tr>`;
+    }).join("") + "</tbody></table>";
+}
+
+function miniCard(card, r, medal) {
+  const tbl = (from) => {
+    const cells = (f) => PAR.slice(from, from + 9).map((_, k) => `<td>${f(from + k)}</td>`).join("");
+    return `<table class="mini" style="margin-bottom:6px"><tr><td>Hole</td>${cells(i => i + 1)}</tr><tr><td>Par</td>${cells(i => PAR[i])}</tr><tr><td>Score</td>${cells(i => card.scores[i] || "P")}</tr><tr><td>${medal ? "Net" : "Pts"}</td>${cells(i => medal ? (card.scores[i] ? card.scores[i] - shots(card.hcp, i) : "-") : r.pts[i])}</tr></table>`;
+  };
+  return tbl(0) + tbl(9);
+}
+
+$("lb").addEventListener("click", async (e) => {
+  const o = e.target.closest("[data-open]");
+  if (o) { e.preventDefault(); const d = $("d-" + o.dataset.open); d.hidden = !d.hidden; return; }
+  const x = e.target.closest("[data-del]"); if (!x) return;
+  const card = lastCards.find(c => c.id === x.dataset.del);
+  if (!confirm("Take " + card.name + "'s card off the leaderboard?")) return;
+  const fd = new FormData(); fd.append("action", "delete"); fd.append("comp", comp().id); fd.append("id", card.id);
+  const r = await fetch(API, { method: "POST", body: fd }); const j = await r.json();
+  if (!r.ok) toast(j.error, true); renderBoard(j.cards || lastCards.filter(c => c.id !== card.id));
+});
+
+async function loadBoard() {
+  try { const r = await fetch(API + "?comp=" + encodeURIComponent(comp().id) + "&t=" + Date.now()); const j = await r.json(); renderBoard(j.cards || []); }
+  catch (e) { $("lb").innerHTML = '<p class="empty-note">Could not load the leaderboard just now.</p>'; }
+}
+function showBoard(cards) { tab("board"); if (cards) renderBoard(cards); else loadBoard(); }
+function tab(which) {
+  $("tab-card").setAttribute("aria-selected", which === "card"); $("tab-board").setAttribute("aria-selected", which === "board");
+  $("view-card").hidden = which !== "card"; $("view-board").hidden = which !== "board";
+  document.querySelector(".totals").hidden = which !== "card";
+  window.scrollTo(0, 0);
+}
+$("tab-card").onclick = () => tab("card");
+$("tab-board").onclick = () => showBoard();
+$("refresh").onclick = loadBoard;
+$("reset").onclick = async () => {
+  if (!confirm("Clear every test card for every competition, photos included?")) return;
+  const fd = new FormData(); fd.append("action", "reset");
+  await fetch(API, { method: "POST", body: fd }); toast("All test cards cleared"); loadBoard();
+};
+
+// Start up
+$("comp").innerHTML = COMPS.map(c => `<option value="${c.id}">${esc((c.label ? c.label + ": " : "") + c.name)}</option>`).join("");
+const today = new Date().toISOString().slice(0, 10);
+const todays = COMPS.filter(c => c.date && c.date <= today).pop();
+if (todays) $("comp").value = todays.id;
+const draft = store.get("draft"), me = store.get("me");
+if (draft && Array.isArray(draft.scores) && draft.scores.length === 18 && COMPS.some(c => c.id === draft.comp)) { scores = draft.scores; $("comp").value = draft.comp; }
+if (me) { $("name").value = me.name || ""; $("hcp").value = me.hcp ?? ""; $("marker").value = me.marker || ""; }
+$("comp").onchange = () => { renderHoles(); if (!$("view-board").hidden) loadBoard(); };
+$("hcp").oninput = renderHoles;
+renderHoles();
+</script>
+</body>
+</html>
