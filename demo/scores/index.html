@@ -383,7 +383,7 @@ function status(msg, busy) { $("read-status").textContent = msg; $("read-status"
 
 let readPlayers = [];
 async function readCard() {
-  status("Reading your card. This takes about 10 to 20 seconds...", true);
+  status("Reading your card. This can take up to a minute...", true);
   $("pick").hidden = true;
   const fd = new FormData(); fd.append("action", "read"); fd.append("photo", photoBlob, "card.jpg");
   let j;

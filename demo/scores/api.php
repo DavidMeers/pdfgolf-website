@@ -140,7 +140,15 @@ function read_schema(): array {
     ];
 }
 
-function read_card(string $key, string $jpeg): array {
+function log_read(string $DATA, array $entry): void {
+    with_store("$DATA/scores-test-readlog.php", function ($d) use ($entry) {
+        $d[] = ['at' => date('c'), 'model' => AI_MODEL] + $entry;
+        return [array_slice($d, -5), null];
+    });
+}
+
+function read_card(string $key, string $jpeg, string $DATA): array {
+    $t0 = microtime(true);
     $body = json_encode([
         'model' => AI_MODEL,
         'max_tokens' => 6000,
@@ -154,18 +162,24 @@ function read_card(string $key, string $jpeg): array {
     $headers = ['content-type: application/json', 'anthropic-version: 2023-06-01', "x-api-key: $key"];
     $ch = curl_init('https://api.anthropic.com/v1/messages');
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_HTTPHEADER => $headers,
-        CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 90]);
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 15, CURLOPT_TIMEOUT => 120]);
     $raw = curl_exec($ch);
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $cerr = curl_error($ch);
     curl_close($ch);
     $res = json_decode((string)$raw, true);
+    $secs = round(microtime(true) - $t0, 1);
     if ($code !== 200 || !is_array($res)) {
-        error_log('Scorecard reader: HTTP ' . $code . ' ' . substr((string)$raw, 0, 300));
+        log_read($DATA, ['error' => "HTTP $code $cerr", 'secs' => $secs, 'detail' => substr((string)$raw, 0, 400)]);
         out(['error' => 'The card could not be read just now. Please type your scores in instead.'], 502);
     }
     foreach ($res['content'] ?? [] as $block) {
-        if (($block['type'] ?? '') === 'tool_use') { return $block['input']; }
+        if (($block['type'] ?? '') === 'tool_use') {
+            log_read($DATA, ['secs' => $secs, 'usage' => $res['usage'] ?? null, 'card' => $block['input']]);
+            return $block['input'];
+        }
     }
+    log_read($DATA, ['error' => 'No tool_use block', 'secs' => $secs, 'stop' => $res['stop_reason'] ?? null, 'usage' => $res['usage'] ?? null]);
     out(['error' => 'The card could not be read. Please try a clearer photo, or type your scores in.'], 502);
 }
 
@@ -186,13 +200,11 @@ if ($action === 'read') {
         return [$d, true];
     });
     if (!$ok) { out(['error' => 'The card reader has done its limit for today. Please type your scores in.'], 429); }
-    $card = read_card($key, (string)file_get_contents($f['tmp_name']));
-    // TEST ONLY: keep the last few readings so they can be checked against the cards
-    with_store("$DATA/scores-test-readlog.php", function ($d) use ($card) {
-        $d[] = ['at' => date('c'), 'card' => $card];
-        return [array_slice($d, -5), null];
-    });
-    out(['card' => $card]);
+    // Reading a card can take longer than PHP's usual 30 second limit
+    @set_time_limit(150);
+    @ignore_user_abort(true);
+    // TEST ONLY: read_card keeps the last few readings (and failures) so they can be checked against the cards
+    out(['card' => read_card($key, (string)file_get_contents($f['tmp_name']), $DATA)]);
 }
 
 $comp = (string)($_POST['comp'] ?? '');
