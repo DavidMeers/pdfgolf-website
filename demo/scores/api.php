@@ -153,10 +153,11 @@ function read_card(string $key, string $jpeg, string $DATA): array {
         'model' => AI_MODEL,
         'max_tokens' => 6000,
         'tools' => [['name' => 'record_scorecard', 'description' => 'Record what is written on the scorecard.', 'input_schema' => read_schema()]],
-        'tool_choice' => ['type' => 'tool', 'name' => 'record_scorecard'],
+        // Newer models don't accept a forced tool, so ask for it in the prompt and let the model call it
+        'tool_choice' => ['type' => 'auto'],
         'messages' => [['role' => 'user', 'content' => [
             ['type' => 'image', 'source' => ['type' => 'base64', 'media_type' => 'image/jpeg', 'data' => base64_encode($jpeg)]],
-            ['type' => 'text', 'text' => READ_PROMPT],
+            ['type' => 'text', 'text' => READ_PROMPT . "\nRecord everything by calling the record_scorecard tool once."],
         ]]],
     ]);
     $headers = ['content-type: application/json', 'anthropic-version: 2023-06-01', "x-api-key: $key"];
