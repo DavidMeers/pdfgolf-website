@@ -422,9 +422,10 @@ def prepare_fixtures(today):
 
 
 def write_booking_demo(today):
-    """Unlinked demo of online tee time booking at /booking-demo/, filled with the next few fixtures."""
+    """Demo of online tee time booking at /booking-demo/ on the preview only, filled with the next few fixtures."""
+    # Only built for the GitHub Pages preview (BOOKING_DEMO=1 in pages.yml), never for pdfgolf.com
     src = os.path.join(ROOT, "demo", "booking", "index.html")
-    if not os.path.exists(src):
+    if not os.environ.get("BOOKING_DEMO") or not os.path.exists(src):
         return
     fx = json.load(open(os.path.join(ROOT, "data", "fixtures.json"), encoding="utf-8"))
     key = fx.get("tees_key", {})

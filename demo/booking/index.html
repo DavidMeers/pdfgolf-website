@@ -187,7 +187,7 @@ async function load() {
     state = await r.json();
   } catch (e) {
     offline = true;
-    $('#mode-note').textContent = 'Preview mode: bookings save on this device only. On pdfgolf.com they are shared with everyone.';
+    $('#mode-note').textContent = 'Demo mode: bookings save on this phone or computer only, so other people will not see them.';
     return load();
   }
 }
