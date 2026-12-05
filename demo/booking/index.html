@@ -187,7 +187,7 @@ async function load() {
     state = await r.json();
   } catch (e) {
     offline = true;
-    $('#mode-note').textContent = 'Preview mode: bookings save on this phone or computer only, so other people will not see them.';
+    $('#mode-note').textContent = 'Preview mode: bookings save on this device only, so other people will not see them.';
     return load();
   }
 }
@@ -233,7 +233,7 @@ function renderChips() {
 function renderMine() {
   const me = norm(myName());
   const wrap = $('#mine-wrap');
-  if (!me) { wrap.innerHTML = '<p class="empty-note">Add your name once and this phone will show your tee times here.</p>'; return; }
+  if (!me) { wrap.innerHTML = '<p class="empty-note">Type your name to see all your tee times in one place. We'll remember it for next time on this device.</p>'; return; }
   const rows = [];
   for (const c of COMPS) {
     for (const [t, g] of Object.entries(state.bookings[c.id] || {})) {
