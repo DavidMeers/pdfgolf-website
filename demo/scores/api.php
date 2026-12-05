@@ -95,8 +95,8 @@ if ($action === 'reset') {
     out(['ok' => true]);
 }
 
-// Haiku is the cheap one (about 0.1 US cents a card); switch to claude-sonnet-5-5 if it misreads handwriting
-const AI_MODEL = 'claude-haiku-5-5';
+// Sonnet reads handwriting far better than Haiku (Haiku got about 30 of 72 holes wrong on a test card); about 2 US cents a card
+const AI_MODEL = 'claude-sonnet-5-5';
 const READS_PER_DAY = 150;
 
 const READ_PROMPT = <<<TXT
