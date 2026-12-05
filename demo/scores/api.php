@@ -6,6 +6,8 @@
 // POST scores-test.php action=submit           comp, name, marker, hcp, scores (JSON list of 18), photo (optional file)
 // POST scores-test.php action=delete           comp, id: take one card off the leaderboard
 // POST scores-test.php action=reset            clear every test card and photo
+// POST scores-test.php action=read             photo: read the players and scores off a photo of the card
+//                                              (needs api/data/ai-key.php, written at deploy from the ANTHROPIC_API_KEY secret)
 //
 // Stored in api/data/scores-test.php, a file that starts with exit so it can never be read from the web.
 // Photos go in api/data/scores-test-photos/, which the web can only reach through this script.
@@ -90,6 +92,96 @@ if ($action === 'reset') {
     with_store($FILE, fn($d) => [[], null]);
     foreach (glob("$PHOTOS/*.jpg") ?: [] as $p) { @unlink($p); }
     out(['ok' => true]);
+}
+
+const AI_MODEL = 'claude-sonnet-5-5';
+const READS_PER_DAY = 150;
+
+const READ_PROMPT = <<<TXT
+This is a photo of a golf scorecard from Golf Santo Antonio (Floresta Parque Golf Club) in Portugal, filled in by hand.
+Up to four players, A to D, are written at the top, each with a handicap index (like 12.5) and a Strokes Received figure (a whole number).
+In the 18 hole rows, columns A, B, C and D hold each player's result for that hole. It is usually written as the gross score followed
+by the Stableford points, so "52" means 5 strokes and 2 points, and "34" means 3 strokes and 4 points. A dash on its own means the player
+picked up: record gross as null and picked_up as true. A number followed by a dash means that score earned 0 points.
+The OUT, IN and TOTAL rows near the bottom hold each player's points totals.
+Read every player and every hole carefully, holes 1 to 18 in order. Use null for anything you cannot read with confidence; never guess.
+Leave out player rows that are empty.
+TXT;
+
+function read_schema(): array {
+    $n = fn($t) => ['type' => [$t, 'null']];
+    return [
+        'type' => 'object',
+        'properties' => [
+            'competition' => $n('string'),
+            'players' => ['type' => 'array', 'items' => [
+                'type' => 'object',
+                'properties' => [
+                    'letter' => ['type' => 'string'],
+                    'name' => ['type' => 'string'],
+                    'handicap_index' => $n('number'),
+                    'strokes_received' => $n('integer'),
+                    'holes' => ['type' => 'array', 'minItems' => 18, 'maxItems' => 18, 'items' => [
+                        'type' => 'object',
+                        'properties' => ['gross' => $n('integer'), 'picked_up' => ['type' => 'boolean'], 'points' => $n('integer')],
+                        'required' => ['gross', 'picked_up', 'points'],
+                    ]],
+                    'total_points' => $n('integer'),
+                ],
+                'required' => ['letter', 'name', 'strokes_received', 'holes'],
+            ]],
+        ],
+        'required' => ['players'],
+    ];
+}
+
+function read_card(string $key, string $jpeg): array {
+    $body = json_encode([
+        'model' => AI_MODEL,
+        'max_tokens' => 6000,
+        'tools' => [['name' => 'record_scorecard', 'description' => 'Record what is written on the scorecard.', 'input_schema' => read_schema()]],
+        'tool_choice' => ['type' => 'tool', 'name' => 'record_scorecard'],
+        'messages' => [['role' => 'user', 'content' => [
+            ['type' => 'image', 'source' => ['type' => 'base64', 'media_type' => 'image/jpeg', 'data' => base64_encode($jpeg)]],
+            ['type' => 'text', 'text' => READ_PROMPT],
+        ]]],
+    ]);
+    $headers = ['content-type: application/json', 'anthropic-version: 2023-06-01', "x-api-key: $key"];
+    $ch = curl_init('https://api.anthropic.com/v1/messages');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_HTTPHEADER => $headers,
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 90]);
+    $raw = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    $res = json_decode((string)$raw, true);
+    if ($code !== 200 || !is_array($res)) {
+        error_log('Scorecard reader: HTTP ' . $code . ' ' . substr((string)$raw, 0, 300));
+        out(['error' => 'The card could not be read just now. Please type your scores in instead.'], 502);
+    }
+    foreach ($res['content'] ?? [] as $block) {
+        if (($block['type'] ?? '') === 'tool_use') { return $block['input']; }
+    }
+    out(['error' => 'The card could not be read. Please try a clearer photo, or type your scores in.'], 502);
+}
+
+if ($action === 'read') {
+    $keyFile = "$DATA/ai-key.php";
+    $key = is_file($keyFile) ? (string)(include $keyFile) : '';
+    if ($key === '') { out(['code' => 'not_enabled', 'error' => 'Automatic card reading is not switched on yet'], 503); }
+    $f = $_FILES['photo'] ?? null;
+    if (!$f || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > MAX_PHOTO) { out(['error' => 'The photo could not be uploaded, please try a smaller one'], 400); }
+    $info = @getimagesize($f['tmp_name']);
+    if (!$info || $info[2] !== IMAGETYPE_JPEG) { out(['error' => 'The photo needs to be a JPEG picture'], 400); }
+    // Daily cap so the reading service can never run up a big bill
+    $today = date('Y-m-d');
+    $ok = with_store("$DATA/scores-test-reads.php", function ($d) use ($today) {
+        if (($d['day'] ?? '') !== $today) { $d = ['day' => $today, 'n' => 0]; }
+        if ($d['n'] >= READS_PER_DAY) { return [null, false]; }
+        $d['n']++;
+        return [$d, true];
+    });
+    if (!$ok) { out(['error' => 'The card reader has done its limit for today. Please type your scores in.'], 429); }
+    out(['card' => read_card($key, (string)file_get_contents($f['tmp_name']))]);
 }
 
 $comp = (string)($_POST['comp'] ?? '');

@@ -59,10 +59,20 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin: 0 
 .pts small { display: block; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
 
 /* Photo */
-.photo-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.photo-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
 .photo-row img { max-width: 120px; max-height: 90px; border-radius: 6px; border: 1px solid var(--rule); }
-.filebtn { display: inline-block; }
+.filebtn { position: relative; }
 .filebtn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 8px; }
+.who button { border: 1px solid var(--rule); background: #fff; color: var(--ink); border-radius: 10px; padding: 8px 12px; cursor: pointer; text-align: left; }
+.who button small { display: block; color: var(--muted); font-size: 0.8rem; }
+.who button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.who button[aria-pressed="true"] small { color: var(--sky); }
+#read-status.busy::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border: 2px solid var(--teal); border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -1px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hole.check { background: #FFF4E5; }
+.hole .flag { color: var(--red); font-weight: 600; }
+.filebtn { display: inline-block; }
 
 /* Totals bar */
 .totals { position: fixed; left: 0; right: 0; bottom: 0; background: var(--navy); color: #fff; z-index: 4; }
@@ -140,16 +150,17 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
   <details class="help" id="help">
     <summary>How to use this page</summary>
     <ol class="steps">
+      <li><strong>Start with a photo of your card.</strong> Take one, or choose one you've already taken. The details and scores are read off it and filled in for you. If it's a four ball card, tap which player you are.</li>
       <li><strong>Pick the competition.</strong> Today's or the most recent one is chosen for you. Use a practice round if you just want to try it out.</li>
-      <li><strong>Fill in your details.</strong> Your name, the <em>Strokes Received</em> figure from your card, and who marked it. This phone remembers them for next time.</li>
-      <li><strong>Enter each hole.</strong> Tap <span class="k">+</span> and the score starts at par, then use <span class="k">+</span> and <span class="k">&minus;</span> to adjust. Tap <span class="k">P</span> if you picked up.</li>
-      <li><strong>Add a photo of your card</strong> if you like, so the committee can check it.</li>
+      <li><strong>Check your details.</strong> Your name, the <em>Strokes Received</em> figure from your card, and who marked it. This phone remembers them for next time.</li>
+      <li><strong>Check each hole</strong>, or enter them yourself. Tap <span class="k">+</span> and the score starts at par, then use <span class="k">+</span> and <span class="k">&minus;</span> to adjust. Tap <span class="k">P</span> if you picked up.</li>
       <li><strong>Press Submit.</strong> You'll go straight to the leaderboard.</li>
     </ol>
     <div class="label">Good to know</div>
     <ul class="notes">
       <li>The dots under each hole show where you get a shot. Points (or net for a medal) work out as you go, with your running total along the bottom.</li>
       <li>A score in green beat net par, red is over net par.</li>
+      <li>Holes shaded orange are where the points written on the card don't match the score that was read. Check those against the card.</li>
       <li>Made a mistake? Fix it and submit again. Your new card replaces the old one.</li>
       <li>On the leaderboard, tap a name to see that player's full card, or the photo link to see the card itself.</li>
       <li>This is a test. Your signed paper card is still the official one, so hand it in as usual.</li>
@@ -165,6 +176,21 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
   </section>
 
   <div id="view-card">
+    <section class="panel">
+      <div class="label">Start with a photo of your card <button class="tip" type="button" aria-label="Help: Lay the card flat in good light and get all of it in the picture. The photo is kept with your scores so the committee can check them." data-tip="Lay the card flat in good light and get all of it in the picture. The photo is kept with your scores so the committee can check them.">?</button></div>
+      <div class="photo-row">
+        <label class="filebtn btn small">Take a photo<input id="photo-cam" type="file" accept="image/*" capture="environment"></label>
+        <label class="filebtn btn ghost small">Choose from my photos<input id="photo-lib" type="file" accept="image/*"></label>
+        <img id="thumb" alt="Your card" hidden>
+        <button class="btn ghost small" id="nophoto" type="button" hidden>Remove</button>
+      </div>
+      <p class="hint" id="read-status">Your name, strokes received and scores are read off the card and filled in below for you to check. Or skip this and type them in.</p>
+      <div id="pick" hidden>
+        <div class="label" style="margin-top:12px">Which player are you?</div>
+        <div class="who" id="who"></div>
+      </div>
+    </section>
+
     <section class="panel">
       <div class="fields">
         <div class="wide">
@@ -191,16 +217,6 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
       <h2>Hole by hole <button class="tip" type="button" aria-label="Help: Tap + to start at par, then + or minus to adjust. P means you picked up and scored nothing on that hole. SI is the stroke index." data-tip="Tap + to start at par, then + or minus to adjust. P means you picked up and scored nothing on that hole. SI is the stroke index.">?</button></h2>
       <p class="hint" style="margin:-4px 0 10px">Tap + and the score starts at par. Dots show the shots you get. P is a pick up (no score on that hole).</p>
       <div class="holes" id="holes"></div>
-    </section>
-
-    <section class="panel">
-      <div class="label">Photo of your card (optional) <button class="tip" type="button" aria-label="Help: Take a clear photo of the whole card, flat and in good light. It's kept with your scores for the committee to check." data-tip="Take a clear photo of the whole card, flat and in good light. It's kept with your scores for the committee to check.">?</button></div>
-      <div class="photo-row">
-        <label class="filebtn btn ghost small">Take or choose photo<input id="photo" type="file" accept="image/*" capture="environment"></label>
-        <img id="thumb" alt="Your card" hidden>
-        <button class="btn ghost small" id="nophoto" hidden>Remove</button>
-      </div>
-      <p class="hint">Saved with your scores so the committee can check them against the card.</p>
     </section>
 
     <section style="display:flex;gap:10px;flex-wrap:wrap">
@@ -286,6 +302,7 @@ function summary(sc, hcp, format) {
 function hcp() { const v = parseInt($("hcp").value, 10); return isNaN(v) ? 0 : Math.max(-10, Math.min(54, v)); }
 
 function renderHoles() {
+  const flagged = comp().format === "medal" ? [] : checkHoles();
   const h = hcp(), medal = comp().format === "medal";
   $("holes").innerHTML = PAR.map((p, i) => {
     const s = scores[i], st = shots(h, i);
@@ -295,9 +312,10 @@ function renderHoles() {
     else if (s) { txt = s; const net = s - st; cls += net < p ? " birdie" : (net > p ? " over" : ""); }
     else cls += " blank";
     const right = medal ? (s ? s - st : (s === 0 ? "NR" : "")) : (s === null ? "" : points(s, h, i));
-    return `<div class="hole${i === 9 ? " turn" : ""}">
+    const flag = flagged.includes(i);
+    return `<div class="hole${i === 9 ? " turn" : ""}${flag ? " check" : ""}">
       <div class="no">${i + 1}</div>
-      <div class="info">Par ${p}<br>SI ${SI[i]} <span class="dots" title="Shots received">${dots}</span></div>
+      <div class="info">Par ${p}<br>SI ${SI[i]} <span class="dots" title="Shots received">${dots}</span>${flag ? `<br><span class="flag">Card: ${cardPts[i]} pts</span>` : ""}</div>
       <div class="stepper">
         <button aria-label="One less on hole ${i + 1}" data-i="${i}" data-d="-1">&minus;</button>
         <span class="${cls}" aria-live="polite">${txt}</span>
@@ -324,26 +342,92 @@ function renderTotals() {
 $("holes").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-i]"); if (!b) return;
   const i = +b.dataset.i, d = b.dataset.d, s = scores[i];
+  cardPts[i] = null;
   if (d === "p") scores[i] = s === 0 ? null : 0;
   else if (s === null || s === 0) scores[i] = d === "1" ? PAR[i] : PAR[i] - 1;
   else scores[i] = Math.max(1, Math.min(15, s + +d));
   renderHoles();
 });
 
-// Photo: shrink on the phone before sending so it uploads quickly
-$("photo").addEventListener("change", async (e) => {
-  const f = e.target.files[0]; if (!f) return;
+// Photo: shrink on the phone before sending so it uploads quickly, then read the card
+async function loadImage(f) {
+  try { return await createImageBitmap(f, { imageOrientation: "from-image" }); }
+  catch (e) {
+    return await new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = bad; im.src = URL.createObjectURL(f); });
+  }
+}
+async function takePhoto(e) {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try {
-    const img = await createImageBitmap(f, { imageOrientation: "from-image" });
-    const k = Math.min(1, 1800 / Math.max(img.width, img.height));
-    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    const img = await loadImage(f);
+    const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
+    const k = Math.min(1, 1800 / Math.max(w, h));
+    const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-    photoBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.82));
-    $("thumb").src = URL.createObjectURL(photoBlob); $("thumb").hidden = false; $("nophoto").hidden = false;
-  } catch (err) { toast("That photo could not be read, please try another", true); }
-  e.target.value = "";
-});
-$("nophoto").onclick = () => { photoBlob = null; $("thumb").hidden = true; $("nophoto").hidden = true; };
+    photoBlob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.85));
+  } catch (err) { toast("That photo could not be opened, please try another", true); return; }
+  $("thumb").src = URL.createObjectURL(photoBlob); $("thumb").hidden = false; $("nophoto").hidden = false;
+  readCard();
+}
+$("photo-cam").addEventListener("change", takePhoto);
+$("photo-lib").addEventListener("change", takePhoto);
+$("nophoto").onclick = () => { photoBlob = null; $("thumb").hidden = true; $("nophoto").hidden = true; $("pick").hidden = true; status(DEFAULT_STATUS); };
+
+const DEFAULT_STATUS = $("read-status").textContent;
+function status(msg, busy) { $("read-status").textContent = msg; $("read-status").classList.toggle("busy", !!busy); }
+
+let readPlayers = [];
+async function readCard() {
+  status("Reading your card. This takes about 10 to 20 seconds...", true);
+  $("pick").hidden = true;
+  const fd = new FormData(); fd.append("action", "read"); fd.append("photo", photoBlob, "card.jpg");
+  let j;
+  try { const r = await fetch(API, { method: "POST", body: fd }); j = await r.json(); if (!r.ok) throw j; }
+  catch (err) {
+    status(err && err.code === "not_enabled"
+      ? "Automatic reading isn't switched on yet, so please type your details below. The photo will still be saved with your card."
+      : ((err && err.error) || "The card could not be read just now.") + " The photo will still be saved with your card.");
+    return;
+  }
+  const card = j.card || {};
+  readPlayers = (card.players || []).filter(p => p && p.name && Array.isArray(p.holes) && p.holes.length === 18);
+  if (!readPlayers.length) { status("No players could be read from that photo. Try a clearer one, or type your details below."); return; }
+  // Match the competition written on the card, if it's one on the list
+  const cn = (card.competition || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const hit = cn.length > 2 && COMPS.find(c => { const n = c.name.toLowerCase().replace(/[^a-z0-9]/g, ""); return n.includes(cn) || cn.includes(n); });
+  if (hit) { $("comp").value = hit.id; }
+  if (readPlayers.length === 1) { usePlayer(0); return; }
+  $("who").innerHTML = readPlayers.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="false">${esc(p.name)}<small>Strokes received ${p.strokes_received ?? "?"}${p.total_points != null ? " · " + p.total_points + " pts on card" : ""}</small></button>`).join("");
+  $("pick").hidden = false;
+  status("Read " + readPlayers.length + " players" + (card.competition ? " from the " + card.competition + " card" : "") + ". Tap which one you are.");
+  // If this phone already knows who you are, pick you
+  const me = (store.get("me") || {}).name || "";
+  const first = me.toLowerCase().split(" ")[0];
+  const mine = first ? readPlayers.findIndex(p => p.name.toLowerCase().split(" ")[0] === first) : -1;
+  if (mine >= 0) usePlayer(mine);
+}
+$("who").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) usePlayer(+b.dataset.p); });
+
+let cardPts = Array(18).fill(null);   // points written on the card, to flag holes that don't add up
+function usePlayer(i) {
+  const p = readPlayers[i];
+  document.querySelectorAll("#who button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p == i));
+  const me = (store.get("me") || {}).name || "";
+  // Keep the full name this phone knows if the card only has a first name or nickname
+  $("name").value = me && me.toLowerCase().split(" ")[0] === p.name.toLowerCase().split(" ")[0] ? me : p.name;
+  if (p.strokes_received != null) $("hcp").value = p.strokes_received;
+  scores = p.holes.map(h => h.picked_up ? 0 : (Number.isInteger(h.gross) && h.gross > 0 ? h.gross : null));
+  cardPts = p.holes.map(h => Number.isInteger(h.points) ? h.points : (h.picked_up ? 0 : null));
+  renderHoles();
+  const gaps = scores.filter(s => s === null).length, bad = checkHoles().length;
+  status(`Filled in ${p.name}'s card.` + (gaps ? ` ${gaps} hole${gaps > 1 ? "s" : ""} couldn't be read, please fill ${gaps > 1 ? "them" : "it"} in.` : "")
+    + (bad ? ` Check the hole${bad > 1 ? "s" : ""} shaded orange.` : " Everything adds up, just check and submit."));
+}
+// Holes where the points written on the card differ from the points the score earns
+function checkHoles() {
+  const h = hcp();
+  return scores.map((s, i) => (s !== null && cardPts[i] !== null && points(s, h, i) !== cardPts[i]) ? i : null).filter(i => i !== null);
+}
 
 async function submit() {
   const name = $("name").value.trim(), h = parseInt($("hcp").value, 10);
@@ -366,7 +450,7 @@ async function submit() {
   $("submit").disabled = $("submit2").disabled = false;
 }
 $("submit").onclick = submit; $("submit2").onclick = submit;
-$("clear").onclick = () => { if (confirm("Clear all the scores on this card?")) { scores = Array(18).fill(null); photoBlob = null; $("nophoto").onclick(); renderHoles(); } };
+$("clear").onclick = () => { if (confirm("Clear all the scores on this card?")) { scores = Array(18).fill(null); cardPts = Array(18).fill(null); $("nophoto").onclick(); renderHoles(); } };
 
 // Leaderboard
 function rank(cards, format) {

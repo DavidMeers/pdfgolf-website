@@ -8,6 +8,8 @@ name: Publish live site to HostPapa (pdfgolf.com)
 #   HOSTPAPA_FTP_SERVER    the hostname or IP HostPapa gave for publishing
 #   HOSTPAPA_FTP_USERNAME  the FTP username, e.g. dm@pdfgolf.com
 #   HOSTPAPA_FTP_PASSWORD  the FTP password
+# Optional secret:
+#   ANTHROPIC_API_KEY      lets the score entry test read photos of scorecards
 # Optional repository variable:
 #   HOSTPAPA_FTP_DIR       folder on the server to upload into (default ./)
 # Until the secrets exist the upload step is skipped, so nothing fails.
@@ -52,6 +54,13 @@ jobs:
           RewriteCond %{HTTP_HOST} ^www\. [NC]
           RewriteRule ^ https://pdfgolf.com%{REQUEST_URI} [L,R=301]
           EOF
+      - name: Key for the score card reader (only if the ANTHROPIC_API_KEY secret is set)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            python -c 'import json, os; print("<?php return " + json.dumps(os.environ["ANTHROPIC_API_KEY"]) + ";")' > public/api/data/ai-key.php
+          fi
       - name: Upload to HostPapa
         if: env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
