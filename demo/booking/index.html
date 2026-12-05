@@ -86,12 +86,39 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin: 0 
 footer { color: var(--muted); font-size: 0.88rem; padding: 10px 0 40px; border-top: 1px solid var(--rule); margin-top: 30px; }
 footer button { background: none; border: 0; color: var(--red); text-decoration: underline; cursor: pointer; padding: 0; }
 
+
+/* Layout with the help panel beside the sheets on wide screens */
+.help { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; margin-top: 22px; font-size: 0.95rem; }
+.help summary { font-family: var(--serif); font-size: 1.1rem; cursor: pointer; color: var(--navy); }
+.help[open] summary { margin-bottom: 8px; }
+.steps { padding-left: 1.2rem; margin: 0 0 14px; }
+.steps li { margin-bottom: 8px; }
+.notes { padding-left: 1.1rem; margin: 6px 0 0; color: var(--muted); }
+.notes li { margin-bottom: 6px; }
+.x-demo { display: inline-block; width: 1.3em; text-align: center; border-radius: 50%; background: #F1E1DF; color: var(--red); }
+@media (min-width: 960px) {
+  .wrap { max-width: 72rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 32px; align-items: start; }
+  .main-col { grid-column: 1; grid-row: 1; }
+  .help-col { grid-column: 2; grid-row: 1; position: sticky; top: 16px; }
+  .help summary { pointer-events: none; list-style: none; }
+  .help summary::-webkit-details-marker { display: none; }
+}
+
+/* Little ? tooltips */
+.tip { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; margin-left: 4px; vertical-align: 1px; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--muted); font: 600 0.72rem/1 var(--sans); letter-spacing: 0; text-transform: none; cursor: help; position: relative; }
+.tip::after { content: attr(data-tip); position: absolute; left: -8px; bottom: calc(100% + 8px); width: max-content; max-width: min(16rem, 80vw); background: var(--navy); color: #fff; padding: 8px 10px; border-radius: 6px; font: 400 0.85rem/1.35 var(--sans); text-align: left; white-space: normal; opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.tip:hover::after, .tip:focus-visible::after, .tip.on::after { opacity: 1; }
+.tip:hover, .tip.on { border-color: var(--teal); color: var(--teal); }
+footer .tip { color: var(--muted); text-decoration: none; }
+
 /* Printable sheet for the notice board */
 .print-only { display: none; }
 @media print {
   @page { size: A4 portrait; margin: 12mm; }
   body { background: #fff; font-size: 11pt; }
-  .demo-band, header.top, #me, #comps, .tools, .notice, footer, .add, .x, .updated, .toast { display: none !important; }
+  .demo-band, header.top, #me, #comps, .tools, .notice, footer, .add, .x, .updated, .toast, .help-col, .tip { display: none !important; }
+  .layout { display: block; }
   .print-only { display: block; }
   .wrap { max-width: none; padding: 0; }
   section { margin: 0; }
@@ -113,13 +140,34 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
   </div>
 </header>
 
-<main class="wrap">
+<div class="wrap layout">
+<aside class="help-col">
+  <details class="help" id="help">
+    <summary>How to use this page</summary>
+    <ol class="steps">
+      <li><strong>Put your name in.</strong> Type it once in the box at the top. Your tee times then appear right underneath, even if someone wrote you down as "D Meers" or a nickname.</li>
+      <li><strong>Pick a competition.</strong> Tap a date under Upcoming competitions to open its sheet.</li>
+      <li><strong>Book a tee time.</strong> Find a four ball with space and tap <em>+ Add a name</em>. Your name is filled in for you, so just tap Add.</li>
+      <li><strong>Booking for a friend?</strong> Same again, but type their name instead. Handy for the "can someone put me down" requests on WhatsApp.</li>
+      <li><strong>Changed your mind?</strong> Tap the <span class="x-demo">×</span> next to a name to take it off.</li>
+    </ol>
+    <div class="label">Good to know</div>
+    <ul class="notes">
+      <li>Each person can only be down once per competition. If the same surname is already there, you'll be asked to check it's someone different.</li>
+      <li>Your own four ball is outlined so you can spot it quickly.</li>
+      <li>Changes show for everyone within about 20 seconds, so there's no need to refresh.</li>
+      <li><em>Print for the board</em> prints the sheet to pin up in the spike bar.</li>
+      <li>Shotgun starts have no tee times to book.</li>
+    </ul>
+  </details>
+</aside>
+<main class="main-col">
   <section id="me" class="me" aria-labelledby="me-h">
-    <div class="label" id="me-h">Your name</div>
+    <div class="label" id="me-h">Your name <button class="tip" type="button" aria-label="Help: Type your name once. This device remembers it and shows every tee time you are down for, under any version of your name." data-tip="Type your name once. This device remembers it and shows every tee time you are down for, under any version of your name.">?</button></div>
     <div class="me-row">
       <input id="myname" autocomplete="name" placeholder="e.g. Dave Meers" maxlength="40">
     </div>
-    <div class="label" style="margin-top:12px">Nicknames, if people write you down differently <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></div>
+    <div class="label" style="margin-top:12px">Nicknames, if people write you down differently <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span> <button class="tip" type="button" aria-label="Help: If people write you down as something unusual, add it here, separated by commas. Surname versions like D Meers or Meersy are found automatically." data-tip="If people write you down as something unusual, add it here, separated by commas. Surname versions like D Meers or Meersy are found automatically.">?</button></div>
     <div class="me-row">
       <input id="aliases" placeholder="e.g. Meersy, Mr M" maxlength="120">
     </div>
@@ -127,17 +175,18 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
   </section>
 
   <section id="comps" aria-label="Competitions">
-    <div class="label">Upcoming competitions</div>
+    <div class="label">Upcoming competitions <button class="tip" type="button" aria-label="Help: Tap a competition to see its tee sheet. The number shows how many players are down so far." data-tip="Tap a competition to see its tee sheet. The number shows how many players are down so far.">?</button></div>
     <div class="chips" id="chips" role="group"></div>
   </section>
 
   <section id="sheet" aria-live="polite"></section>
 </main>
+</div>
 
 <div class="wrap">
   <footer>
     <p id="mode-note">Changes show for everyone within about 20 seconds.</p>
-    <p>Testing it out? <button id="reset" type="button">Reset to the names from the board</button></p>
+    <p>Testing it out? <button id="reset" type="button">Reset to the names from the board</button> <button class="tip" type="button" aria-label="Help: Puts every sheet back to the names copied from the clubhouse board, for everyone using the test." data-tip="Puts every sheet back to the names copied from the clubhouse board, for everyone using the test.">?</button></p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -247,7 +296,7 @@ async function send(action, comp, time, name) {
 function renderChips() {
   $('#chips').innerHTML = COMPS.map((c) => {
     const n = countIn(c.id);
-    return `<button class="chip" type="button" data-id="${c.id}" aria-pressed="${c.id === current}">
+    return `<button class="chip" type="button" data-id="${c.id}" title="Open the tee sheet for ${esc(c.name)}" aria-pressed="${c.id === current}">
       <div class="d">${esc(fmtDate(c.id))}</div><div class="n">${esc(c.name)}</div>
       <div class="c">${c.shotgun ? 'Shotgun start' : n + (n === 1 ? ' player' : ' players')}</div></button>`;
   }).join('');
@@ -279,7 +328,7 @@ function renderSheet() {
   const head = `<div class="print-only label">Floresta Parque Golf Club</div>
     <div class="sheet-head"><div><h2>${esc(c.name)}</h2>
     <p class="meta">${esc(fmtDate(c.id, true))}${c.tees ? ' · ' + esc(c.tees) : ''}</p></div>
-    <div class="tools"><button class="btn small ghost" type="button" id="print">Print for the board</button></div></div>
+    <div class="tools"><button class="btn small ghost" type="button" id="print" title="Print this sheet on A4 to pin up in the spike bar">Print for the board</button></div></div>
     <p class="updated">${esc(ago(state.updated[c.id]))}</p>`;
   if (c.shotgun) {
     el.innerHTML = head + `<div class="notice">${esc(c.detail || 'Shotgun start')}. Everyone starts at once, so there are no tee times to book. Enter with the golf reception.</div>`;
@@ -290,20 +339,20 @@ function renderSheet() {
     const g = sheet[t] || [];
     const hasMe = g.some(isMe);
     let slots = g.map((n) => `<div class="slot${isMe(n) ? ' me' : ''}"><span class="who">${esc(n)}</span>
-      <button class="x" type="button" data-cancel="${esc(n)}" data-time="${t}" aria-label="Remove ${esc(n)} from ${t}">×</button></div>`).join('');
+      <button class="x" type="button" title="Take ${esc(n)} out of this group" data-cancel="${esc(n)}" data-time="${t}" aria-label="Remove ${esc(n)} from ${t}">×</button></div>`).join('');
     for (let i = g.length; i < 4; i++) {
       if (i === g.length && openSlot === t) {
         slots += `<div class="slot"><form class="adding" data-time="${t}"><input name="n" maxlength="40" placeholder="Name" value="${esc(myName())}" aria-label="Name for ${t}">
           <button class="btn small" type="submit">Add</button></form></div>`;
       } else if (i === g.length) {
-        slots += `<div class="slot"><button class="add" type="button" data-add="${t}">+ Add a name</button></div>`;
+        slots += `<div class="slot"><button class="add" type="button" title="Put a name in the ${t} four ball" data-add="${t}">+ Add a name</button></div>`;
       } else {
         slots += '<div class="slot blank"></div>';
       }
     }
     const left = 4 - g.length;
     return `<div class="group${left === 0 ? ' full' : ''}${hasMe ? ' has-me' : ''}">
-      <div class="group-head"><span class="t">${t}</span><span class="s">${left === 0 ? 'Full' : left + ' free'}</span></div>${slots}</div>`;
+      <div class="group-head"><span class="t">${t}</span><span class="s" title="${left === 0 ? 'No spaces left in this group' : left + ' of 4 places still free'}">${left === 0 ? 'Full' : left + ' free'}</span></div>${slots}</div>`;
   }).join('') + '</div>';
   bindPrint();
   const f = el.querySelector('form.adding input');
@@ -357,6 +406,17 @@ $('#reset').addEventListener('click', async () => {
   if (!confirm('Put the test back to the names from the clubhouse board, for everyone?')) return;
   await send('reset'); toast('Back to the board names'); render();
 });
+
+// Tooltips: tap to show on phones, tap anywhere else to hide
+document.addEventListener('click', (e) => {
+  const tip = e.target.closest('.tip');
+  document.querySelectorAll('.tip.on').forEach((t) => { if (t !== tip) t.classList.remove('on'); });
+  if (tip) tip.classList.toggle('on');
+});
+// Instructions: always open beside the sheets on wide screens; one tap away on phones
+const wide = window.matchMedia('(min-width: 960px)');
+const syncHelp = () => { $('#help').open = wide.matches; };
+syncHelp(); wide.addEventListener ? wide.addEventListener('change', syncHelp) : wide.addListener(syncHelp);
 
 (async function start() {
   $('#myname').value = store.get('fpgc-booking-name') || '';
