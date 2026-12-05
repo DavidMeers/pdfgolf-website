@@ -60,6 +60,9 @@ jobs:
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then
             python -c 'import json, os; print("<?php return " + json.dumps(os.environ["ANTHROPIC_API_KEY"]) + ";")' > public/api/data/ai-key.php
+            echo "Card reader key is set"
+          else
+            echo "::notice::No ANTHROPIC_API_KEY secret, so card reading stays off"
           fi
       - name: Upload to HostPapa
         if: env.HAS_FTP == 'true'
