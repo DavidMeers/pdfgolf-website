@@ -396,13 +396,14 @@ async function readCard() {
   }
   const card = j.card || {};
   readPlayers = (card.players || []).filter(p => p && p.name && Array.isArray(p.holes) && p.holes.length === 18);
+  cur = -1;
   if (!readPlayers.length) { status("No players could be read from that photo. Try a clearer one, or type your details below."); return; }
   // Match the competition written on the card, if it's one on the list
   const cn = (card.competition || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const hit = cn.length > 2 && COMPS.find(c => { const n = c.name.toLowerCase().replace(/[^a-z0-9]/g, ""); return n.includes(cn) || cn.includes(n); });
   if (hit) { $("comp").value = hit.id; }
   if (readPlayers.length === 1) { usePlayer(0); return; }
-  $("who").innerHTML = readPlayers.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="false">${esc(p.name)}<small>${p.handicap_index != null ? "Index " + p.handicap_index + " · " : ""}${p.strokes_received ?? "?"} strokes${p.total_points != null ? " · " + p.total_points + " pts" : ""}</small></button>`).join("");
+  cur = -1; renderWho();
   $("pick").hidden = false;
   status("Read " + readPlayers.length + " players" + (card.competition ? " from the " + card.competition + " card" : "") + (card.tees ? ", " + card.tees + " tees" : "") + ". Tap which one you are, or submit the whole card.");
   // If this phone already knows who you are, pick you
@@ -413,55 +414,81 @@ async function readCard() {
 }
 $("who").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) usePlayer(+b.dataset.p); });
 
+let cur = -1;   // which player on the card is showing in the boxes
+function renderWho() {
+  $("who").innerHTML = readPlayers.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="${i === cur}">${p.done ? "&#10003; " : ""}${esc(p.name)}<small>${p.done ? "Submitted" : (p.handicap_index != null ? "Index " + p.handicap_index + " · " : "") + (p.strokes_received ?? "?") + " strokes" + (p.total_points != null ? " · " + p.total_points + " pts" : "")}</small></button>`).join("");
+  const left = readPlayers.filter(p => !p.done).length;
+  $("all-wrap").hidden = left < 2 && readPlayers.some(p => p.done);
+  $("submit-all").textContent = readPlayers.some(p => p.done) ? `Submit the other ${left}` : "Submit the whole card";
+}
+// Keep any corrections made to the player showing, so switching players or submitting the card uses them
+function saveCurrent() {
+  if (cur < 0) return;
+  const h = parseInt($("hcp").value, 10);
+  readPlayers[cur].edited = { sc: [...scores], cp: [...cardPts], h: isNaN(h) ? readPlayers[cur].strokes_received : h, name: $("name").value.trim() || readPlayers[cur].name };
+}
 let cardPts = Array(18).fill(null);   // points written on the card, to flag holes that don't add up
 function usePlayer(i) {
+  saveCurrent();
+  cur = i;
   const p = readPlayers[i];
-  document.querySelectorAll("#who button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p == i));
-  const me = (store.get("me") || {}).name || "";
-  // Keep the full name this phone knows if the card only has a first name or nickname
-  $("name").value = me && me.toLowerCase().split(" ")[0] === p.name.toLowerCase().split(" ")[0] ? me : p.name;
-  if (p.strokes_received != null) $("hcp").value = p.strokes_received;
-  scores = p.holes.map(h => h.picked_up ? 0 : (Number.isInteger(h.gross) && h.gross > 0 ? h.gross : null));
-  cardPts = p.holes.map(h => Number.isInteger(h.points) ? h.points : (h.picked_up ? 0 : null));
+  renderWho();
+  if (p.edited) {
+    $("name").value = p.edited.name; $("hcp").value = p.edited.h ?? ""; scores = [...p.edited.sc]; cardPts = [...p.edited.cp];
+  } else {
+    const me = (store.get("me") || {}).name || "";
+    // Keep the full name this phone knows if the card only has a first name or nickname
+    $("name").value = me && me.toLowerCase().split(" ")[0] === p.name.toLowerCase().split(" ")[0] ? me : p.name;
+    $("hcp").value = p.strokes_received ?? "";
+    scores = p.holes.map(h => h.picked_up ? 0 : (Number.isInteger(h.gross) && h.gross > 0 ? h.gross : null));
+    cardPts = p.holes.map(h => Number.isInteger(h.points) ? h.points : (h.picked_up ? 0 : null));
+  }
   renderHoles();
+  if (p.done) { status(`${p.edited ? p.edited.name : p.name} is already submitted. Pick another player, or change and submit again to replace it.`); return; }
   const gaps = scores.filter(s => s === null).length, bad = checkHoles().length;
   status(`Filled in ${p.name}'s card.` + (gaps ? ` ${gaps} hole${gaps > 1 ? "s" : ""} couldn't be read, please fill ${gaps > 1 ? "them" : "it"} in.` : "")
     + (bad ? ` Check the hole${bad > 1 ? "s" : ""} shaded orange.` : " Everything adds up, just check and submit."));
 }
 // Submit every player on the card in one go
 function cardProblems(p) {
-  const sc = p.holes.map(h => h.picked_up ? 0 : (Number.isInteger(h.gross) && h.gross > 0 ? h.gross : null));
+  const e = p.edited;
+  const sc = e ? e.sc : p.holes.map(h => h.picked_up ? 0 : (Number.isInteger(h.gross) && h.gross > 0 ? h.gross : null));
+  const cp = e ? e.cp : p.holes.map(h => Number.isInteger(h.points) ? h.points : null);
+  const h = e ? e.h : p.strokes_received;
   const gaps = sc.filter(x => x === null).length;
-  const h = p.strokes_received;
-  const bad = h == null ? 0 : sc.filter((x, i) => x !== null && Number.isInteger(p.holes[i].points) && points(x, h, i) !== p.holes[i].points).length;
-  return { sc, gaps, bad, noHcp: h == null };
+  const bad = h == null ? 0 : sc.filter((x, i) => x !== null && cp[i] !== null && points(x, h, i) !== cp[i]).length;
+  return { sc, gaps, bad, noHcp: h == null, h, name: e ? e.name : p.name };
 }
 $("submit-all").onclick = async () => {
+  saveCurrent();
   const c = comp();
-  for (let i = 0; i < readPlayers.length; i++) {
+  const todo = readPlayers.map((p, i) => i).filter(i => !readPlayers[i].done);
+  if (!todo.length) { toast("Everyone on this card is already submitted"); return; }
+  for (const i of todo) {
     const p = readPlayers[i], pr = cardProblems(p);
     if (pr.noHcp || pr.gaps || (c.format !== "medal" && pr.bad)) {
       usePlayer(i);
-      const msg = `${p.name}'s card needs checking first` + (pr.gaps ? ` (${pr.gaps} hole${pr.gaps > 1 ? "s" : ""} couldn't be read)` : pr.noHcp ? " (no strokes received)" : ` (${pr.bad} hole${pr.bad > 1 ? "s" : ""} shaded orange below)`) + ". Fix and submit " + p.name + " on their own, then submit the rest.";
+      const msg = `${pr.name}'s card needs checking first` + (pr.gaps ? ` (${pr.gaps} hole${pr.gaps > 1 ? "s" : ""} couldn't be read)` : pr.noHcp ? " (no strokes received)" : ` (${pr.bad} hole${pr.bad > 1 ? "s" : ""} shaded orange below)`) + ". Fix and submit " + pr.name + " on their own, then submit the rest.";
       toast(msg, true); status(msg);
       return;
     }
   }
-  const list = readPlayers.map(p => { const r = summary(cardProblems(p).sc, p.strokes_received, c.format); return `${p.name}: ${c.format === "medal" ? (r.score === null ? "NR" : "net " + r.score) : r.score + " pts"}`; }).join("\n");
-  if (!confirm(`Submit all ${readPlayers.length} players for ${c.name}?\n\n${list}`)) return;
+  const list = todo.map(i => { const pr = cardProblems(readPlayers[i]), r = summary(pr.sc, pr.h, c.format); return `${pr.name}: ${c.format === "medal" ? (r.score === null ? "NR" : "net " + r.score) : r.score + " pts"}`; }).join("\n");
+  if (!confirm(`Submit ${todo.length === readPlayers.length ? "all " : ""}${todo.length} player${todo.length > 1 ? "s" : ""} for ${c.name}?\n\n${list}`)) return;
   $("submit-all").disabled = true;
   let cards = null;
   try {
-    for (let i = 0; i < readPlayers.length; i++) {
-      const p = readPlayers[i], fd = new FormData();
-      fd.append("action", "submit"); fd.append("comp", c.id); fd.append("name", p.name); fd.append("marker", "");
-      fd.append("hcp", p.strokes_received); fd.append("scores", JSON.stringify(cardProblems(p).sc));
+    for (const i of todo) {
+      const p = readPlayers[i], pr = cardProblems(p), fd = new FormData();
+      fd.append("action", "submit"); fd.append("comp", c.id); fd.append("name", pr.name); fd.append("marker", "");
+      fd.append("hcp", pr.h); fd.append("scores", JSON.stringify(pr.sc));
       if (photoBlob) fd.append("photo", photoBlob, "card.jpg");
       const r = await fetch(API, { method: "POST", body: fd }); const j = await r.json();
-      if (!r.ok) throw new Error(p.name + ": " + (j.error || "could not be submitted"));
-      cards = j.cards;
+      if (!r.ok) throw new Error(pr.name + ": " + (j.error || "could not be submitted"));
+      cards = j.cards; p.done = true;
     }
-    toast(`All ${readPlayers.length} players submitted. Thank you!`);
+    renderWho();
+    toast(`${todo.length} player${todo.length > 1 ? "s" : ""} submitted. Thank you!`);
     showBoard(cards);
   } catch (err) { toast(err.message || "Could not reach the club website, please try again", true); }
   $("submit-all").disabled = false;
@@ -488,8 +515,9 @@ async function submit() {
   try {
     const r = await fetch(API, { method: "POST", body: fd }); const j = await r.json();
     if (!r.ok) throw new Error(j.error || "Something went wrong");
-    store.set("me", { name, hcp: h, marker: $("marker").value.trim() });
-    toast("Card submitted. Thank you!");
+    if (cur >= 0) { saveCurrent(); readPlayers[cur].done = true; renderWho(); }
+    else store.set("me", { name, hcp: h, marker: $("marker").value.trim() });
+    toast(cur >= 0 && readPlayers.some(p => !p.done) ? name + " submitted. Go back to My card to submit the others." : "Card submitted. Thank you!");
     showBoard(j.cards);
   } catch (err) { toast(err.message || "Could not reach the club website, please try again", true); }
   $("submit").disabled = $("submit2").disabled = false;
