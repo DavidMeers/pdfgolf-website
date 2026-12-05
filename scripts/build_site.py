@@ -421,6 +421,10 @@ def prepare_fixtures(today):
     return data, out
 
 
+# GSA competitions (not booked through the club board), left out of the tee time test
+BOOKING_SKIP = {"2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"}
+
+
 def write_booking_demo(today):
     """Test of online tee time booking at /tee-times-test/: not in the navigation, sitemap or search engines.
     Dave shares the address with the few people testing it. Bookings are stored by api/booking-demo.php."""
@@ -433,7 +437,7 @@ def write_booking_demo(today):
     key = fx.get("tees_key", {})
     comps = []
     for f in fx["fixtures"]:
-        if f["date"] < today.isoformat() or "end" in f:
+        if f["date"] < today.isoformat() or "end" in f or f["date"] in BOOKING_SKIP:
             continue
         detail = f.get("detail", "")
         comps.append({"id": f["date"], "name": f["name"], "tees": key.get(f.get("tees", ""), ""),
