@@ -4,7 +4,9 @@
 // GET  booking-demo.php                       all bookings (JSON)
 // POST booking-demo.php action=book           comp, time, name: put a name in a four ball
 // POST booking-demo.php action=cancel         comp, time, name: take a name out
-// POST booking-demo.php action=reset          clear every demo booking
+// POST booking-demo.php action=reset          back to the names copied from the clubhouse board
+//
+// The first time it runs, it loads the board names from booking-demo-seed.php.
 //
 // Stored in api/data/booking-demo.php, a file that starts with exit so it can never be read from the web.
 
@@ -68,14 +70,39 @@ function valid_time(string $t): bool {
     return $mins >= 7 * 60 && $mins <= 17 * 60 && $mins % 10 === 0;
 }
 
+// Add the names from the board photos to whatever is already there (skipping anyone already down)
+function seeded(array $d): array {
+    $seed = is_file(__DIR__ . '/booking-demo-seed.php') ? (include __DIR__ . '/booking-demo-seed.php') : [];
+    foreach ((array)$seed as $comp => $groups) {
+        foreach ($groups as $time => $names) {
+            foreach ($names as $name) {
+                $taken = false;
+                foreach ($d['bookings'][$comp] ?? [] as $g) {
+                    foreach ($g as $n) { if (mb_strtolower($n) === mb_strtolower($name)) { $taken = true; } }
+                }
+                if ($taken || count($d['bookings'][$comp][$time] ?? []) >= PER_GROUP) { continue; }
+                $d['bookings'][$comp][$time][] = $name;
+            }
+            if (isset($d["bookings"][$comp])) { ksort($d["bookings"][$comp]); }
+        }
+        $d['updated'][$comp] = time();
+    }
+    $d['seeded'] = true;
+    return $d;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    out(view(read_store($FILE)));
+    $d = read_store($FILE);
+    if (empty($d['seeded'])) {
+        $d = with_store($FILE, function ($d) { if (empty($d['seeded'])) { $d = seeded($d); return [$d, $d]; } return [null, $d]; });
+    }
+    out(view($d));
 }
 
 $action = $_POST['action'] ?? '';
 
 if ($action === 'reset') {
-    out(with_store($FILE, fn($d) => [[], view([])]));
+    out(with_store($FILE, function ($d) { $d = seeded([]); return [$d, view($d)]; }));
 }
 
 $comp = (string)($_POST['comp'] ?? '');

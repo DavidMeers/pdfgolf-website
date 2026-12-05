@@ -428,6 +428,7 @@ def write_booking_demo(today):
     if not os.path.exists(src):
         return
     shutil.copy(os.path.join(ROOT, "demo", "booking", "api.php"), os.path.join(OUT, "api", "booking-demo.php"))
+    shutil.copy(os.path.join(ROOT, "demo", "booking", "seed.php"), os.path.join(OUT, "api", "booking-demo-seed.php"))
     fx = json.load(open(os.path.join(ROOT, "data", "fixtures.json"), encoding="utf-8"))
     key = fx.get("tees_key", {})
     comps = []

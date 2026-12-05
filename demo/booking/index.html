@@ -133,7 +133,7 @@ footer button { background: none; border: 0; color: var(--red); text-decoration:
 <div class="wrap">
   <footer>
     <p id="mode-note">Changes show for everyone within about 20 seconds.</p>
-    <p>Testing it out? <button id="reset" type="button">Clear every demo booking</button></p>
+    <p>Testing it out? <button id="reset" type="button">Reset to the names from the board</button></p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -319,8 +319,8 @@ $('#sheet').addEventListener('submit', async (e) => {
 $('#sheet').addEventListener('keydown', (e) => { if (e.key === 'Escape' && openSlot) { openSlot = null; renderSheet(); } });
 $('#myname').addEventListener('input', () => { store.set('fpgc-booking-name', myName()); renderMine(); if (!openSlot) renderSheet(); });
 $('#reset').addEventListener('click', async () => {
-  if (!confirm('Clear every booking in the demo, for everyone?')) return;
-  await send('reset'); toast('Demo cleared'); render();
+  if (!confirm('Put the test back to the names from the clubhouse board, for everyone?')) return;
+  await send('reset'); toast('Back to the board names'); render();
 });
 
 (async function start() {
