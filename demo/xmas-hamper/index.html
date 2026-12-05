@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F2E22">
+<title>Xmas Hamper Singles | Floresta Parque Golf Club</title>
+<link rel="icon" href="../static/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pine: #0F2E22; --pine-2: #17402F; --holly: #1F5A41; --berry: #B3263A; --berry-dark: #8C1B2C;
+  --gold: #E3B04B; --gold-soft: #F4DFA8; --silver: #C9D1D6; --bronze: #C98A52;
+  --cream: #FFFBF2; --paper: #FBF5E8; --ink: #1E2A24; --muted: #5E6B63; --rule: #E7DCC4;
+  --serif: "Young Serif", Georgia, serif; --sans: "Barlow", system-ui, sans-serif; --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--pine); }
+body { margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.45;
+  background: radial-gradient(120% 60% at 50% 0%, var(--pine-2) 0%, var(--pine) 60%) fixed; overflow-x: hidden; }
+button { font: inherit; }
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
+
+/* Falling snow */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.snow i { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: .7; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate3d(var(--drift, 20px), 105vh, 0); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+/* Header */
+header { text-align: center; color: #fff; padding: 34px 0 10px; }
+.crest { width: 64px; height: auto; opacity: .95; }
+.eyebrow { font-family: var(--cond); text-transform: uppercase; letter-spacing: .18em; font-size: .85rem; color: var(--gold-soft); margin: 10px 0 6px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 8vw, 3.2rem); line-height: 1.05; margin: 0; }
+h1 .star { color: var(--gold); font-size: .6em; vertical-align: .35em; margin: 0 .2em; }
+.meta { margin: 12px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 34rem; }
+.meta span { font-size: .88rem; border: 1px solid rgba(244,223,168,.35); color: var(--gold-soft); border-radius: 999px; padding: 3px 11px; }
+
+/* Ribbon */
+.ribbon { height: 10px; margin: 22px 0 18px; background:
+  repeating-linear-gradient(135deg, var(--berry) 0 12px, var(--cream) 12px 18px, var(--holly) 18px 30px, var(--cream) 30px 36px);
+  border-radius: 6px; opacity: .9; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: rgba(255,255,255,.06); border: 1px solid rgba(244,223,168,.22); border-radius: 12px; padding: 10px 8px; text-align: center; color: #fff; }
+.stat b { display: block; font-family: var(--cond); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--gold); }
+.stat span { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gold-soft); }
+.stat small { display: block; font-size: .8rem; color: #DDE7E1; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Tabs */
+.tabs { display: flex; gap: 6px; margin: 20px 0 0; }
+.tabs button { flex: 1; border: 0; border-radius: 12px 12px 0 0; padding: 11px 6px; cursor: pointer; font-weight: 600;
+  background: rgba(255,255,255,.08); color: var(--gold-soft); }
+.tabs button[aria-selected="true"] { background: var(--cream); color: var(--berry-dark); }
+.tabs .n { font-family: var(--cond); font-weight: 600; opacity: .8; margin-left: 4px; }
+
+/* Board */
+.board { background: var(--cream); border-radius: 0 0 14px 14px; padding: 6px 0; box-shadow: 0 18px 40px rgba(0,0,0,.28); min-height: 12rem; }
+.row { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--rule); cursor: pointer; }
+.row:first-child { border-top: 0; }
+.row:hover { background: var(--paper); }
+.pos { width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--cond); font-weight: 700; font-size: 1.15rem; color: var(--muted); position: relative; }
+.p1 .pos, .p2 .pos, .p3 .pos { color: #3A2A0A; box-shadow: inset 0 -3px 0 rgba(0,0,0,.15); }
+.p1 .pos { background: radial-gradient(circle at 35% 30%, #FFF0C2, var(--gold) 60%); }
+.p2 .pos { background: radial-gradient(circle at 35% 30%, #fff, var(--silver) 60%); }
+.p3 .pos { background: radial-gradient(circle at 35% 30%, #F7D9BA, var(--bronze) 60%); }
+.p1 .pos::before, .p2 .pos::before, .p3 .pos::before { content: ""; position: absolute; top: -5px; left: 50%; width: 8px; height: 6px; margin-left: -4px; background: #8A7A55; border-radius: 2px 2px 0 0; }
+.who { min-width: 0; }
+.who .name { font-weight: 600; font-size: 1.05rem; }
+.who .sub { font-size: .84rem; color: var(--muted); }
+.who .cb { display: inline-block; font-size: .74rem; color: var(--holly); background: #E7F1EB; border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
+.two { display: inline-block; font-size: .72rem; font-weight: 600; color: #fff; background: var(--berry); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; }
+.score { text-align: right; font-family: var(--cond); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--berry-dark); }
+.score small { display: block; font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.detail { padding: 4px 14px 14px; background: var(--paper); border-top: 1px dashed var(--rule); }
+.mini { border-collapse: collapse; width: 100%; font-family: var(--cond); font-size: .95rem; margin-top: 8px; table-layout: fixed; }
+.mini td { border: 1px solid var(--rule); text-align: center; padding: 3px 0; background: #fff; }
+.mini td:first-child { width: 3.2rem; text-align: left; padding-left: 6px; color: var(--muted); background: transparent; }
+.mini tr.h td { color: var(--muted); background: transparent; }
+.mini .b { color: var(--holly); font-weight: 700; }
+.mini .z { color: var(--berry); }
+.mini .tot { font-weight: 700; background: var(--gold-soft); }
+.empty { text-align: center; padding: 34px 20px; color: var(--muted); }
+.empty svg { width: 86px; height: 86px; margin-bottom: 8px; }
+.empty b { display: block; font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: 1.2rem; margin-bottom: 4px; }
+.twos-list { padding: 4px 0; }
+.twos-list .row { cursor: default; }
+.twos-list .row:hover { background: none; }
+
+footer { text-align: center; color: #CFE0D6; font-size: .86rem; padding: 22px 0 40px; }
+footer .upd { color: var(--gold-soft); }
+footer button { background: none; border: 1px solid rgba(244,223,168,.4); color: var(--gold-soft); border-radius: 999px; padding: 5px 14px; cursor: pointer; margin-top: 8px; }
+[hidden] { display: none !important; }
+@media (max-width: 380px) { .stat b { font-size: 1.55rem; } .row { padding: 10px; gap: 8px; } }
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header><div class="wrap">
+  <img class="crest" src="../static/img/crest-white.png" alt="Floresta Parque Golf Club">
+  <p class="eyebrow">Floresta Parque Golf Club</p>
+  <h1><span class="star">&#10022;</span><span id="title">Xmas Hamper Singles</span><span class="star">&#10022;</span></h1>
+  <div class="meta" id="meta"></div>
+</div></header>
+
+<main class="wrap">
+  <div class="ribbon" aria-hidden="true"></div>
+
+  <div class="stats">
+    <div class="stat"><b id="s-cards">0</b><span>Cards in</span></div>
+    <div class="stat"><b id="s-lead">-</b><span>Leading</span><small id="s-leader">&nbsp;</small></div>
+    <div class="stat"><b id="s-twos">0</b><span>Twos</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="members" aria-selected="true">Members<span class="n" id="n-members"></span></button>
+    <button role="tab" data-tab="visitors" aria-selected="false">Visitors<span class="n" id="n-visitors"></span></button>
+    <button role="tab" data-tab="twos" aria-selected="false">Twos<span class="n" id="n-twos"></span></button>
+  </div>
+  <div class="board" id="board" aria-live="polite"></div>
+
+  <footer>
+    Provisional scores, checked from the cards as they come in. The committee's result is final.<br>
+    Tie on points? Decided on countback: last 9, then last 6, last 3 and the 18th.<br>
+    <span class="upd" id="updated"></span><br>
+    <button id="refresh" type="button">Refresh</button>
+  </footer>
+</main>
+
+<script>
+// Par and stroke index, holes 1 to 18, from the club card dated 06/2025
+const PAR = [4,4,3,5,3,4,3,4,5, 5,3,5,4,4,3,4,4,4];
+const SI  = [11,7,12,4,15,8,13,14,1, 16,17,6,5,3,10,18,2,9];
+const DATA_URL = "../api/xmas-hamper.json";
+let data = __DATA__;
+let tab = "members";
+const open = new Set();
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sum = (a, f = 0, t = a.length) => a.slice(f, t).reduce((x, y) => x + y, 0);
+
+const ord = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"));
+function shots(h, i) { const base = Math.floor(h / 18), extra = ((h % 18) + 18) % 18; return base + (SI[i] <= extra ? 1 : 0); }
+function pts(g, h, i) { return g ? Math.max(0, PAR[i] + shots(h, i) + 2 - g) : 0; }
+
+function score(card) {
+  const p = card.scores.map((g, i) => pts(g, card.hcp, i));
+  return { p, total: sum(p), cb: [9, 6, 3, 1].map(n => sum(p, 18 - n)),
+    twos: card.scores.map((g, i) => g === 2 ? i + 1 : null).filter(Boolean) };
+}
+
+function ranked(div) {
+  const rows = data.cards.filter(c => (c.division || "members") === div).map(c => ({ c, r: score(c) }));
+  rows.sort((a, b) => b.r.total - a.r.total || b.r.cb[0] - a.r.cb[0] || b.r.cb[1] - a.r.cb[1] || b.r.cb[2] - a.r.cb[2] || b.r.cb[3] - a.r.cb[3] || a.c.name.localeCompare(b.c.name));
+  // Note where countback split players on the same points
+  rows.forEach((row, i) => {
+    const prev = rows[i - 1], next = rows[i + 1];
+    row.tied = (prev && prev.r.total === row.r.total) || (next && next.r.total === row.r.total);
+    if (!row.tied) return;
+    const other = (prev && prev.r.total === row.r.total) ? prev : next;
+    const k = [0, 1, 2, 3].find(k => other.r.cb[k] !== row.r.cb[k]);
+    row.cbText = k === undefined ? "Level on countback" : ["Last 9", "Last 6", "Last 3", "18th"][k] + ": " + row.r.cb[k];
+  });
+  return rows;
+}
+
+function mini(card, r) {
+  const half = (f) => {
+    const idx = [...Array(9)].map((_, k) => f + k);
+    const cell = (fn, cls) => idx.map(i => `<td${cls ? cls(i) : ""}>${fn(i)}</td>`).join("");
+    const g = card.scores, gross = sum(g.map(x => x || 0), f, f + 9);
+    return `<table class="mini">
+      <tr class="h"><td>Hole</td>${cell(i => i + 1)}<td>${f ? "In" : "Out"}</td></tr>
+      <tr class="h"><td>Par</td>${cell(i => PAR[i])}<td>${sum(PAR, f, f + 9)}</td></tr>
+      <tr><td>Score</td>${cell(i => g[i] || "P", i => (g[i] && g[i] - shots(card.hcp, i) < PAR[i]) ? ' class="b"' : "")}<td class="tot">${g.slice(f, f + 9).includes(0) ? "-" : gross}</td></tr>
+      <tr><td>Points</td>${cell(i => r.p[i], i => r.p[i] === 0 ? ' class="z"' : (r.p[i] >= 3 ? ' class="b"' : ""))}<td class="tot">${sum(r.p, f, f + 9)}</td></tr>
+    </table>`;
+  };
+  return half(0) + half(9);
+}
+
+const TREE = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L44 24 H38 L50 40 H42 L54 54 H10 L22 40 H14 L26 24 H20 Z" fill="#1F5A41"/><rect x="28" y="54" width="8" height="6" fill="#8A5A2B"/><circle cx="32" cy="6" r="3.5" fill="#E3B04B"/><circle cx="26" cy="32" r="2.4" fill="#B3263A"/><circle cx="38" cy="44" r="2.4" fill="#E3B04B"/><circle cx="24" cy="48" r="2.4" fill="#B3263A"/><circle cx="40" cy="30" r="2" fill="#FFFBF2"/></svg>`;
+
+function render() {
+  const all = data.cards, mem = ranked("members"), vis = ranked("visitors");
+  const twos = all.flatMap(c => score(c).twos.map(h => ({ name: c.name, hole: h }))).sort((a, b) => a.hole - b.hole || a.name.localeCompare(b.name));
+  $("s-cards").textContent = all.length;
+  $("s-twos").textContent = twos.length;
+  const lead = mem[0] || vis[0];
+  $("s-lead").textContent = lead ? lead.r.total : "-";
+  const leaders = mem.filter(r => lead && r.r.total === lead.r.total);
+  $("s-leader").textContent = lead ? (leaders.length > 1 ? leaders.length + " tied" : lead.c.name) : " ";
+  $("n-members").textContent = mem.length ? "(" + mem.length + ")" : "";
+  $("n-visitors").textContent = vis.length ? "(" + vis.length + ")" : "";
+  $("n-twos").textContent = twos.length ? "(" + twos.length + ")" : "";
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+
+  const empty = (title, msg) => `<div class="empty">${TREE}<b>${title}</b>${msg}</div>`;
+  if (tab === "twos") {
+    $("board").innerHTML = twos.length
+      ? '<div class="twos-list">' + twos.map(t => `<div class="row"><div class="pos">${t.hole}</div><div class="who"><div class="name">${esc(t.name)}</div><div class="sub">Two on the ${ord(t.hole)}, par ${PAR[t.hole - 1]}</div></div><div class="score">2<small>Gross</small></div></div>`).join("") + "</div>"
+      : empty("No twos yet", "Every two on the day will be listed here.");
+    return;
+  }
+  const rows = tab === "members" ? mem : vis;
+  if (!rows.length) {
+    $("board").innerHTML = all.length
+      ? empty("No " + tab + " cards yet", "They'll appear here as the cards are checked.")
+      : empty("Cards coming in after golf", "Scores appear here as each card is checked. Good luck out there!");
+    return;
+  }
+  let place = 0;
+  $("board").innerHTML = rows.map((row, i) => {
+    place = i + 1;
+    const { c, r } = row, id = c.name;
+    const pcls = place <= 3 ? " p" + place : "";
+    return `<div class="row${pcls}" data-id="${esc(id)}" role="button" tabindex="0" aria-expanded="${open.has(id)}">
+        <div class="pos">${place}</div>
+        <div class="who"><div class="name">${esc(c.name)}${r.twos.length ? `<span class="two">${r.twos.length > 1 ? r.twos.length + " x " : ""}2</span>` : ""}</div>
+          <div class="sub">Hcp ${c.hcp} · Out ${sum(r.p, 0, 9)} · In ${sum(r.p, 9)}${row.tied ? `<span class="cb">${esc(row.cbText)}</span>` : ""}</div></div>
+        <div class="score">${r.total}<small>Points</small></div>
+      </div>${open.has(id) ? `<div class="detail">${mini(c, r)}</div>` : ""}`;
+  }).join("");
+}
+
+$("board").addEventListener("click", (e) => {
+  const row = e.target.closest(".row[data-id]"); if (!row) return;
+  const id = row.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render();
+});
+$("board").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row[data-id]")) { e.preventDefault(); e.target.click(); } });
+document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) { tab = b.dataset.tab; render(); } });
+
+function stamp() {
+  if (!data.updated) { $("updated").textContent = ""; return; }
+  const d = new Date(data.updated);
+  $("updated").textContent = "Last updated " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Lisbon" }) + ", " + d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Lisbon" });
+}
+
+// New scores go live as each batch of cards is checked, so look for them every two minutes
+async function refresh() {
+  try {
+    const r = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) { data = await r.json(); render(); stamp(); }
+  } catch (e) {}
+}
+$("refresh").onclick = refresh;
+setInterval(refresh, 120000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+
+// Header details
+const d = new Date(data.date + "T12:00:00");
+$("meta").innerHTML = [d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }), data.format, data.tees, "9:30 shotgun"]
+  .filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
+$("title").textContent = data.name;
+
+// A gentle snowfall
+(function () {
+  const s = $("snow"), n = window.innerWidth < 600 ? 28 : 50;
+  for (let i = 0; i < n; i++) {
+    const f = document.createElement("i"), size = 2 + Math.random() * 4;
+    f.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;opacity:${.35 + Math.random() * .5};animation-duration:${9 + Math.random() * 12}s;animation-delay:-${Math.random() * 20}s;--drift:${Math.round(Math.random() * 60 - 30)}px`;
+    s.appendChild(f);
+  }
+})();
+
+render(); stamp();
+</script>
+</body>
+</html>

@@ -480,8 +480,37 @@ def write_scores_test(today):
         fh.write(html)
 
 
+def write_xmas_hamper():
+    """Xmas Hamper Singles leaderboard at /xmas-hamper/: not in the navigation, sitemap or search engines.
+    Roz adds each checked card to data/xmas-hamper.json; the page also re-reads api/xmas-hamper.json every
+    two minutes so phones already on the page pick up new scores after each deploy."""
+    src = os.path.join(ROOT, "demo", "xmas-hamper", "index.html")
+    path = os.path.join(ROOT, "data", "xmas-hamper.json")
+    if not (os.path.exists(src) and os.path.exists(path)):
+        return
+    data = json.load(open(path, encoding="utf-8"))
+    names = set()
+    for c in data["cards"]:
+        sc = c.get("scores")
+        assert isinstance(c.get("name"), str) and c["name"].strip(), f"Xmas Hamper: a card has no name: {c}"
+        assert c["name"].lower() not in names, f"Xmas Hamper: {c['name']} is in twice"
+        names.add(c["name"].lower())
+        assert isinstance(c.get("hcp"), int) and -10 <= c["hcp"] <= 54, f"Xmas Hamper: {c['name']} needs strokes received"
+        assert c.get("division", "members") in ("members", "visitors"), f"Xmas Hamper: {c['name']} has an unknown division"
+        assert isinstance(sc, list) and len(sc) == 18 and all(isinstance(s, int) and 0 <= s <= 15 for s in sc), \
+            f"Xmas Hamper: {c['name']} needs 18 scores (0 for a pick up)"
+    data.pop("note", None)
+    blob = json.dumps(data, ensure_ascii=False)
+    with open(os.path.join(OUT, "api", "xmas-hamper.json"), "w", encoding="utf-8") as fh:
+        fh.write(blob)
+    html = open(src, encoding="utf-8").read().replace("__DATA__", blob.replace("</", "<\\/"))
+    os.makedirs(os.path.join(OUT, "xmas-hamper"), exist_ok=True)
+    with open(os.path.join(OUT, "xmas-hamper", "index.html"), "w", encoding="utf-8") as fh:
+        fh.write(html)
+
+
 def main():
-    today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
+    today =dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today()
     env = Environment(loader=FileSystemLoader(os.path.join(ROOT, "templates")), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     if os.path.exists(OUT):
@@ -491,6 +520,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "api"), os.path.join(OUT, "api"))
     write_booking_demo(today)
     write_scores_test(today)
+    write_xmas_hamper()
     build_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
     if not os.environ.get("PREVIEW"):
         write_service_worker(os.path.join(OUT, "sw.js"), build_id)
