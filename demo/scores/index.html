@@ -382,7 +382,17 @@ const DEFAULT_STATUS = $("read-status").textContent;
 function status(msg, busy) { $("read-status").textContent = msg; $("read-status").classList.toggle("busy", !!busy); }
 
 let readPlayers = [];
+// While a card is being read, nothing can be submitted
+function reading(on) {
+  ["submit", "submit2", "submit-all"].forEach(id => { const b = $(id); b.disabled = on; });
+  $("submit").textContent = on ? "Reading your card..." : "Submit my card";
+  $("submit2").textContent = on ? "Reading..." : "Submit";
+}
 async function readCard() {
+  reading(true);
+  try { await readCardInner(); } finally { reading(false); }
+}
+async function readCardInner() {
   status("Reading your card. This can take up to a minute...", true);
   $("pick").hidden = true;
   const fd = new FormData(); fd.append("action", "read"); fd.append("photo", photoBlob, "card.jpg");
