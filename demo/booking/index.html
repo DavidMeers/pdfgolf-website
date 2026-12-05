@@ -309,6 +309,16 @@ $('#sheet').addEventListener('submit', async (e) => {
   e.preventDefault();
   const form = e.target, t = form.dataset.time, name = form.n.value.trim().replace(/\s+/g, ' ');
   if (name.length < 2) { toast('Please enter a name', true); return; }
+  // Same surname already in this competition (e.g. "D Meers" and "Dave Meers")? Check it is a different person.
+  const surname = (n) => { const w = norm(n).replace(/[.,]/g, '').split(' '); return w.length > 1 && w[w.length - 1].length > 1 ? w[w.length - 1] : ''; };
+  const sn = surname(name);
+  if (sn) {
+    const clash = [];
+    for (const [gt, g] of Object.entries(state.bookings[current] || {})) {
+      for (const n of g) if (norm(n) !== norm(name) && surname(n) === sn) clash.push(n + ' (' + gt + ')');
+    }
+    if (clash.length && !confirm('Already down for this competition: ' + clash.join(', ') + '.\n\nIs ' + name + ' a different person?')) return;
+  }
   const r = await send('book', current, t, name);
   if (r.error) { toast(r.error, true); return; }
   openSlot = null;
