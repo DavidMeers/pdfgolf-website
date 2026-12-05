@@ -397,9 +397,9 @@ async function readCard() {
   const hit = cn.length > 2 && COMPS.find(c => { const n = c.name.toLowerCase().replace(/[^a-z0-9]/g, ""); return n.includes(cn) || cn.includes(n); });
   if (hit) { $("comp").value = hit.id; }
   if (readPlayers.length === 1) { usePlayer(0); return; }
-  $("who").innerHTML = readPlayers.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="false">${esc(p.name)}<small>Strokes received ${p.strokes_received ?? "?"}${p.total_points != null ? " · " + p.total_points + " pts on card" : ""}</small></button>`).join("");
+  $("who").innerHTML = readPlayers.map((p, i) => `<button type="button" data-p="${i}" aria-pressed="false">${esc(p.name)}<small>${p.handicap_index != null ? "Index " + p.handicap_index + " · " : ""}${p.strokes_received ?? "?"} strokes${p.total_points != null ? " · " + p.total_points + " pts" : ""}</small></button>`).join("");
   $("pick").hidden = false;
-  status("Read " + readPlayers.length + " players" + (card.competition ? " from the " + card.competition + " card" : "") + ". Tap which one you are.");
+  status("Read " + readPlayers.length + " players" + (card.competition ? " from the " + card.competition + " card" : "") + (card.tees ? ", " + card.tees + " tees" : "") + ". Tap which one you are.");
   // If this phone already knows who you are, pick you
   const me = (store.get("me") || {}).name || "";
   const first = me.toLowerCase().split(" ")[0];
@@ -434,6 +434,7 @@ async function submit() {
   if (name.length < 2) { toast("Please enter your name", true); $("name").focus(); return; }
   if (isNaN(h)) { toast("Please enter your strokes received", true); $("hcp").focus(); return; }
   const missing = scores.map((s, i) => s === null ? i + 1 : null).filter(Boolean);
+  if (missing.length === 18) { toast(photoBlob ? "Your scores haven't been filled in yet. Card reading isn't switched on, so please enter them hole by hole." : "Please enter your score for each hole first", true); $("holes").scrollIntoView({ behavior: "smooth" }); return; }
   if (missing.length) { toast("Still to enter: hole" + (missing.length > 1 ? "s " : " ") + missing.slice(0, 6).join(", ") + (missing.length > 6 ? "..." : ""), true); return; }
   const fd = new FormData();
   fd.append("action", "submit"); fd.append("comp", comp().id); fd.append("name", name);

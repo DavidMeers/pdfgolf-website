@@ -104,6 +104,8 @@ In the 18 hole rows, columns A, B, C and D hold each player's result for that ho
 by the Stableford points, so "52" means 5 strokes and 2 points, and "34" means 3 strokes and 4 points. A dash on its own means the player
 picked up: record gross as null and picked_up as true. A number followed by a dash means that score earned 0 points.
 The OUT, IN and TOTAL rows near the bottom hold each player's points totals.
+The INDICATE TEE USED boxes show which tees were played: a tick against the first row means white tees, otherwise the ticked or
+filled colour (yellow or red). Record it as "white", "yellow" or "red", or null if unclear.
 Read every player and every hole carefully, holes 1 to 18 in order. Use null for anything you cannot read with confidence; never guess.
 Leave out player rows that are empty.
 TXT;
@@ -114,6 +116,7 @@ function read_schema(): array {
         'type' => 'object',
         'properties' => [
             'competition' => $n('string'),
+            'tees' => $n('string'),
             'players' => ['type' => 'array', 'items' => [
                 'type' => 'object',
                 'properties' => [
