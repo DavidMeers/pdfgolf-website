@@ -5,7 +5,7 @@
  "format": "Stableford",
  "tees": "Yellow tees",
  "detail": "9:30 shotgun start, lunch straight after golf",
- "updated": "2026-12-06T15:09:50Z",
+ "updated": "2026-12-06T15:11:35Z",
  "cards": [
   {"name": "Sim Richards", "hcp": 34, "division": "members", "scores": [6, 5, 5, 8, 4, 7, 6, 5, 8, 0, 3, 8, 0, 0, 4, 6, 6, 5]},
   {"name": "Dave Meers", "hcp": 19, "division": "members", "scores": [4, 6, 4, 8, 4, 5, 4, 4, 6, 6, 3, 6, 5, 0, 4, 6, 6, 4]},
@@ -76,7 +76,7 @@
   {"name": "Graham Harries", "hcp": 23, "division": "members", "scores": [5, 7, 5, 6, 5, 5, 0, 5, 7, 0, 0, 7, 5, 0, 0, 5, 6, 5]},
   {"name": "Mike Eden", "hcp": 21, "division": "members", "scores": [6, 0, 5, 6, 3, 5, 4, 5, 7, 6, 4, 6, 5, 5, 4, 5, 5, 5]},
   {"name": "Steve Walker", "hcp": 10, "division": "members", "scores": [4, 4, 4, 6, 3, 5, 4, 5, 5, 5, 0, 6, 5, 6, 3, 5, 5, 3]},
-  {"name": "Andrew Cramond", "hcp": 29, "division": "visitors", "scores": [5, 6, 5, 9, 5, 5, 5, 5, 7, 6, 4, 6, 6, 6, 4, 5, 5, 7]},
+  {"name": "Andrew Cramond", "hcp": 29, "division": "visitors", "scores": [5, 5, 5, 9, 5, 5, 5, 5, 7, 6, 4, 6, 6, 6, 4, 5, 5, 7]},
   {"name": "Joanne Kim", "hcp": 35, "division": "visitors", "scores": [6, 0, 6, 8, 4, 6, 3, 6, 7, 8, 5, 9, 6, 6, 6, 6, 6, 6]},
   {"name": "Jan Freriks", "hcp": 23, "division": "members", "scores": [5, 5, 4, 6, 4, 5, 4, 6, 7, 6, 2, 7, 6, 6, 3, 5, 5, 6]},
   {"name": "Cora van Dijk", "hcp": 25, "division": "members", "scores": [6, 6, 5, 6, 4, 0, 4, 5, 7, 6, 3, 0, 5, 7, 4, 6, 7, 5]},
