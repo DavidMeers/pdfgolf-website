@@ -745,7 +745,7 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .spotlight::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
   background: repeating-linear-gradient(135deg, #1F5A41 0 14px, #FFFBF2 14px 21px, #E3B04B 21px 35px, #FFFBF2 35px 42px); }
 .spotlight-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem 2rem;
-  max-width: 80rem; margin: 0 auto; padding: 2.4rem clamp(1.5rem, 5vw, 3.5rem) 2.6rem; box-sizing: border-box; }
+  max-width: 80rem; margin: 0 auto; padding: 2.6rem clamp(2.25rem, 7vw, 5rem) 2.8rem; box-sizing: border-box; }
 .spotlight-icon { font-size: 4.2rem; line-height: 1; filter: drop-shadow(0 4px 10px rgba(0,0,0,.3)); }
 .spotlight-label { display: inline-block; background: #E3B04B; color: #3A0A12; font-family: var(--cond); font-weight: 700; font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.2rem 0.75rem; border-radius: 3px; margin-bottom: 0.6rem; animation: notice-pulse 2.4s ease-in-out infinite; }
 .spotlight-copy { display: block; }
@@ -756,8 +756,8 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .spotlight:hover .spotlight-btn, .spotlight:focus-visible .spotlight-btn { background: #FFFBF2; transform: translateY(-2px); }
 .spotlight:focus-visible { outline: 4px solid #E3B04B; outline-offset: -4px; }
 @media (max-width: 760px) {
-  .spotlight-inner { grid-template-columns: auto 1fr; padding: 1.9rem 1.5rem 2.1rem; gap: 1rem 1.1rem; }
-  .spotlight-icon { font-size: 3rem; align-self: start; }
+  .spotlight-inner { grid-template-columns: auto 1fr; padding: 2rem 2.25rem 2.25rem; gap: 0.9rem 1rem; }
+  .spotlight-icon { font-size: 2.6rem; align-self: start; padding-top: 0.15rem; }
   .spotlight-btn { grid-column: 1 / -1; justify-content: center; }
   .spotlight-copy .spotlight-text { font-size: 1.02rem; }
 }
