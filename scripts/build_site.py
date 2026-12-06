@@ -483,8 +483,7 @@ def write_scores_test(today):
 def write_xmas_hamper():
     """Xmas Hamper Singles leaderboard, one page per year at /xmas-hamper-YYYY/: not in the navigation, sitemap or
     search engines. Roz adds each checked card to data/xmas-hamper-YYYY.json; the page also re-reads
-    api/xmas-hamper-YYYY.json every two minutes so phones already on the page pick up new scores after each deploy.
-    /xmas-hamper/ forwards to the latest year."""
+    api/xmas-hamper-YYYY.json every two minutes so phones already on the page pick up new scores after each deploy."""
     import glob
     src = os.path.join(ROOT, "demo", "xmas-hamper", "index.html")
     files = sorted(glob.glob(os.path.join(ROOT, "data", "xmas-hamper-[0-9][0-9][0-9][0-9].json")))
@@ -512,13 +511,6 @@ def write_xmas_hamper():
         os.makedirs(os.path.join(OUT, f"xmas-hamper-{year}"), exist_ok=True)
         with open(os.path.join(OUT, f"xmas-hamper-{year}", "index.html"), "w", encoding="utf-8") as fh:
             fh.write(html)
-    latest = os.path.basename(files[-1])[len("xmas-hamper-"):-len(".json")]
-    os.makedirs(os.path.join(OUT, "xmas-hamper"), exist_ok=True)
-    with open(os.path.join(OUT, "xmas-hamper", "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
-                 f'<meta http-equiv="refresh" content="0; url=../xmas-hamper-{latest}/"><title>Xmas Hamper Singles</title>'
-                 f'<script>location.replace("../xmas-hamper-{latest}/" + location.hash)</script>'
-                 f'<a href="../xmas-hamper-{latest}/">Xmas Hamper Singles {latest}</a>')
 
 
 def main():
