@@ -173,7 +173,7 @@ function pts(g, h, i) { return g ? Math.max(0, PAR[i] + shots(h, i) + 2 - g) : 0
 function score(card) {
   const p = card.scores.map((g, i) => pts(g, card.hcp, i));
   return { p, total: sum(p), cb: [9, 6, 3, 1].map(n => sum(p, 18 - n)),
-    twos: card.scores.map((g, i) => g === 2 ? i + 1 : null).filter(Boolean) };
+    twos: card.twos === false ? [] : card.scores.map((g, i) => g === 2 ? i + 1 : null).filter(Boolean) };
 }
 
 function ranked(div) {
