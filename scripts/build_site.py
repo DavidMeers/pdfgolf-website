@@ -481,32 +481,44 @@ def write_scores_test(today):
 
 
 def write_xmas_hamper():
-    """Xmas Hamper Singles leaderboard at /xmas-hamper/: not in the navigation, sitemap or search engines.
-    Roz adds each checked card to data/xmas-hamper.json; the page also re-reads api/xmas-hamper.json every
-    two minutes so phones already on the page pick up new scores after each deploy."""
+    """Xmas Hamper Singles leaderboard, one page per year at /xmas-hamper-YYYY/: not in the navigation, sitemap or
+    search engines. Roz adds each checked card to data/xmas-hamper-YYYY.json; the page also re-reads
+    api/xmas-hamper-YYYY.json every two minutes so phones already on the page pick up new scores after each deploy.
+    /xmas-hamper/ forwards to the latest year."""
+    import glob
     src = os.path.join(ROOT, "demo", "xmas-hamper", "index.html")
-    path = os.path.join(ROOT, "data", "xmas-hamper.json")
-    if not (os.path.exists(src) and os.path.exists(path)):
+    files = sorted(glob.glob(os.path.join(ROOT, "data", "xmas-hamper-[0-9][0-9][0-9][0-9].json")))
+    if not (os.path.exists(src) and files):
         return
-    data = json.load(open(path, encoding="utf-8"))
-    names = set()
-    for c in data["cards"]:
-        sc = c.get("scores")
-        assert isinstance(c.get("name"), str) and c["name"].strip(), f"Xmas Hamper: a card has no name: {c}"
-        assert c["name"].lower() not in names, f"Xmas Hamper: {c['name']} is in twice"
-        names.add(c["name"].lower())
-        assert isinstance(c.get("hcp"), int) and -10 <= c["hcp"] <= 54, f"Xmas Hamper: {c['name']} needs strokes received"
-        assert c.get("division", "members") in ("members", "visitors"), f"Xmas Hamper: {c['name']} has an unknown division"
-        assert isinstance(sc, list) and len(sc) == 18 and all(isinstance(s, int) and 0 <= s <= 15 for s in sc), \
-            f"Xmas Hamper: {c['name']} needs 18 scores (0 for a pick up)"
-    data.pop("note", None)
-    blob = json.dumps(data, ensure_ascii=False)
-    with open(os.path.join(OUT, "api", "xmas-hamper.json"), "w", encoding="utf-8") as fh:
-        fh.write(blob)
-    html = open(src, encoding="utf-8").read().replace("__DATA__", blob.replace("</", "<\\/"))
+    for path in files:
+        year = os.path.basename(path)[len("xmas-hamper-"):-len(".json")]
+        data = json.load(open(path, encoding="utf-8"))
+        names = set()
+        for c in data["cards"]:
+            sc = c.get("scores")
+            assert isinstance(c.get("name"), str) and c["name"].strip(), f"Xmas Hamper {year}: a card has no name: {c}"
+            assert c["name"].lower() not in names, f"Xmas Hamper {year}: {c['name']} is in twice"
+            names.add(c["name"].lower())
+            assert isinstance(c.get("hcp"), int) and -10 <= c["hcp"] <= 54, f"Xmas Hamper {year}: {c['name']} needs strokes received"
+            assert c.get("division", "members") in ("members", "visitors"), f"Xmas Hamper {year}: {c['name']} has an unknown division"
+            assert isinstance(sc, list) and len(sc) == 18 and all(isinstance(s, int) and 0 <= s <= 15 for s in sc), \
+                f"Xmas Hamper {year}: {c['name']} needs 18 scores (0 for a pick up)"
+        data.pop("note", None)
+        blob = json.dumps(data, ensure_ascii=False)
+        with open(os.path.join(OUT, "api", f"xmas-hamper-{year}.json"), "w", encoding="utf-8") as fh:
+            fh.write(blob)
+        html = (open(src, encoding="utf-8").read().replace("__DATA__", blob.replace("</", "<\\/"))
+                .replace("__DATA_URL__", f"../api/xmas-hamper-{year}.json"))
+        os.makedirs(os.path.join(OUT, f"xmas-hamper-{year}"), exist_ok=True)
+        with open(os.path.join(OUT, f"xmas-hamper-{year}", "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(html)
+    latest = os.path.basename(files[-1])[len("xmas-hamper-"):-len(".json")]
     os.makedirs(os.path.join(OUT, "xmas-hamper"), exist_ok=True)
     with open(os.path.join(OUT, "xmas-hamper", "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(html)
+        fh.write(f'<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
+                 f'<meta http-equiv="refresh" content="0; url=../xmas-hamper-{latest}/"><title>Xmas Hamper Singles</title>'
+                 f'<script>location.replace("../xmas-hamper-{latest}/" + location.hash)</script>'
+                 f'<a href="../xmas-hamper-{latest}/">Xmas Hamper Singles {latest}</a>')
 
 
 def main():
