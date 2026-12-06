@@ -1,6 +1,7 @@
 {
  "_how_to_use": "Homepage-only news banner, shown above the hero. Set active to false to take it down. href is a site path.",
  "active": true,
+ "icon": "🏆",
  "label": "News just in",
  "headline": "Xmas Hamper Singles: the results are in",
  "text": "Ian Galloway takes it on countback after a four-way tie on 39 points. See the full leaderboard, the twos and photos from the day.",

@@ -4,9 +4,9 @@
 {% block main %}
 {% if spotlight %}
 <a class="spotlight" href="{{ root }}{{ spotlight.href }}">
-  <span class="wrap spotlight-inner">
-    <span class="spotlight-label">{{ spotlight.label }}</span>
-    <span class="spotlight-copy"><strong>{{ spotlight.headline }}</strong> <span>{{ spotlight.text }}</span></span>
+  <span class="spotlight-inner">
+    {% if spotlight.icon %}<span class="spotlight-icon" aria-hidden="true">{{ spotlight.icon }}</span>{% endif %}
+    <span class="spotlight-copy"><span class="spotlight-label">{{ spotlight.label }}</span><strong>{{ spotlight.headline }}</strong><span class="spotlight-text">{{ spotlight.text }}</span></span>
     <span class="spotlight-btn">{{ spotlight.button }} {{ icon('arrow') }}</span>
   </span>
 </a>
