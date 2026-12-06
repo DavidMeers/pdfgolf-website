@@ -480,7 +480,7 @@ def write_scores_test(today):
         fh.write(html)
 
 
-def write_xmas_hamper():
+def write_xmas_hamper(masthead="", build_id=""):
     """Xmas Hamper Singles leaderboard, one page per year at /xmas-hamper-YYYY/: not in the navigation; linked from the
     homepage news banner (data/spotlight.json) once the prizes are given. Roz adds each checked card to data/xmas-hamper-YYYY.json; the page also re-reads
     api/xmas-hamper-YYYY.json every two minutes so phones already on the page pick up new scores after each deploy."""
@@ -507,7 +507,8 @@ def write_xmas_hamper():
         with open(os.path.join(OUT, "api", f"xmas-hamper-{year}.json"), "w", encoding="utf-8") as fh:
             fh.write(blob)
         html = (open(src, encoding="utf-8").read().replace("__DATA__", blob.replace("</", "<\\/"))
-                .replace("__DATA_URL__", f"../api/xmas-hamper-{year}.json"))
+                .replace("__DATA_URL__", f"../api/xmas-hamper-{year}.json")
+                .replace("__MASTHEAD__", masthead).replace("__BUILD__", build_id))
         os.makedirs(os.path.join(OUT, f"xmas-hamper-{year}"), exist_ok=True)
         with open(os.path.join(OUT, f"xmas-hamper-{year}", "index.html"), "w", encoding="utf-8") as fh:
             fh.write(html)
@@ -524,8 +525,9 @@ def main():
     shutil.copytree(os.path.join(ROOT, "api"), os.path.join(OUT, "api"))
     write_booking_demo(today)
     write_scores_test(today)
-    write_xmas_hamper()
     build_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")
+    # Xmas Hamper page carries the site's own masthead and menu (Results highlighted)
+    write_xmas_hamper(env.get_template("_masthead.html").render(root="../", nav=NAV, page_id="results"), build_id)
     if not os.environ.get("PREVIEW"):
         write_service_worker(os.path.join(OUT, "sw.js"), build_id)
 

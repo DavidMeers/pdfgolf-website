@@ -56,22 +56,7 @@
 })();
 </script>
 {% endif %}
-<header class="masthead">
-  <div class="wrap masthead-inner">
-    <a class="brand" href="{{ root }}">
-      <img src="{{ root }}static/img/crest.png" alt="" width="64" height="55">
-      <span class="brand-name">Floresta Parque<span>Golf Club</span></span>
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul>
-      {% for item in nav %}
-        <li><a href="{{ root }}{{ item.href }}"{% if item.id == page_id %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-      {% endfor %}
-      </ul>
-    </nav>
-  </div>
-</header>
+{% include "_masthead.html" %}
 <main id="main">
 {% block main %}{% endblock %}
 </main>
