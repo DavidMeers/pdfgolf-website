@@ -70,6 +70,7 @@ h1 .star { color: var(--gold); font-size: .6em; vertical-align: .35em; margin: 0
 .p3 .pos { background: radial-gradient(circle at 35% 30%, #F7D9BA, var(--bronze) 60%); }
 .p1 .pos::before, .p2 .pos::before, .p3 .pos::before { content: ""; position: absolute; top: -5px; left: 50%; width: 8px; height: 6px; margin-left: -4px; background: #8A7A55; border-radius: 2px 2px 0 0; }
 .who { min-width: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .who .name { font-weight: 600; font-size: 1.05rem; }
 .who .sub { font-size: .84rem; color: var(--muted); }
 .who .cb { display: inline-block; font-size: .74rem; color: var(--holly); background: #E7F1EB; border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
@@ -94,6 +95,24 @@ h1 .star { color: var(--gold); font-size: .6em; vertical-align: .35em; margin: 0
 footer { text-align: center; color: #CFE0D6; font-size: .86rem; padding: 22px 0 40px; }
 footer .upd { color: var(--gold-soft); }
 footer button { background: none; border: 1px solid rgba(244,223,168,.4); color: var(--gold-soft); border-radius: 999px; padding: 5px 14px; cursor: pointer; margin-top: 8px; }
+/* Tee sheet */
+.tabs button { padding-left: 4px; padding-right: 4px; font-size: .95rem; }
+.find { padding: 12px 14px 4px; }
+.find input { width: 100%; font: inherit; padding: 10px 12px 10px 38px; border: 1px solid var(--rule); border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235E6B63' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 12px center; color: var(--ink); }
+.find p { margin: 8px 2px 0; font-size: .86rem; color: var(--muted); }
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px 14px; }
+.grp { border: 1px solid var(--rule); border-radius: 12px; background: #fff; overflow: hidden; }
+.grp h3 { margin: 0; display: flex; flex-wrap: nowrap; white-space: nowrap; align-items: baseline; gap: 6px; padding: 7px 10px; background: var(--holly); color: #fff; font-family: var(--cond); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; }
+.grp h3 b { font-size: 1.45rem; letter-spacing: 0; color: var(--gold-soft); line-height: 1; }
+.grp h3 em { font-style: normal; margin-left: auto; font-size: .75rem; color: #CFE0D6; }
+.grp ul { list-style: none; margin: 0; padding: 4px 0; }
+.grp li { padding: 4px 10px; font-size: .95rem; }
+.grp.hit { border-color: var(--berry); box-shadow: 0 0 0 2px var(--berry); }
+.grp.hit h3 { background: var(--berry); }
+.grp li.me { font-weight: 700; color: var(--berry-dark); }
+.grp.dim { opacity: .35; }
+.found { margin: 8px 14px 0; padding: 10px 12px; border-radius: 10px; background: var(--gold-soft); color: #3A2A0A; font-size: .95rem; }
+@media (max-width: 420px) { .groups { grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; } .grp li { padding: 3px 8px; font-size: .9rem; } }
 [hidden] { display: none !important; }
 @media (max-width: 380px) { .stat b { font-size: 1.55rem; } .row { padding: 10px; gap: 8px; } }
 </style>
@@ -118,6 +137,7 @@ footer button { background: none; border: 1px solid rgba(244,223,168,.4); color:
   </div>
 
   <div class="tabs" role="tablist">
+    <button role="tab" data-tab="draw" aria-selected="false">Tee sheet</button>
     <button role="tab" data-tab="members" aria-selected="true">Members<span class="n" id="n-members"></span></button>
     <button role="tab" data-tab="visitors" aria-selected="false">Visitors<span class="n" id="n-visitors"></span></button>
     <button role="tab" data-tab="twos" aria-selected="false">Twos<span class="n" id="n-twos"></span></button>
@@ -138,7 +158,8 @@ const PAR = [4,4,3,5,3,4,3,4,5, 5,3,5,4,4,3,4,4,4];
 const SI  = [11,7,12,4,15,8,13,14,1, 16,17,6,5,3,10,18,2,9];
 const DATA_URL = "../api/xmas-hamper.json";
 let data = __DATA__;
-let tab = "members";
+let tab = data.cards.length ? "members" : "draw";
+let q = "";
 const open = new Set();
 
 const $ = (id) => document.getElementById(id);
@@ -202,6 +223,7 @@ function render() {
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
 
   const empty = (title, msg) => `<div class="empty">${TREE}<b>${title}</b>${msg}</div>`;
+  if (tab === "draw") { renderDraw(); return; }
   if (tab === "twos") {
     $("board").innerHTML = twos.length
       ? '<div class="twos-list">' + twos.map(t => `<div class="row"><div class="pos">${t.hole}</div><div class="who"><div class="name">${esc(t.name)}</div><div class="sub">Two on the ${ord(t.hole)}, par ${PAR[t.hole - 1]}</div></div><div class="score">2<small>Gross</small></div></div>`).join("") + "</div>"
@@ -229,12 +251,41 @@ function render() {
   }).join("");
 }
 
+// Start sheet: every group and its starting tee, with a name search
+const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/g, "").trim();
+function teeNum(t) { return parseInt(t, 10) * 10 + (t.endsWith("B") ? 1 : 0); }
+function renderDraw() {
+  const draw = (data.draw || []).slice().sort((a, b) => teeNum(a.tee) - teeNum(b.tee));
+  if (!draw.length) { $("board").innerHTML = `<div class="empty">${TREE}<b>Tee sheet coming soon</b>The draw will be posted here.</div>`; return; }
+  if (!$("find")) {
+    $("board").innerHTML = `<div class="find"><label for="find" class="sr">Find your name</label><input id="find" type="search" placeholder="Find your name, e.g. Thomas" autocomplete="off">
+      <p>Shotgun start at 9:30, everyone tees off at once from the tee shown. Where a tee has an A and a B group, A plays first and B follows on the same tee.</p></div>
+      <div id="found"></div><div class="groups" id="groups"></div>`;
+    $("find").value = q;
+    $("find").addEventListener("input", (e) => { q = e.target.value; renderDraw(); });
+  }
+  const n = norm(q), words = n.split(/\s+/).filter(w => w.length > 1);
+  const match = (name) => words.length > 0 && words.every(w => norm(name).split(/\s+/).some(part => part.startsWith(w)));
+  const hits = [];
+  $("groups").innerHTML = draw.map(g => {
+    const ab = /[AB]$/.test(g.tee) ? g.tee.slice(-1) : "";
+    const mine = g.players.filter(match);
+    mine.forEach(m => hits.push({ name: m, tee: g.tee }));
+    const cls = words.length ? (mine.length ? " hit" : " dim") : "";
+    return `<div class="grp${cls}"><h3>Tee <b>${esc(g.tee)}</b>${ab ? `<em>${ab === "A" ? "1st off" : "2nd off"}</em>` : ""}</h3>
+      <ul>${g.players.map(p => `<li${mine.includes(p) ? ' class="me"' : ""}>${esc(p)}</li>`).join("")}</ul></div>`;
+  }).join("");
+  $("found").innerHTML = !words.length ? "" : hits.length
+    ? `<div class="found">${hits.map(h => `<strong>${esc(h.name)}</strong> starts on <strong>tee ${parseInt(h.tee, 10)}</strong>${/[AB]$/.test(h.tee) ? " (" + h.tee.slice(-1) + " group, " + (h.tee.endsWith("A") ? "plays first" : "follows the A group") + ")" : ""}`).join("<br>")}</div>`
+    : `<div class="found">No one by that name on the sheet. Try just your surname.</div>`;
+}
+
 $("board").addEventListener("click", (e) => {
   const row = e.target.closest(".row[data-id]"); if (!row) return;
   const id = row.dataset.id; open.has(id) ? open.delete(id) : open.add(id); render();
 });
 $("board").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".row[data-id]")) { e.preventDefault(); e.target.click(); } });
-document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) { tab = b.dataset.tab; render(); } });
+document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b && b.dataset.tab !== tab) { tab = b.dataset.tab; $("board").innerHTML = ""; render(); } });
 
 function stamp() {
   if (!data.updated) { $("updated").textContent = ""; return; }
@@ -246,7 +297,7 @@ function stamp() {
 async function refresh() {
   try {
     const r = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
-    if (r.ok) { data = await r.json(); render(); stamp(); }
+    if (r.ok) { data = await r.json(); if (tab === "draw") renderDraw(); else render(); stamp(); }
   } catch (e) {}
 }
 $("refresh").onclick = refresh;

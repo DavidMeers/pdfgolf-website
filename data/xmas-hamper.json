@@ -1,9 +1,199 @@
 {
- "note": "Cards for the Xmas Hamper Singles leaderboard at /xmas-hamper/. Roz adds each card after checking the photo. scores: gross for holes 1 to 18, 0 = picked up. hcp: Strokes Received from the card. division: members or visitors.",
+ "note": "Cards for the Xmas Hamper Singles leaderboard at /xmas-hamper/. Roz adds each card after checking the photo. scores: gross for holes 1 to 18, 0 = picked up. hcp: Strokes Received from the card. division: members or visitors. draw: the start sheet, one entry per group with its starting tee (A goes off first, B follows on the same tee).",
  "date": "2026-12-06",
  "name": "Xmas Hamper Singles",
  "format": "Stableford",
  "tees": "Yellow tees",
  "detail": "9:30 shotgun start, lunch straight after golf",
- "cards": []
+ "cards": [],
+ "draw": [
+  {
+   "tee": "1",
+   "players": [
+    "M Abbott",
+    "P McDonagh",
+    "S Tobin",
+    "P Tobin"
+   ]
+  },
+  {
+   "tee": "2",
+   "players": [
+    "G Harries",
+    "R Entwistle",
+    "S Walker",
+    "M Gower"
+   ]
+  },
+  {
+   "tee": "3",
+   "players": [
+    "J Field",
+    "J Brown",
+    "S Mirren",
+    "D Wessels"
+   ]
+  },
+  {
+   "tee": "4A",
+   "players": [
+    "Cotty",
+    "Dave Clutterbuck",
+    "Russ Wilson",
+    "G Wilson"
+   ]
+  },
+  {
+   "tee": "4B",
+   "players": [
+    "Andrew Cramond",
+    "Joanna K",
+    "Jan Cees",
+    "Erik van der Klei"
+   ]
+  },
+  {
+   "tee": "5",
+   "players": [
+    "Rob Wootton",
+    "Carrine Wootton",
+    "Bryan Payne",
+    "Alona Payne"
+   ]
+  },
+  {
+   "tee": "6",
+   "players": [
+    "Rui Gloria",
+    "Waldemar",
+    "Margarita",
+    "Alberto Castro"
+   ]
+  },
+  {
+   "tee": "7",
+   "players": [
+    "Rick Rebergen",
+    "Helen Rebergen",
+    "Paul Vinken",
+    "Gerdje Vinken"
+   ]
+  },
+  {
+   "tee": "8",
+   "players": [
+    "C Wrighton",
+    "Hugh Mulholland",
+    "Barry Jackson",
+    "Steve Hamer"
+   ]
+  },
+  {
+   "tee": "9",
+   "players": [
+    "Charlie Bissett",
+    "Mark Chinery",
+    "M Bridgeman",
+    "M Bissett"
+   ]
+  },
+  {
+   "tee": "10A",
+   "players": [
+    "Rebecca Smith",
+    "Jo Dalling",
+    "Barbara Hall",
+    "Janice Galloway"
+   ]
+  },
+  {
+   "tee": "10B",
+   "players": [
+    "Rod Smith",
+    "Tom Dalling",
+    "Mike Hall",
+    "Ian Galloway"
+   ]
+  },
+  {
+   "tee": "11",
+   "players": [
+    "Pam Eden",
+    "Mike Eden",
+    "Jenny Gordon",
+    "Barry Gordon"
+   ]
+  },
+  {
+   "tee": "12A",
+   "players": [
+    "Ann de Jongh",
+    "L Noone",
+    "Pete Noone",
+    "M Evans"
+   ]
+  },
+  {
+   "tee": "12B",
+   "players": [
+    "Neil Herr",
+    "Ger Maloney",
+    "Patrik L",
+    "Anita G"
+   ]
+  },
+  {
+   "tee": "13",
+   "players": [
+    "Duncan W",
+    "Foxy",
+    "Adrian Ratcliffe",
+    "Dave Cockerton"
+   ]
+  },
+  {
+   "tee": "14",
+   "players": [
+    "B Newsham",
+    "R Beck",
+    "Mick Berry",
+    "Mike Berry"
+   ]
+  },
+  {
+   "tee": "15",
+   "players": [
+    "Ben Davies",
+    "Sim Richards",
+    "Dave Meers"
+   ]
+  },
+  {
+   "tee": "16",
+   "players": [
+    "Cora van Dijk",
+    "Ron van Dijk",
+    "Roy Dinsmore",
+    "Caron Dinsmore"
+   ]
+  },
+  {
+   "tee": "17",
+   "players": [
+    "P Meldrum",
+    "R Meldrum",
+    "Steve Caird",
+    "Walt McLean"
+   ]
+  },
+  {
+   "tee": "18",
+   "players": [
+    "P Furr",
+    "H Furr",
+    "M Thomas",
+    "S Thomas"
+   ]
+  }
+ ]
 }
