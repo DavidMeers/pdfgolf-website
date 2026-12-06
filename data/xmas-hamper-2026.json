@@ -6,6 +6,7 @@
  "tees": "Yellow tees",
  "detail": "9:30 shotgun start, lunch straight after golf",
  "updated": "2026-12-06T16:08:22Z",
+ "final": true,
  "photos": [{"file": "01", "w": 1200, "h": 1600}, {"file": "02", "w": 1200, "h": 1600}, {"file": "03", "w": 1200, "h": 1600}, {"file": "04", "w": 1200, "h": 1600}, {"file": "05", "w": 1200, "h": 1600}, {"file": "06", "w": 1200, "h": 1600}, {"file": "07", "w": 1200, "h": 1600}, {"file": "08", "w": 1600, "h": 1200}, {"file": "09", "w": 1600, "h": 1200}, {"file": "10", "w": 1600, "h": 1200}],
  "cards": [
   {"name": "Sim Richards", "hcp": 34, "division": "members", "scores": [6, 5, 5, 8, 4, 7, 6, 5, 8, 0, 3, 8, 0, 0, 4, 6, 6, 5]},

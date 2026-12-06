@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0F2E22">
 <title>Xmas Hamper Singles | Floresta Parque Golf Club</title>
 <link rel="icon" href="../static/img/favicon.png">
@@ -160,7 +159,7 @@ footer button { background: none; border: 1px solid rgba(244,223,168,.4); color:
   <div class="lb" id="lb" hidden role="dialog" aria-label="Photo"><img id="lb-img" alt=""><button class="x" id="lb-x" aria-label="Close">&times;</button><button class="prev" id="lb-prev" aria-label="Previous photo">&lsaquo;</button><button class="next" id="lb-next" aria-label="Next photo">&rsaquo;</button><div class="ct" id="lb-ct"></div></div>
 
   <footer>
-    Provisional scores, checked from the cards as they come in. The committee's result is final.<br>
+    <span id="status">Provisional scores, checked from the cards as they come in. The committee's result is final.</span><br>
     Tie on points? Decided on countback: last 9, then last 6, last 3 and the 18th.<br>
     <span class="upd" id="updated"></span><br>
     <button id="refresh" type="button">Refresh</button>
@@ -365,6 +364,7 @@ $("title").textContent = data.name;
   }
 })();
 
+if (data.final) $("status").textContent = "Final results, as confirmed at the prize giving.";
 render(); stamp();
 </script>
 </body>

@@ -735,3 +735,24 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .comment-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .comment-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
 .comment-msg { margin: 0; min-height: 1.6em; font-weight: 600; color: var(--teal); }
+
+/* Homepage news banner (data/spotlight.json) */
+.spotlight { display: block; position: relative; text-decoration: none; color: #FFFBF2; background: #1F5A41;
+  box-shadow: inset 0 -6px 0 0 transparent; }
+.spotlight::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+  background: repeating-linear-gradient(135deg, #B3263A 0 12px, #FFFBF2 12px 18px, #1F5A41 18px 30px, #FFFBF2 30px 36px); }
+.spotlight-inner { display: flex; align-items: center; gap: 0.6rem 1.25rem; flex-wrap: wrap; max-width: 92rem; padding-top: 1rem; padding-bottom: 1.35rem; }
+.spotlight-label { flex: none; background: #E3B04B; color: #0A1A2A; font-family: var(--cond); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.65rem; border-radius: 3px; animation: notice-pulse 2.4s ease-in-out 3; }
+.spotlight-copy { flex: 1 1 22rem; line-height: 1.45; }
+.spotlight-copy strong { font-family: "Montserrat", var(--sans); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; color: #F4DFA8; margin-right: 0.25rem; }
+.spotlight-btn { flex: none; display: inline-flex; align-items: center; gap: 0.4rem; background: #FFFBF2; color: #1F5A41; font-weight: 700; padding: 0.55rem 1rem; border-radius: 999px; }
+.spotlight-btn svg { width: 1em; height: 1em; }
+.spotlight:hover .spotlight-btn, .spotlight:focus-visible .spotlight-btn { background: #E3B04B; color: #0A1A2A; }
+.spotlight:focus-visible { outline: 3px solid #E3B04B; outline-offset: -3px; }
+@media (max-width: 600px) {
+  .spotlight-inner { gap: 0.55rem 0.8rem; padding-top: 0.8rem; padding-bottom: 1.15rem; }
+  .spotlight-copy { flex-basis: 100%; }
+  .spotlight-copy strong { font-size: 1.1rem; display: block; }
+  .spotlight-copy span { display: none; }
+  .spotlight-btn { padding: 0.45rem 0.9rem; font-size: 0.95rem; }
+}

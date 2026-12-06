@@ -481,8 +481,8 @@ def write_scores_test(today):
 
 
 def write_xmas_hamper():
-    """Xmas Hamper Singles leaderboard, one page per year at /xmas-hamper-YYYY/: not in the navigation, sitemap or
-    search engines. Roz adds each checked card to data/xmas-hamper-YYYY.json; the page also re-reads
+    """Xmas Hamper Singles leaderboard, one page per year at /xmas-hamper-YYYY/: not in the navigation; linked from the
+    homepage news banner (data/spotlight.json) once the prizes are given. Roz adds each checked card to data/xmas-hamper-YYYY.json; the page also re-reads
     api/xmas-hamper-YYYY.json every two minutes so phones already on the page pick up new scores after each deploy."""
     import glob
     src = os.path.join(ROOT, "demo", "xmas-hamper", "index.html")
@@ -582,7 +582,9 @@ def main():
             if start >= today:
                 comp_days.setdefault(start.isoformat(), nice_title(f["name"]) if f["name"].isupper() else f["name"])
             start += dt.timedelta(days=1)
-    render("index.html", "", "home", latest=played[0], upcoming=upcoming, comp_days=comp_days)
+    spotlight = json.load(open(os.path.join(ROOT, "data", "spotlight.json"), encoding="utf-8"))
+    render("index.html", "", "home", latest=played[0], upcoming=upcoming, comp_days=comp_days,
+           spotlight=spotlight if spotlight.get("active") else None)
     for y in years:
         path = "results" if y == years[0] else f"results/{y}"
         render("results.html", path + "/", "results", title=f"Results {y}", year=y, years=years,
