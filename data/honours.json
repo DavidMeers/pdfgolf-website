@@ -131,17 +131,27 @@
         {
           "year": "2022",
           "Ladies": "S. Tobin",
-          "Mens": "D. Bollen"
+          "Mens": "J. Bollen"
         },
         {
           "year": "2023",
           "Ladies": "A. de Jongh",
-          "Mens": "J. Bollen"
+          "Mens": "I. Galloway"
         },
         {
           "year": "2024",
           "Ladies": "L. Morris",
           "Mens": "P. Anthony"
+        },
+        {
+          "year": "2025",
+          "Ladies": "C. van Dijk",
+          "Mens": "G. Hill"
+        },
+        {
+          "year": "2026",
+          "Ladies": "M. Walling",
+          "Mens": "P. Cotterell"
         }
       ]
     },
