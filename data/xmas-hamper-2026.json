@@ -1,11 +1,12 @@
 {
- "note": "Cards for the Xmas Hamper Singles leaderboard at /xmas-hamper-2026/. Roz adds each card after checking the photo. scores: gross for holes 1 to 18, 0 = picked up. hcp: Strokes Received from the card. division: members or visitors. twos: false for a player who did not pay into the twos, so a 2 is not listed. draw: the start sheet, one entry per group with its starting tee (A goes off first, B follows on the same tee).",
+ "note": "Cards for the Xmas Hamper Singles leaderboard at /xmas-hamper-2026/. Roz adds each card after checking the photo. scores: gross for holes 1 to 18, 0 = picked up. hcp: Strokes Received from the card. division: members or visitors. twos: false for a player who did not pay into the twos, so a 2 is not listed. photos: pictures from the day, in static/img/xmas-hamper-YYYY/ as NN.jpg plus a NN-sm.jpg thumbnail, shown in the order listed. draw: the start sheet, one entry per group with its starting tee (A goes off first, B follows on the same tee).",
  "date": "2026-12-06",
  "name": "Xmas Hamper Singles",
  "format": "Stableford",
  "tees": "Yellow tees",
  "detail": "9:30 shotgun start, lunch straight after golf",
  "updated": "2026-12-06T16:08:22Z",
+ "photos": [{"file": "01", "w": 1200, "h": 1600}, {"file": "02", "w": 1200, "h": 1600}, {"file": "03", "w": 1200, "h": 1600}, {"file": "04", "w": 1200, "h": 1600}, {"file": "05", "w": 1200, "h": 1600}, {"file": "06", "w": 1200, "h": 1600}, {"file": "07", "w": 1200, "h": 1600}, {"file": "08", "w": 1600, "h": 1200}, {"file": "09", "w": 1600, "h": 1200}, {"file": "10", "w": 1600, "h": 1200}],
  "cards": [
   {"name": "Sim Richards", "hcp": 34, "division": "members", "scores": [6, 5, 5, 8, 4, 7, 6, 5, 8, 0, 3, 8, 0, 0, 4, 6, 6, 5]},
   {"name": "Dave Meers", "hcp": 19, "division": "members", "scores": [4, 6, 4, 8, 4, 5, 4, 4, 6, 6, 3, 6, 5, 0, 4, 6, 6, 4]},
