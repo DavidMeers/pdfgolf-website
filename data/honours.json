@@ -1,1947 +1,2211 @@
 {
- "trophies": [
-  {
-   "trophy": "CAPTAINS DAY",
-   "columns": [
-    "Ladies",
-    "Mens"
-   ],
-   "entries": [
+  "trophies": [
     {
-     "year": "1995",
-     "Mens": "T. Seabourne"
+      "trophy": "CAPTAINS DAY",
+      "columns": [
+        "Ladies",
+        "Mens"
+      ],
+      "entries": [
+        {
+          "year": "1995",
+          "Mens": "T. Seabourne"
+        },
+        {
+          "year": "1996",
+          "Mens": "D.B. Hollen"
+        },
+        {
+          "year": "1997",
+          "Mens": "A. Bowden"
+        },
+        {
+          "year": "1998",
+          "Mens": "A. Barton"
+        },
+        {
+          "year": "1999",
+          "Mens": "B. M. Murphy"
+        },
+        {
+          "year": "2000",
+          "Mens": "T. Nevison"
+        },
+        {
+          "year": "2001",
+          "Mens": "F. Borges"
+        },
+        {
+          "year": "2002",
+          "Mens": "E. Boyd"
+        },
+        {
+          "year": "2003",
+          "Mens": "R. Griffin"
+        },
+        {
+          "year": "2004",
+          "Mens": "D. Bayley"
+        },
+        {
+          "year": "2005",
+          "Ladies": "B. Frechter"
+        },
+        {
+          "year": "2006",
+          "Ladies": "A. Morgado"
+        },
+        {
+          "year": "2007",
+          "Ladies": "S. Price",
+          "Mens": "D. Barnett"
+        },
+        {
+          "year": "2008",
+          "Mens": "B. Kelly"
+        },
+        {
+          "year": "2009",
+          "Mens": "D. Bredo"
+        },
+        {
+          "year": "2010",
+          "Ladies": "E. Warren",
+          "Mens": "D. Spragg"
+        },
+        {
+          "year": "2011",
+          "Ladies": "L. Anthony",
+          "Mens": "G. Beeston"
+        },
+        {
+          "year": "2012",
+          "Ladies": "T. Pickard",
+          "Mens": "M. Evans"
+        },
+        {
+          "year": "2013",
+          "Ladies": "H. Young",
+          "Mens": "R. Kelly"
+        },
+        {
+          "year": "2014",
+          "Ladies": "M. Berry",
+          "Mens": "B. Murphy"
+        },
+        {
+          "year": "2015",
+          "Ladies": "R. Bullock",
+          "Mens": "P. Anthony"
+        },
+        {
+          "year": "2016",
+          "Ladies": "J. Griffin",
+          "Mens": "J. Fonseca"
+        },
+        {
+          "year": "2017",
+          "Ladies": "T. Pickard",
+          "Mens": "J. Fonseca"
+        },
+        {
+          "year": "2018",
+          "Ladies": "R. Smith",
+          "Mens": "M. Abbott"
+        },
+        {
+          "year": "2019",
+          "Ladies": "K. Bichon",
+          "Mens": "P. Russel"
+        },
+        {
+          "year": "2020",
+          "Ladies": "D. Arundel",
+          "Mens": "T. Jennings"
+        },
+        {
+          "year": "2021",
+          "Ladies": "L. Smith",
+          "Mens": "D. Wessels"
+        },
+        {
+          "year": "2022",
+          "Ladies": "S. Tobin",
+          "Mens": "D. Bollen"
+        },
+        {
+          "year": "2023",
+          "Ladies": "A. de Jongh",
+          "Mens": "J. Bollen"
+        },
+        {
+          "year": "2024",
+          "Ladies": "L. Morris",
+          "Mens": "P. Anthony"
+        }
+      ]
     },
     {
-     "year": "1996",
-     "Mens": "D.B. Hollen"
+      "trophy": "THE STOCK POT",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1997",
+          "Winners": "P. HAYCOCK & L. HAYCOCK"
+        },
+        {
+          "year": "1998",
+          "Winners": "C. KING & G. KING"
+        },
+        {
+          "year": "1999",
+          "Winners": "J. MARCELA & A. HODSON"
+        },
+        {
+          "year": "2000",
+          "Winners": "C. NEVISON & R. FARBROTHER"
+        },
+        {
+          "year": "2001",
+          "Winners": "B. MATHEWS & B. WOODWORTH"
+        },
+        {
+          "year": "2002",
+          "Winners": "R. GRIFFIN & J. GRIFFIN"
+        },
+        {
+          "year": "2003",
+          "Winners": "D. ANTILL & L. ANTILL"
+        },
+        {
+          "year": "2004",
+          "Winners": "R. GLORIA & J. MARCELA"
+        },
+        {
+          "year": "2005",
+          "Winners": "M. BISSETT & J. BISSETT"
+        },
+        {
+          "year": "2006",
+          "Winners": "R. HAWCZAK & G. GREENWOOD"
+        },
+        {
+          "year": "2007",
+          "Winners": "A. PROUD & D. BRIDGEMAN"
+        },
+        {
+          "year": "2008",
+          "Winners": "J. MARCELA & F. BORGES"
+        },
+        {
+          "year": "2009",
+          "Winners": "J. BRODIE & J. REID"
+        },
+        {
+          "year": "2010",
+          "Winners": "M. ABBOTT & D. WESSELS"
+        },
+        {
+          "year": "2011",
+          "Winners": "P. GIBSON & G. GREENWOOD"
+        },
+        {
+          "year": "2012",
+          "Winners": "M. BISSETT & J. BISSETT"
+        },
+        {
+          "year": "2013",
+          "Winners": "P. HUGHES & K. HUGHES"
+        },
+        {
+          "year": "2014",
+          "Winners": "G. MAUGHAN & D. STILES"
+        },
+        {
+          "year": "2015",
+          "Winners": "D. BRIDGEMAN & J. BRIDGEMAN"
+        },
+        {
+          "year": "2016",
+          "Winners": "T. BORGES & M. CASTELA"
+        },
+        {
+          "year": "2017",
+          "Winners": "A. STEPHENSON & G. ANDREW"
+        },
+        {
+          "year": "2018",
+          "Winners": "T. BORGES & S. ROBINSON"
+        },
+        {
+          "year": "2019",
+          "Winners": "B. HART & S. COSTELLO"
+        },
+        {
+          "year": "2021",
+          "Winners": "S. FLEMING & S. FLEMING"
+        },
+        {
+          "year": "2022",
+          "Winners": "J. REID & T. JENNINGS"
+        },
+        {
+          "year": "2023",
+          "Winners": "A. DE JONGH & R. WILSON"
+        },
+        {
+          "year": "2025",
+          "Winners": "P. GIBSON & J. BOLLEN"
+        }
+      ]
     },
     {
-     "year": "1997",
-     "Mens": "A. Bowden"
+      "trophy": "AUTUMN FESTIVAL - AM AM",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2014",
+          "Winners": "C. BISSETT, M. BISSETT, F. YEARN, G. CALLCOTT"
+        },
+        {
+          "year": "2015",
+          "Winners": "R. SMITH, M. DAWSON, K. HUGHES, T. SOUTHWARD"
+        },
+        {
+          "year": "2016",
+          "Winners": "J. BRENNAN, G. BEATTIE, T. JENNINGS, M. SHROPSHALL"
+        },
+        {
+          "year": "2017",
+          "Winners": "S. FLEMING, S. FLEMING, A. FLEMING, I. FINLAY"
+        },
+        {
+          "year": "2018",
+          "Winners": "D. WESSELS, R. CHERUBINI, P. MCDONAGH, B. HART"
+        },
+        {
+          "year": "2019",
+          "Winners": "R. VAN DIJK, C. VAN DIJK, T. REISS, J. REISS"
+        },
+        {
+          "year": "2020",
+          "Winners": "G. BEESTON, R. DINSMORE, B. MARSH, M. SHROPSHALL"
+        },
+        {
+          "year": "2022",
+          "Winners": "I. NEWLAND, C. NEWLAND, D. WALLING, M. WALLING"
+        },
+        {
+          "year": "2023",
+          "Winners": "S. VAIS, I. AZOULAY, D. BARNES, S. GALVIN"
+        },
+        {
+          "year": "2024",
+          "Winners": "G. FOX, G. DOWIE, P. MOTT, P. COTTERELL"
+        },
+        {
+          "year": "2025",
+          "Winners": "P. NOONE, D. NOONE, P. NOONE, B. DODD"
+        }
+      ]
     },
     {
-     "year": "1998",
-     "Mens": "A. Barton"
+      "trophy": "AUTUMN FESTIVAL BETTER BALL MEDAL",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1987",
+          "Winners": "R. WALMSLEY & R. SOUTHWORTH"
+        },
+        {
+          "year": "1988",
+          "Winners": "A. SIBLEY & MRS. G. DAY"
+        },
+        {
+          "year": "1989",
+          "Winners": "J. DIAS & J. JACINTO"
+        },
+        {
+          "year": "1990",
+          "Winners": "C. BURR & K. HAWES"
+        },
+        {
+          "year": "1991",
+          "Winners": "A. BARTON & R. SILK"
+        },
+        {
+          "year": "1992",
+          "Winners": "J. DIAS & C. BURR"
+        },
+        {
+          "year": "1993",
+          "Winners": "A. ROBINSON & J. MARCELA"
+        },
+        {
+          "year": "1994",
+          "Winners": "A. BARTON & D. HOLLEN"
+        },
+        {
+          "year": "1995",
+          "Winners": "C. COSTARD & A. COSTARD"
+        },
+        {
+          "year": "1996",
+          "Winners": "A. DEATON & G. CHAMBERS"
+        },
+        {
+          "year": "1997",
+          "Winners": "A. DEATON & G. CHAMBERS"
+        },
+        {
+          "year": "1998",
+          "Winners": "M. YEARN & B. SAUNDERS"
+        },
+        {
+          "year": "1999",
+          "Winners": "D. FLANAGAN & R. FLANAGAN"
+        },
+        {
+          "year": "2000",
+          "Winners": "G. GOUGH & W.D. SIMM"
+        },
+        {
+          "year": "2001",
+          "Winners": "M. YEARN & S. NIXON"
+        },
+        {
+          "year": "2002",
+          "Winners": "G. JUSTER & A. MORGADO"
+        },
+        {
+          "year": "2003",
+          "Winners": "D. LEATT & C. BARKER"
+        },
+        {
+          "year": "2004",
+          "Winners": "D. BOWMAN & N. BOWMAN"
+        },
+        {
+          "year": "2005",
+          "Winners": "B. BATEMAN & G. HARRIES"
+        },
+        {
+          "year": "2006",
+          "Winners": "A. HODSON & L. HODSON"
+        },
+        {
+          "year": "2007",
+          "Winners": "I. NEWLAND & S. COLLINGWOOD"
+        },
+        {
+          "year": "2009",
+          "Winners": "D. ANTILL & R. WILLIAMS"
+        },
+        {
+          "year": "2010",
+          "Winners": "G. SEVERN & L. SEVERN"
+        },
+        {
+          "year": "2011",
+          "Winners": "W. HARNETT & A. RIJPKEMA"
+        },
+        {
+          "year": "2012",
+          "Winners": "A. HETHERINGTON & G. SOLOMONS"
+        },
+        {
+          "year": "2013",
+          "Winners": "V. ROODE & W. WINTERBURN"
+        },
+        {
+          "year": "2014",
+          "Winners": "C. BISSETT & M. BISSETT"
+        },
+        {
+          "year": "2015",
+          "Winners": "B. MATTHEWS & J. MATTHEWS"
+        },
+        {
+          "year": "2016",
+          "Winners": "D. WESSELS & G. FOX"
+        },
+        {
+          "year": "2017",
+          "Winners": "R. SMITH & R. SMITH"
+        },
+        {
+          "year": "2019",
+          "Winners": "D. LEOPOLD & S. COSTELLO"
+        },
+        {
+          "year": "2020",
+          "Winners": "S. WALKER & M. SHROPSHALL"
+        },
+        {
+          "year": "2022",
+          "Winners": "S. FLEMING & S. FLEMING"
+        },
+        {
+          "year": "2023",
+          "Winners": "J. NEIL & K. NEIL"
+        },
+        {
+          "year": "2024",
+          "Winners": "S. CHAUDHRY & Y. CHAUDHRY"
+        }
+      ]
     },
     {
-     "year": "1999",
-     "Mens": "B. M. Murphy"
+      "trophy": "AUTUMN FESTIVAL DUBAI",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2011",
+          "Winners": "C. BALL, J. BRENNAN, R. STEAD, M. ABBOTT"
+        },
+        {
+          "year": "2012",
+          "Winners": "D. LEATT, C. BARKER, M. YOUNG, H. YOUNG"
+        },
+        {
+          "year": "2013",
+          "Winners": "J. BRODIE, F. BORGES, B. NOBLE, B. NOBLE"
+        },
+        {
+          "year": "2014",
+          "Winners": "D. TEBBS, J. TEBBS, I. DERBYSHIRE, P. DERBYSHIRE"
+        },
+        {
+          "year": "2015",
+          "Winners": "J. BRODIE, F. BORGES, P. WATERWORTH, C. WATERWORTH"
+        },
+        {
+          "year": "2016",
+          "Winners": "J. BRODIE, G. CHADWICK, K. BRYAN, M. TROTT"
+        },
+        {
+          "year": "2017",
+          "Winners": "R. HETHERINGTON, A. HETHERINGTON, B. NEWSHAM, B. BECK"
+        },
+        {
+          "year": "2019",
+          "Winners": "S. FLEMING, S. FLEMING, F. DA SILVA, P. KNIGHT"
+        },
+        {
+          "year": "2020",
+          "Winners": "N. LOURO, O. KARASICK, J. ESTEVAN, F. FOLHA"
+        },
+        {
+          "year": "2022",
+          "Winners": "S. FLEMING, S. FLEMING, R. SMITH, R. SMITH"
+        },
+        {
+          "year": "2023",
+          "Winners": "B. McKEON, P. McKEON, N. McKEON, C. McEVOY"
+        },
+        {
+          "year": "2024",
+          "Winners": "T. DALLING, J. DALLING, M. BERRY, M. BERRY"
+        },
+        {
+          "year": "2025",
+          "Winners": "K. ELLIS, R. ELLIS, J. NEIL, K. BEIL"
+        }
+      ]
     },
     {
-     "year": "2000",
-     "Mens": "T. Nevison"
+      "trophy": "AUTUMN FESTIVAL TEXAS SCRAMBLE",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1995",
+          "Winners": "D. HOLLEN, L. HOWARD, A. ROBERTS, P. TERRY"
+        },
+        {
+          "year": "1996",
+          "Winners": "A. ROBERTS, C. HOLLEN, J. McGEE, D. HOLLEN"
+        },
+        {
+          "year": "1997",
+          "Winners": "G. HARRIES, J. HARRIES, R. HARRIES, A. HODSON"
+        },
+        {
+          "year": "1998",
+          "Winners": "R. HARRIES, G. HARRIES, J. HARRIES, J.W. HARRIES"
+        },
+        {
+          "year": "1999",
+          "Winners": "T. NEVISON, J. NEVISON, C. NEVISON, B. SIMM"
+        },
+        {
+          "year": "2000",
+          "Winners": "W.D. SIMM, T. NEVISON, C. NEVISON, J. NEVISON"
+        },
+        {
+          "year": "2001",
+          "Winners": "I. YEARN, M. YEARN, L. YEARN, S. NIXON"
+        },
+        {
+          "year": "2002",
+          "Winners": "T. JENNINGS, T. ELLIOTT, G. BEATTIE, J. ATTWOOD"
+        },
+        {
+          "year": "2003",
+          "Winners": "S. JUSTER, G. GREENWOOD, C. BISHOP, D. BAYLEY"
+        },
+        {
+          "year": "2004",
+          "Winners": "P. BETTIS, P. BRENNAN, T. JENNINGS, D. HARVEY"
+        },
+        {
+          "year": "2005",
+          "Winners": "F. BORGES, T. BORGES, R. GLORIA, J. MARCELA"
+        },
+        {
+          "year": "2006",
+          "Winners": "D. WALLING, M. WALLING, P. LOCKE, P. LOCKE"
+        },
+        {
+          "year": "2007",
+          "Winners": "D. LEATT, C. BARKER, D. BULL, L. BULL"
+        },
+        {
+          "year": "2008",
+          "Winners": "S. DAWSON, M. DAWSON, D. LEATT, C. BARKER"
+        },
+        {
+          "year": "2009",
+          "Winners": "A. PICKARD, T. PICKARD, D. SPRAGG, T. SPRAGG"
+        },
+        {
+          "year": "2010",
+          "Winners": "S. JUSTER, C. JUSTER, G. COLES, P. BRENNAN"
+        },
+        {
+          "year": "2011",
+          "Winners": "D. FROST, D. MEER, D. MEER JNR, G. BRENNAN"
+        },
+        {
+          "year": "2012",
+          "Winners": "C. BISSETT, J. BISSETT, M. BISSETT, L. YEARN"
+        },
+        {
+          "year": "2013",
+          "Winners": "M. BISSETT, G. CALLWITT, J. MYNOTT, J. DUHIG"
+        },
+        {
+          "year": "2014",
+          "Winners": "C. BISSETT, M. BISSETT, F. YEARN, G. CALLCOTT"
+        },
+        {
+          "year": "2015",
+          "Winners": "G. HARRIES, S. FLEMING, S. FLEMING, L. FLEMING"
+        },
+        {
+          "year": "2016",
+          "Winners": "M. ABBOTT, S. ROBINSON, R. GRIFFIN, J. GRIFFIN"
+        },
+        {
+          "year": "2017",
+          "Winners": "B. HART, G. MACKIE, R. MACKIE, F. MACKIE"
+        },
+        {
+          "year": "2019",
+          "Winners": "D. ROBINSON, B. EDWARDS, S. TICKNER, B. HOOK"
+        },
+        {
+          "year": "2020",
+          "Winners": "S. ROBINSON, R. GARDINER, S. FLEMING, S. FLEMING"
+        },
+        {
+          "year": "2022",
+          "Winners": "P. TOBIN, S. TOBIN, G. TERRY, J. TERRY"
+        },
+        {
+          "year": "2025",
+          "Winners": "S. TOBIN, P. TOBIN, J. TERRY, G. TERRY"
+        }
+      ]
     },
     {
-     "year": "2001",
-     "Mens": "F. Borges"
+      "trophy": "BRIAN NEWSHAM 70'S TROPHY",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2012",
+          "Winners": "F. KOWATSCHITSCH"
+        },
+        {
+          "year": "2013",
+          "Winners": "M. HUSSEY"
+        },
+        {
+          "year": "2014",
+          "Winners": "I. DERBYSHIRE"
+        },
+        {
+          "year": "2015",
+          "Winners": "P. WRIGHT"
+        },
+        {
+          "year": "2016",
+          "Winners": "A. PICKARD"
+        },
+        {
+          "year": "2017",
+          "Winners": "L. BULL"
+        },
+        {
+          "year": "2018",
+          "Winners": "P. ANTHONY"
+        },
+        {
+          "year": "2019",
+          "Winners": "L. HAYCOCK"
+        },
+        {
+          "year": "2020",
+          "Winners": "M. BERRY"
+        },
+        {
+          "year": "2021",
+          "Winners": "L. MORRIS"
+        },
+        {
+          "year": "2022",
+          "Winners": "L. MORRIS"
+        },
+        {
+          "year": "2023",
+          "Winners": "L. MORRIS"
+        },
+        {
+          "year": "2024",
+          "Winners": "J. DALLING"
+        }
+      ]
     },
     {
-     "year": "2002",
-     "Mens": "E. Boyd"
+      "trophy": "CLUB CAPTAINS",
+      "columns": [
+        "Name"
+      ],
+      "entries": [
+        {
+          "year": "1994/5",
+          "Name": "D. SPARLING"
+        },
+        {
+          "year": "1995/6",
+          "Name": "A. D. SEABOURNE"
+        },
+        {
+          "year": "1996/7",
+          "Name": "J. J. STOCK"
+        },
+        {
+          "year": "1997/9",
+          "Name": "A. J. HODSON"
+        },
+        {
+          "year": "1999/2000",
+          "Name": "G. M. HARRIES"
+        },
+        {
+          "year": "2000/01",
+          "Name": "D. B. HOLLEN"
+        },
+        {
+          "year": "2001",
+          "Name": "A. J. NEVISON"
+        },
+        {
+          "year": "2002",
+          "Name": "A. J. NEVISON"
+        },
+        {
+          "year": "2003",
+          "Name": "J. J. REID"
+        },
+        {
+          "year": "2004",
+          "Name": "R. GRIFFIN"
+        },
+        {
+          "year": "2005",
+          "Name": "R. GRIFFIN-R. STEAD"
+        },
+        {
+          "year": "2006",
+          "Name": "R. STEAD"
+        },
+        {
+          "year": "2007",
+          "Name": "I. NEWLAND"
+        },
+        {
+          "year": "2008",
+          "Name": "S. COLLINGWOOD"
+        },
+        {
+          "year": "2009",
+          "Name": "T. JENNINGS"
+        },
+        {
+          "year": "2010",
+          "Name": "J. BRENNAN"
+        },
+        {
+          "year": "2011",
+          "Name": "G. HARRIES"
+        },
+        {
+          "year": "2012",
+          "Name": "H. MCEVOY"
+        },
+        {
+          "year": "2013",
+          "Name": "P. LANARIO"
+        },
+        {
+          "year": "2014",
+          "Name": "R. HART"
+        },
+        {
+          "year": "2015",
+          "Name": "D. WALLING"
+        },
+        {
+          "year": "2016",
+          "Name": "R. SMITH"
+        },
+        {
+          "year": "2017",
+          "Name": "M. ABBOTT"
+        },
+        {
+          "year": "2018",
+          "Name": "F. FINAN"
+        },
+        {
+          "year": "2019",
+          "Name": "P. MCDONAGH"
+        },
+        {
+          "year": "2020",
+          "Name": "B. NEWSHAM"
+        },
+        {
+          "year": "2021",
+          "Name": "MARY BERRY"
+        },
+        {
+          "year": "2022",
+          "Name": "P. NOONE"
+        },
+        {
+          "year": "2023",
+          "Name": "D. LEOPOLD"
+        },
+        {
+          "year": "2024",
+          "Name": "I. GALLOWAY"
+        },
+        {
+          "year": "2025",
+          "Name": "CAROL NEWLAND"
+        },
+        {
+          "year": "2026",
+          "Name": "SAMANTHA TOBIN"
+        }
+      ]
     },
     {
-     "year": "2003",
-     "Mens": "R. Griffin"
+      "trophy": "GOLFE SANTO ANTONIO CUP",
+      "columns": [
+        "Men",
+        "Ladies"
+      ],
+      "entries": [
+        {
+          "year": "1988",
+          "Men": "A. BARTON",
+          "Ladies": "P. HAYCOCK"
+        },
+        {
+          "year": "1989",
+          "Men": "A. BARTON",
+          "Ladies": "P. HAYCOCK"
+        },
+        {
+          "year": "1990",
+          "Men": "J. MULDER",
+          "Ladies": "A. HARVEY"
+        },
+        {
+          "year": "1991",
+          "Men": "R. MCDONAGH",
+          "Ladies": "P. HAYCOCK"
+        },
+        {
+          "year": "1992",
+          "Men": "I. NEWLAND",
+          "Ladies": "J. LAWS"
+        },
+        {
+          "year": "1993",
+          "Men": "D. HOLLEN",
+          "Ladies": "J. LAWS"
+        },
+        {
+          "year": "1994",
+          "Men": "R. HANCOX",
+          "Ladies": "B. FRECHTER"
+        },
+        {
+          "year": "1995",
+          "Men": "W. MCKINNEY",
+          "Ladies": "J. LAWS"
+        },
+        {
+          "year": "1996",
+          "Men": "M. DALTON",
+          "Ladies": "A. SOONIUS"
+        },
+        {
+          "year": "1997",
+          "Men": "C. BISSETT",
+          "Ladies": "L. HODSON"
+        },
+        {
+          "year": "1998",
+          "Men": "D. KEEBLE",
+          "Ladies": "R. BULLOCK"
+        },
+        {
+          "year": "1999",
+          "Men": "M. COLLIER",
+          "Ladies": "L. WHITTAKER"
+        },
+        {
+          "year": "2000",
+          "Men": "T. NEVISON",
+          "Ladies": "L. WHITTAKER"
+        },
+        {
+          "year": "2001",
+          "Men": "M. STOCK",
+          "Ladies": "C. WRIGHT"
+        },
+        {
+          "year": "2002",
+          "Men": "M. STOCK",
+          "Ladies": "L. THUNHURST"
+        },
+        {
+          "year": "2003",
+          "Men": "A. FELL",
+          "Ladies": "C. NEVISON"
+        },
+        {
+          "year": "2004",
+          "Men": "N. DRIVER",
+          "Ladies": "L. THUNHURST"
+        },
+        {
+          "year": "2005",
+          "Men": "C. BISSETT",
+          "Ladies": "C. BISHOP"
+        },
+        {
+          "year": "2006",
+          "Men": "G. JUSTER",
+          "Ladies": "G. BREDO"
+        },
+        {
+          "year": "2007",
+          "Men": "J. BISSETT",
+          "Ladies": "W. COLES"
+        },
+        {
+          "year": "2008",
+          "Ladies": "L. WHITTAKER"
+        },
+        {
+          "year": "2009",
+          "Men": "F. BORGES",
+          "Ladies": "S. FLEMMING"
+        },
+        {
+          "year": "2010",
+          "Men": "J. BISSETT",
+          "Ladies": "K. GOGGIN"
+        },
+        {
+          "year": "2011",
+          "Men": "P. GROVES",
+          "Ladies": "K. KENT"
+        },
+        {
+          "year": "2012",
+          "Men": "R. GRIFFIN",
+          "Ladies": "E. RICHARDS"
+        },
+        {
+          "year": "2013",
+          "Men": "J. DUHIG",
+          "Ladies": "G. BREDO"
+        },
+        {
+          "year": "2014",
+          "Men": "B. MURPHY",
+          "Ladies": "C. NEWLAND"
+        },
+        {
+          "year": "2015",
+          "Men": "I. NEWLAND",
+          "Ladies": "C. NEWLAND"
+        },
+        {
+          "year": "2016",
+          "Men": "J. REID",
+          "Ladies": "A. DE JONGH"
+        },
+        {
+          "year": "2017",
+          "Men": "B. VICENTE",
+          "Ladies": "W. HARNETT"
+        },
+        {
+          "year": "2018",
+          "Men": "M. ABBOTT",
+          "Ladies": "S. FLEMING"
+        },
+        {
+          "year": "2019",
+          "Men": "T. BORGES",
+          "Ladies": "S. FLEMING"
+        },
+        {
+          "year": "2020",
+          "Men": "M. ABBOTT",
+          "Ladies": "D. ARUNDEL"
+        },
+        {
+          "year": "2022",
+          "Men": "I. GALLOWAY",
+          "Ladies": "J. GALLOWAY"
+        },
+        {
+          "year": "2023",
+          "Men": "M. BISSETT",
+          "Ladies": "C. NEWLAND"
+        },
+        {
+          "year": "2024",
+          "Men": "M. BISSET",
+          "Ladies": "A. DE JONGH"
+        },
+        {
+          "year": "2025",
+          "Men": "J. BROWN",
+          "Ladies": "S. FLEMING"
+        }
+      ]
     },
     {
-     "year": "2004",
-     "Mens": "D. Bayley"
+      "trophy": "LAGOS ORPHANS FUND TEXAS SCRAMBLE",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1999",
+          "Winners": "G. HARRIES, J. HARRIES, R. HARRIES, W. SANDERS"
+        },
+        {
+          "year": "2000",
+          "Winners": "R. GLORIA, H. VICENTE, A. LUCAS, G. CHADWICK"
+        },
+        {
+          "year": "2001",
+          "Winners": "E. STOCK, B. FRECHTER, R. SMITH, R. LARKIN"
+        },
+        {
+          "year": "2002",
+          "Winners": "R. COE, T. TAYLOR, J. TAYLOR, J. TAYLOR"
+        },
+        {
+          "year": "2003",
+          "Winners": "A. DEATON, J. CLARK, M. GARLICK, M. GARLICK"
+        },
+        {
+          "year": "2004",
+          "Winners": "T. NEVISON, J. NEVISON, C. NEVISON, R. FARBROTHER"
+        },
+        {
+          "year": "2005",
+          "Winners": "S. JUSTER, C. BISHOP, R. STEAD, H. BLYTH"
+        },
+        {
+          "year": "2006",
+          "Winners": "J. MARCELA, F. BORGES, T. BORGES, R. GLORIA"
+        },
+        {
+          "year": "2007",
+          "Winners": "R. HART, M. TROTT, R. GRIFFIN, J. GRIFFIN"
+        },
+        {
+          "year": "2008",
+          "Winners": "R. GRIFFIN, J. GRIFFIN, B. HART, P. MCDONAGH"
+        },
+        {
+          "year": "2009",
+          "Winners": "M. ABBOTT, D. WESSELS, D. BAKER, K. MARSDEN"
+        },
+        {
+          "year": "2010",
+          "Winners": "R. STEAD, H. BLYTH, R. GRIFFIN, J. GRIFFIN"
+        },
+        {
+          "year": "2011",
+          "Winners": "G. HARRIES, K. SIBLEY, R. ALLAN, T. DEVLIN"
+        }
+      ]
     },
     {
-     "year": "2005",
-     "Ladies": "B. Frechter"
+      "trophy": "NEWLAND TROPHY",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1992",
+          "Winners": "K. REDFERN & M. BARTON"
+        },
+        {
+          "year": "1993",
+          "Winners": "B. LEWIS & G. CHAMBERS"
+        },
+        {
+          "year": "1994",
+          "Winners": "J. CHRISTOPHERS & B. CHRISTOPHERS"
+        },
+        {
+          "year": "1995",
+          "Winners": "D. HOLLEN & N. HOLLEN"
+        },
+        {
+          "year": "1996",
+          "Winners": "A. HODSON & L. HODSON"
+        },
+        {
+          "year": "1997",
+          "Winners": "A. THOMAS & O. THOMAS"
+        },
+        {
+          "year": "1998",
+          "Winners": "P. HILDYARD & A. HILDYARD"
+        },
+        {
+          "year": "1999",
+          "Winners": "W. SIM & M. HURST"
+        },
+        {
+          "year": "2000",
+          "Winners": "C. HAMPTON & L. BRISTOW"
+        },
+        {
+          "year": "2001",
+          "Winners": "A. HODSON & L. HODSON"
+        },
+        {
+          "year": "2002",
+          "Winners": "D. ANTILL & L. JONES"
+        },
+        {
+          "year": "2003",
+          "Winners": "J. SEYMOUR & J. SEYMOUR"
+        },
+        {
+          "year": "2004",
+          "Winners": "R. MEERTENS & P. HEYGEN"
+        },
+        {
+          "year": "2005",
+          "Winners": "R. HAWCZAK & B. HART"
+        },
+        {
+          "year": "2006",
+          "Winners": "B. HART & A. FELL"
+        },
+        {
+          "year": "2007",
+          "Winners": "H. ASTON & N. ASTON"
+        },
+        {
+          "year": "2012",
+          "Winners": "B. HART & R. HAWCZAK"
+        },
+        {
+          "year": "2013",
+          "Winners": "D. BULL & L. BULL"
+        },
+        {
+          "year": "2014",
+          "Winners": "T. JENNINGS & P. RUSSELL"
+        },
+        {
+          "year": "2015",
+          "Winners": "R. STEAD & H. BLYTH"
+        },
+        {
+          "year": "2016",
+          "Winners": "M. ABBOTT & A. DE JONGH"
+        },
+        {
+          "year": "2017",
+          "Winners": "G. ANDREW & A. STEPHENSON"
+        },
+        {
+          "year": "2018",
+          "Winners": "S. ROBINSON & B. ROBINSON"
+        },
+        {
+          "year": "2019",
+          "Winners": "D. WESSELS & R. CHERUBINI"
+        },
+        {
+          "year": "2020",
+          "Winners": "J. BRENNAN & D. DEVLIN"
+        },
+        {
+          "year": "2021",
+          "Winners": "B. NEWSHAM & B. BECK"
+        },
+        {
+          "year": "2022",
+          "Winners": "D. LEOPOLD & A. DE JONGH"
+        },
+        {
+          "year": "2023",
+          "Winners": "F. BORGES & C. MARCELA"
+        },
+        {
+          "year": "2024",
+          "Winners": "I. NEWLAND & C. NEWLAND"
+        },
+        {
+          "year": "2025",
+          "Winners": "T. NOONE & P. NOONE"
+        }
+      ]
     },
     {
-     "year": "2006",
-     "Ladies": "A. Morgado"
+      "trophy": "PAIRS KNOCKOUT",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2014",
+          "Winners": "G. HARRIES & N. PARKER"
+        },
+        {
+          "year": "2015",
+          "Winners": "P. RUSSEL & T. JENNINGS"
+        },
+        {
+          "year": "2016",
+          "Winners": "B. MATTHEWS & B. MURPHY"
+        },
+        {
+          "year": "2017",
+          "Winners": "A. STEPHENSON & G. ANDREW"
+        },
+        {
+          "year": "2018",
+          "Winners": "F. BORGES & R. GLORIA"
+        },
+        {
+          "year": "2019",
+          "Winners": "D. WESSELS & R. CHERUBINI"
+        },
+        {
+          "year": "2021",
+          "Winners": "I. GALLOWAY & J. GALLOWAY"
+        },
+        {
+          "year": "2022",
+          "Winners": "T. MORRIS & L. MORRIS"
+        },
+        {
+          "year": "2023",
+          "Winners": "M. ABBOTT & D. MEERS"
+        },
+        {
+          "year": "2024",
+          "Winners": "P. MCDONAGH & P. TOBIN"
+        }
+      ]
     },
     {
-     "year": "2007",
-     "Ladies": "S. Price",
-     "Mens": "D. Barnett"
+      "trophy": "PARQUE DA FLORESTA CHALLENGE CUP",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1988",
+          "Winners": "R. HARDING & T. LINDSAY"
+        },
+        {
+          "year": "1989",
+          "Winners": "A. BARTON & M. BARTON"
+        },
+        {
+          "year": "1990",
+          "Winners": "W. HUGHES & N. SAMUELS"
+        },
+        {
+          "year": "1991",
+          "Winners": "A. HODSON & C. FORD"
+        },
+        {
+          "year": "1992",
+          "Winners": "J. STOCK & G. TAYLOR"
+        },
+        {
+          "year": "1993",
+          "Winners": "K. LEWIS & G. CHAMBERS"
+        },
+        {
+          "year": "1994",
+          "Winners": "S. REAY & G. MARSH"
+        },
+        {
+          "year": "1995",
+          "Winners": "K. WHITTAKER & L. WHITTAKER"
+        },
+        {
+          "year": "1996",
+          "Winners": "M. BISSETT & T. BISSETT"
+        },
+        {
+          "year": "1997",
+          "Winners": "T. PIDD & R. HARRIES"
+        },
+        {
+          "year": "1998",
+          "Winners": "R. GRIFFIN & D.B. HOLLEN"
+        },
+        {
+          "year": "1999",
+          "Winners": "R. HARRIES & J. VALERIO"
+        },
+        {
+          "year": "2000",
+          "Winners": "G.M. HARRIES & J.A. HARRIES"
+        },
+        {
+          "year": "2001",
+          "Winners": "D. TEBBS & J. TEBBS"
+        },
+        {
+          "year": "2002",
+          "Winners": "A. JONES & J. PHILLIPS"
+        },
+        {
+          "year": "2003"
+        },
+        {
+          "year": "2004",
+          "Winners": "A. DEATON & J. DRANSFEILD"
+        },
+        {
+          "year": "2005",
+          "Winners": "R. GRIFFIN & C. BALL"
+        },
+        {
+          "year": "2006",
+          "Winners": "D. LONGMORE & E. LONGMORE"
+        },
+        {
+          "year": "2007",
+          "Winners": "G. FOX & R. GRIFFIN"
+        },
+        {
+          "year": "2008",
+          "Winners": "T. DANIEL & S. DANIEL"
+        },
+        {
+          "year": "2009",
+          "Winners": "S. FLEMMING & S. FLEMMING"
+        },
+        {
+          "year": "2010",
+          "Winners": "H. McEVOY & S. McEVOY"
+        },
+        {
+          "year": "2011",
+          "Winners": "T. DAVIES & M. BOOTH"
+        },
+        {
+          "year": "2012",
+          "Winners": "J. WARREN & E. WARREN"
+        },
+        {
+          "year": "2013",
+          "Winners": "N. PARKER & G. HARRIES"
+        },
+        {
+          "year": "2014",
+          "Winners": "D. JONES & E. JONES"
+        },
+        {
+          "year": "2015",
+          "Winners": "M. BISSETT & J. BISSETT"
+        },
+        {
+          "year": "2016",
+          "Winners": "P. RUSSELL & D. WESSELS"
+        },
+        {
+          "year": "2017",
+          "Winners": "C. SUCKLING & B. MCKEON"
+        },
+        {
+          "year": "2018",
+          "Winners": "J. ESTEVAN & F. FOLHA"
+        },
+        {
+          "year": "2019",
+          "Winners": "R. VAN DIJK & C. VAN DIJK"
+        },
+        {
+          "year": "2020",
+          "Winners": "M. BERRY & M. BERRY"
+        },
+        {
+          "year": "2022",
+          "Winners": "M. BISSETT & J. GALLOWAY"
+        },
+        {
+          "year": "2023",
+          "Winners": "J. NEIL & K. NEIL"
+        },
+        {
+          "year": "2025",
+          "Winners": "M. DANIELL & P. ADAMS"
+        }
+      ]
     },
     {
-     "year": "2008",
-     "Mens": "B. Kelly"
+      "trophy": "PEPE GANCEDO TROPHY",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2017",
+          "Winners": "F. BORGES"
+        },
+        {
+          "year": "2018",
+          "Winners": "I. BELL"
+        },
+        {
+          "year": "2019",
+          "Winners": "R. ENTWISTLE"
+        },
+        {
+          "year": "2020",
+          "Winners": "D. DEVLIN"
+        },
+        {
+          "year": "2021",
+          "Winners": "L. ANTHONY"
+        },
+        {
+          "year": "2022",
+          "Winners": "P. NOONE"
+        },
+        {
+          "year": "2023",
+          "Winners": "N. PADGET"
+        },
+        {
+          "year": "2024",
+          "Winners": "D. NOONE"
+        },
+        {
+          "year": "2025",
+          "Winners": "P. COTTERELL"
+        }
+      ]
     },
     {
-     "year": "2009",
-     "Mens": "D. Bredo"
+      "trophy": "RACE TO BUDENS",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2014",
+          "Winners": "J. BRODIE"
+        },
+        {
+          "year": "2015",
+          "Winners": "J. BRODIE"
+        },
+        {
+          "year": "2016",
+          "Winners": "B. HART"
+        },
+        {
+          "year": "2017",
+          "Winners": "J. BRODIE"
+        },
+        {
+          "year": "2018",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2019",
+          "Winners": "R. CHERUBINI"
+        },
+        {
+          "year": "2020",
+          "Winners": "R. CHERUBINI"
+        },
+        {
+          "year": "2021",
+          "Winners": "J. GALLOWAY"
+        },
+        {
+          "year": "2022",
+          "Winners": "J. GALLOWAY"
+        },
+        {
+          "year": "2023",
+          "Winners": "J. GALLOWAY"
+        },
+        {
+          "year": "2024",
+          "Winners": "G. DOWIE"
+        },
+        {
+          "year": "2025",
+          "Winners": "J. GALLOWAY"
+        }
+      ]
     },
     {
-     "year": "2010",
-     "Ladies": "E. Warren",
-     "Mens": "D. Spragg"
+      "trophy": "RALPH GRIFFIN TROPHY",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2021",
+          "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, R. CHERUBINI"
+        },
+        {
+          "year": "2022",
+          "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, C. WALSH"
+        },
+        {
+          "year": "2023",
+          "Winners": "S. MIRREN, A. DEJONGH, P. GIBSON, B. WISSLER"
+        },
+        {
+          "year": "2024",
+          "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, R. WESSELS"
+        },
+        {
+          "year": "2025",
+          "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, S. MIRREN"
+        }
+      ]
     },
     {
-     "year": "2011",
-     "Ladies": "L. Anthony",
-     "Mens": "G. Beeston"
+      "trophy": "RIE WESSELS TROPHY",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2024",
+          "Winners": "M. EDEN & J. DALLING"
+        },
+        {
+          "year": "2025",
+          "Winners": "I. GALLOWAY, J. GALLOWAY"
+        }
+      ]
     },
     {
-     "year": "2012",
-     "Ladies": "T. Pickard",
-     "Mens": "M. Evans"
+      "trophy": "SAGITTARIUS SALVER",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1993",
+          "Winners": "G. CHAMBERS & D. ABBOTT"
+        },
+        {
+          "year": "1994",
+          "Winners": "A. BARTON & B. LEWIS"
+        },
+        {
+          "year": "1995",
+          "Winners": "L. HAYCOCK & R. WOOD"
+        },
+        {
+          "year": "1996",
+          "Winners": "A. DEATON & G. CHAMBERS"
+        },
+        {
+          "year": "1997",
+          "Winners": "D. SPARLING & J. MULDER"
+        },
+        {
+          "year": "1998",
+          "Winners": "R. GRIFFIN & C. NEVISON"
+        },
+        {
+          "year": "1999",
+          "Winners": "R. HOLLAND & A. BARTON"
+        },
+        {
+          "year": "2000",
+          "Winners": "M. ABBOTT & R. GLORIA"
+        },
+        {
+          "year": "2001",
+          "Winners": "W. SIM & R. SIM"
+        },
+        {
+          "year": "2002",
+          "Winners": "R. GRIFFIN & J. GRIFFIN"
+        },
+        {
+          "year": "2003",
+          "Winners": "G. COLES & B. HART"
+        },
+        {
+          "year": "2004",
+          "Winners": "R. SOUTHGATE & T. NEVISON"
+        },
+        {
+          "year": "2005",
+          "Winners": "J. BRODIE & J. REID"
+        },
+        {
+          "year": "2006",
+          "Winners": "J. PHILLIPS & E. PHILLIPS"
+        },
+        {
+          "year": "2007",
+          "Winners": "J. MARCELA & F. BORGES"
+        },
+        {
+          "year": "2008",
+          "Winners": "J. MARCELA & J. BRODIE"
+        },
+        {
+          "year": "2009",
+          "Winners": "P. FISHER & J. BOLLEN"
+        },
+        {
+          "year": "2010",
+          "Winners": "J. MARCELA & W. KHARAS"
+        },
+        {
+          "year": "2011",
+          "Winners": "R. GRIFFIN & C. BALL"
+        },
+        {
+          "year": "2012",
+          "Winners": "J. BRODIE & J. REID"
+        },
+        {
+          "year": "2013",
+          "Winners": "J. BRODIE & F. BORGES"
+        },
+        {
+          "year": "2014",
+          "Winners": "J. BRODIE & F. BORGES"
+        },
+        {
+          "year": "2015",
+          "Winners": "T. BORGES & M. CASTELA"
+        },
+        {
+          "year": "2016",
+          "Winners": "T. BORGES & M. CASTELA"
+        },
+        {
+          "year": "2017",
+          "Winners": "G. ANDREW & A. STEPHENSON"
+        },
+        {
+          "year": "2018",
+          "Winners": "J. REID & R. ENTWISTLE"
+        },
+        {
+          "year": "2019",
+          "Winners": "H. HALLDORSON & M. EDEN"
+        },
+        {
+          "year": "2020",
+          "Winners": "J. BRENNAN & R. STEAD"
+        },
+        {
+          "year": "2021",
+          "Winners": "M. BERRY & M. BERRY"
+        },
+        {
+          "year": "2022",
+          "Winners": "S. MIRREN & P. NOONE"
+        },
+        {
+          "year": "2023",
+          "Winners": "S. MIRREN & P. NOONE"
+        },
+        {
+          "year": "2024",
+          "Winners": "D. WESSELS & P. MCDONAGH"
+        },
+        {
+          "year": "2025",
+          "Winners": "M. EDEN & P. EDEN"
+        }
+      ]
     },
     {
-     "year": "2013",
-     "Ladies": "H. Young",
-     "Mens": "R. Kelly"
+      "trophy": "SINGLES KNOCKOUT",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "2015",
+          "Winners": "S. MCEVOY"
+        },
+        {
+          "year": "2016",
+          "Winners": "T. BORGES"
+        },
+        {
+          "year": "2017",
+          "Winners": "G. FOX"
+        },
+        {
+          "year": "2018",
+          "Winners": "B. NEWSHAM"
+        },
+        {
+          "year": "2019",
+          "Winners": "R. GLORIA"
+        },
+        {
+          "year": "2021",
+          "Winners": "R. GLORIA"
+        },
+        {
+          "year": "2022",
+          "Winners": "J. GALLOWAY"
+        },
+        {
+          "year": "2023",
+          "Winners": "J. GALLOWAY"
+        },
+        {
+          "year": "2024",
+          "Winners": "J. GALLOWAY"
+        },
+        {
+          "year": "2025",
+          "Winners": "P. COTTERELL"
+        }
+      ]
     },
     {
-     "year": "2014",
-     "Ladies": "M. Berry",
-     "Mens": "B. Murphy"
+      "trophy": "THE OWNERS TROPHY",
+      "columns": [
+        "Men",
+        "Ladies"
+      ],
+      "entries": [
+        {
+          "year": "1987",
+          "Men": "A. BARTON",
+          "Ladies": "M. BARTON"
+        },
+        {
+          "year": "1988",
+          "Men": "A. BARTON",
+          "Ladies": "J. LAWS"
+        },
+        {
+          "year": "1989",
+          "Men": "A. BARTON",
+          "Ladies": "M. BARTON"
+        },
+        {
+          "year": "1990",
+          "Men": "R. GRADY",
+          "Ladies": "P. HAYCOCK"
+        },
+        {
+          "year": "1991",
+          "Men": "A. BARTON",
+          "Ladies": "J. LAWS"
+        },
+        {
+          "year": "1992",
+          "Men": "A. BARTON",
+          "Ladies": "P. HAYCOCK"
+        },
+        {
+          "year": "1993",
+          "Men": "E. COOK",
+          "Ladies": "J. LAWS"
+        },
+        {
+          "year": "1994",
+          "Men": "A. SEABOURNE",
+          "Ladies": "J. LAWS"
+        },
+        {
+          "year": "1995",
+          "Men": "B. BATEMAN",
+          "Ladies": "B. FRECHTER"
+        },
+        {
+          "year": "1996",
+          "Men": "N. STOKES",
+          "Ladies": "N. STOKES"
+        },
+        {
+          "year": "1997",
+          "Men": "C. BISSETT",
+          "Ladies": "R. BULLOCK"
+        },
+        {
+          "year": "1998",
+          "Men": "J. THUNHURST",
+          "Ladies": "R. BULLOCK"
+        },
+        {
+          "year": "1999",
+          "Men": "A. HODSON",
+          "Ladies": "J. ANEMA"
+        },
+        {
+          "year": "2000",
+          "Men": "R. WOODWORTH",
+          "Ladies": "B. FRECHTER"
+        },
+        {
+          "year": "2001",
+          "Men": "J. REID",
+          "Ladies": "B. FRECHTER"
+        },
+        {
+          "year": "2002",
+          "Men": "D. ELCOCK",
+          "Ladies": "J. McGEE"
+        },
+        {
+          "year": "2003",
+          "Men": "F. LACHAPELLE",
+          "Ladies": "L. JONES"
+        },
+        {
+          "year": "2004",
+          "Men": "N. DRIVER",
+          "Ladies": "L. THUNHURST"
+        },
+        {
+          "year": "2005",
+          "Men": "C. BISSETT",
+          "Ladies": "A. MUNRO"
+        },
+        {
+          "year": "2006",
+          "Men": "DR. M. CARTER",
+          "Ladies": "T. PICKARD"
+        },
+        {
+          "year": "2007",
+          "Men": "K. BRYAN",
+          "Ladies": "P. DERBYSHIRE"
+        },
+        {
+          "year": "2008",
+          "Men": "J. PHILLIPS"
+        },
+        {
+          "year": "2009",
+          "Men": "S. DAWSON",
+          "Ladies": "J. ELLIOTT"
+        },
+        {
+          "year": "2010",
+          "Men": "R. SMITH",
+          "Ladies": "M. DAWSON"
+        },
+        {
+          "year": "2011",
+          "Men": "M. RILEY",
+          "Ladies": "R. SMITH"
+        },
+        {
+          "year": "2012",
+          "Men": "S. DAWSON",
+          "Ladies": "E. RICHARDS"
+        },
+        {
+          "year": "2013",
+          "Men": "T. JENNINGS",
+          "Ladies": "K. HUGHES"
+        },
+        {
+          "year": "2014",
+          "Men": "B. MURPHY",
+          "Ladies": "T. PICKARD"
+        },
+        {
+          "year": "2015",
+          "Men": "R. STEAD",
+          "Ladies": "S. McEVOY"
+        },
+        {
+          "year": "2016",
+          "Men": "J. REID",
+          "Ladies": "A. DE JONGH"
+        },
+        {
+          "year": "2017",
+          "Men": "R. HETHERINGTON",
+          "Ladies": "M. DAWSON"
+        },
+        {
+          "year": "2018",
+          "Men": "S. DAWSON",
+          "Ladies": "L. SMITH"
+        },
+        {
+          "year": "2019",
+          "Men": "S. STOCK",
+          "Ladies": "R. SMITH"
+        },
+        {
+          "year": "2020",
+          "Men": "M. YOUNG",
+          "Ladies": "H. YOUNG"
+        },
+        {
+          "year": "2022",
+          "Men": "J. BOLLEN",
+          "Ladies": "L. SMITH"
+        },
+        {
+          "year": "2023",
+          "Men": "R. DINSMORE",
+          "Ladies": "D. BARNES"
+        },
+        {
+          "year": "2024",
+          "Men": "J. WHITTINGTON",
+          "Ladies": "B. HALL"
+        },
+        {
+          "year": "2025",
+          "Men": "P. NOONE",
+          "Ladies": "J. WILSON"
+        }
+      ]
     },
     {
-     "year": "2015",
-     "Ladies": "R. Bullock",
-     "Mens": "P. Anthony"
+      "trophy": "CLUB CHAMPIONSHIP MEN",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1995",
+          "Winners": "C. BURR"
+        },
+        {
+          "year": "1996",
+          "Winners": "N. D. HOLLEN"
+        },
+        {
+          "year": "1997",
+          "Winners": "N. D. HOLLEN"
+        },
+        {
+          "year": "1998",
+          "Winners": "R. HARRIES"
+        },
+        {
+          "year": "1999",
+          "Winners": "R. HOLLAND"
+        },
+        {
+          "year": "2000",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2001",
+          "Winners": "W. D. SIM"
+        },
+        {
+          "year": "2002",
+          "Winners": "R. HAWCZAK"
+        },
+        {
+          "year": "2003",
+          "Winners": "R. HAWCZAK"
+        },
+        {
+          "year": "2004",
+          "Winners": "S. JUSTER"
+        },
+        {
+          "year": "2005",
+          "Winners": "S. JUSTER"
+        },
+        {
+          "year": "2006",
+          "Winners": "R. HAWCZAK"
+        },
+        {
+          "year": "2007",
+          "Winners": "J. O DOHERTY"
+        },
+        {
+          "year": "2008",
+          "Winners": "J. O DOHERTY"
+        },
+        {
+          "year": "2009",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2010",
+          "Winners": "R. STEAD"
+        },
+        {
+          "year": "2011",
+          "Winners": "F. FINAN"
+        },
+        {
+          "year": "2012",
+          "Winners": "J. MARCELA"
+        },
+        {
+          "year": "2013",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2014",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2015",
+          "Winners": "M. CASTELA"
+        },
+        {
+          "year": "2016",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2017",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2018",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2019",
+          "Winners": "B. PUSSELL"
+        },
+        {
+          "year": "2020",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2021",
+          "Winners": "D. DEVLIN"
+        },
+        {
+          "year": "2022",
+          "Winners": "D. DEVLIN"
+        },
+        {
+          "year": "2023",
+          "Winners": "I. GALLOWAY"
+        },
+        {
+          "year": "2024",
+          "Winners": "M. ABBOTT"
+        },
+        {
+          "year": "2025",
+          "Winners": "S. MIRREN"
+        },
+        {
+          "year": "2026",
+          "Winners": "M. ABBOTT"
+        }
+      ]
     },
     {
-     "year": "2016",
-     "Ladies": "J. Griffin",
-     "Mens": "J. Fonseca"
-    },
-    {
-     "year": "2017",
-     "Ladies": "T. Pickard",
-     "Mens": "J. Fonseca"
-    },
-    {
-     "year": "2018",
-     "Ladies": "R. Smith",
-     "Mens": "M. Abbott"
-    },
-    {
-     "year": "2019",
-     "Ladies": "K. Bichon",
-     "Mens": "P. Russel"
-    },
-    {
-     "year": "2020",
-     "Ladies": "D. Arundel",
-     "Mens": "T. Jennings"
-    },
-    {
-     "year": "2021",
-     "Ladies": "L. Smith",
-     "Mens": "D. Wessels"
-    },
-    {
-     "year": "2022",
-     "Ladies": "S. Tobin",
-     "Mens": "D. Bollen"
-    },
-    {
-     "year": "2023",
-     "Ladies": "A. de Jongh",
-     "Mens": "J. Bollen"
-    },
-    {
-     "year": "2024",
-     "Ladies": "L. Morris",
-     "Mens": "P. Anthony"
+      "trophy": "CLUB CHAMPIONSHIP LADIES",
+      "columns": [
+        "Winners"
+      ],
+      "entries": [
+        {
+          "year": "1997",
+          "Winners": "C. WEBB"
+        },
+        {
+          "year": "1998",
+          "Winners": "L. HODSON"
+        },
+        {
+          "year": "1999",
+          "Winners": "L. HODSON"
+        },
+        {
+          "year": "2000",
+          "Winners": "A. SOONIUS"
+        },
+        {
+          "year": "2001",
+          "Winners": "C. WRIGHT"
+        },
+        {
+          "year": "2002",
+          "Winners": "C. NEVISON"
+        },
+        {
+          "year": "2003",
+          "Winners": "R. GUSH"
+        },
+        {
+          "year": "2004",
+          "Winners": "A. SOONIUS"
+        },
+        {
+          "year": "2005",
+          "Winners": "C. NEVISON"
+        },
+        {
+          "year": "2006",
+          "Winners": "S. PRICE"
+        },
+        {
+          "year": "2007",
+          "Winners": "J. RUSSEL"
+        },
+        {
+          "year": "2008",
+          "Winners": "A. MUNRO"
+        },
+        {
+          "year": "2009",
+          "Winners": "A. MUNRO"
+        },
+        {
+          "year": "2010",
+          "Winners": "A. MORGADO"
+        },
+        {
+          "year": "2011",
+          "Winners": "M. BERRY"
+        },
+        {
+          "year": "2012",
+          "Winners": "M. WALLING"
+        },
+        {
+          "year": "2013",
+          "Winners": "S. McEVOY"
+        },
+        {
+          "year": "2014",
+          "Winners": "A. DE JONGH"
+        },
+        {
+          "year": "2015",
+          "Winners": "T. PICKARD"
+        },
+        {
+          "year": "2016",
+          "Winners": "A. DE JONGH"
+        },
+        {
+          "year": "2017",
+          "Winners": "S. WEBB"
+        },
+        {
+          "year": "2018",
+          "Winners": "S. WEBB"
+        },
+        {
+          "year": "2019",
+          "Winners": "R. CHERUBINI"
+        },
+        {
+          "year": "2020",
+          "Winners": "K. HUGHES"
+        },
+        {
+          "year": "2021",
+          "Winners": "S. WEBB"
+        },
+        {
+          "year": "2022",
+          "Winners": "S. FLEMING"
+        },
+        {
+          "year": "2023",
+          "Winners": "A. DE JONGH"
+        },
+        {
+          "year": "2024",
+          "Winners": "A. DE JONGH"
+        },
+        {
+          "year": "2025",
+          "Winners": "S. TOBIN"
+        },
+        {
+          "year": "2026",
+          "Winners": "A. DE JONGH"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "trophy": "THE STOCK POT",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "1997",
-     "Winners": "P. HAYCOCK & L. HAYCOCK"
-    },
-    {
-     "year": "1998",
-     "Winners": "C. KING & G. KING"
-    },
-    {
-     "year": "1999",
-     "Winners": "J. MARCELA & A. HODSON"
-    },
-    {
-     "year": "2000",
-     "Winners": "C. NEVISON & R. FARBROTHER"
-    },
-    {
-     "year": "2001",
-     "Winners": "B. MATHEWS & B. WOODWORTH"
-    },
-    {
-     "year": "2002",
-     "Winners": "R. GRIFFIN & J. GRIFFIN"
-    },
-    {
-     "year": "2003",
-     "Winners": "D. ANTILL & L. ANTILL"
-    },
-    {
-     "year": "2004",
-     "Winners": "R. GLORIA & J. MARCELA"
-    },
-    {
-     "year": "2005",
-     "Winners": "M. BISSETT & J. BISSETT"
-    },
-    {
-     "year": "2006",
-     "Winners": "R. HAWCZAK & G. GREENWOOD"
-    },
-    {
-     "year": "2007",
-     "Winners": "A. PROUD & D. BRIDGEMAN"
-    },
-    {
-     "year": "2008",
-     "Winners": "J. MARCELA & F. BORGES"
-    },
-    {
-     "year": "2009",
-     "Winners": "J. BRODIE & J. REID"
-    },
-    {
-     "year": "2010",
-     "Winners": "M. ABBOTT & D. WESSELS"
-    },
-    {
-     "year": "2011",
-     "Winners": "P. GIBSON & G. GREENWOOD"
-    },
-    {
-     "year": "2012",
-     "Winners": "M. BISSETT & J. BISSETT"
-    },
-    {
-     "year": "2013",
-     "Winners": "P. HUGHES & K. HUGHES"
-    },
-    {
-     "year": "2014",
-     "Winners": "G. MAUGHAN & D. STILES"
-    },
-    {
-     "year": "2015",
-     "Winners": "D. BRIDGEMAN & J. BRIDGEMAN"
-    },
-    {
-     "year": "2016",
-     "Winners": "T. BORGES & M. CASTELA"
-    },
-    {
-     "year": "2017",
-     "Winners": "A. STEPHENSON & G. ANDREW"
-    },
-    {
-     "year": "2018",
-     "Winners": "T. BORGES & S. ROBINSON"
-    },
-    {
-     "year": "2019",
-     "Winners": "B. HART & S. COSTELLO"
-    },
-    {
-     "year": "2021",
-     "Winners": "S. FLEMING & S. FLEMING"
-    },
-    {
-     "year": "2022",
-     "Winners": "J. REID & T. JENNINGS"
-    },
-    {
-     "year": "2023",
-     "Winners": "A. DE JONGH & R. WILSON"
-    },
-    {
-     "year": "2025",
-     "Winners": "P. GIBSON & J. BOLLEN"
-    }
-   ]
-  },
-  {
-   "trophy": "AUTUMN FESTIVAL - AM AM",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2014",
-     "Winners": "C. BISSETT, M. BISSETT, F. YEARN, G. CALLCOTT"
-    },
-    {
-     "year": "2015",
-     "Winners": "R. SMITH, M. DAWSON, K. HUGHES, T. SOUTHWARD"
-    },
-    {
-     "year": "2016",
-     "Winners": "J. BRENNAN, G. BEATTIE, T. JENNINGS, M. SHROPSHALL"
-    },
-    {
-     "year": "2017",
-     "Winners": "S. FLEMING, S. FLEMING, A. FLEMING, I. FINLAY"
-    },
-    {
-     "year": "2018",
-     "Winners": "D. WESSELS, R. CHERUBINI, P. MCDONAGH, B. HART"
-    },
-    {
-     "year": "2019",
-     "Winners": "R. VAN DIJK, C. VAN DIJK, T. REISS, J. REISS"
-    },
-    {
-     "year": "2020",
-     "Winners": "G. BEESTON, R. DINSMORE, B. MARSH, M. SHROPSHALL"
-    },
-    {
-     "year": "2022",
-     "Winners": "I. NEWLAND, C. NEWLAND, D. WALLING, M. WALLING"
-    },
-    {
-     "year": "2023",
-     "Winners": "S. VAIS, I. AZOULAY, D. BARNES, S. GALVIN"
-    },
-    {
-     "year": "2024",
-     "Winners": "G. FOX, G. DOWIE, P. MOTT, P. COTTERELL"
-    },
-    {
-     "year": "2025",
-     "Winners": "P. NOONE, D. NOONE, P. NOONE, B. DODD"
-    }
-   ]
-  },
-  {
-   "trophy": "AUTUMN FESTIVAL BETTER BALL MEDAL",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "1987",
-     "Winners": "R. WALMSLEY & R. SOUTHWORTH"
-    },
-    {
-     "year": "1988",
-     "Winners": "A. SIBLEY & MRS. G. DAY"
-    },
-    {
-     "year": "1989",
-     "Winners": "J. DIAS & J. JACINTO"
-    },
-    {
-     "year": "1990",
-     "Winners": "C. BURR & K. HAWES"
-    },
-    {
-     "year": "1991",
-     "Winners": "A. BARTON & R. SILK"
-    },
-    {
-     "year": "1992",
-     "Winners": "J. DIAS & C. BURR"
-    },
-    {
-     "year": "1993",
-     "Winners": "A. ROBINSON & J. MARCELA"
-    },
-    {
-     "year": "1994",
-     "Winners": "A. BARTON & D. HOLLEN"
-    },
-    {
-     "year": "1995",
-     "Winners": "C. COSTARD & A. COSTARD"
-    },
-    {
-     "year": "1996",
-     "Winners": "A. DEATON & G. CHAMBERS"
-    },
-    {
-     "year": "1997",
-     "Winners": "A. DEATON & G. CHAMBERS"
-    },
-    {
-     "year": "1998",
-     "Winners": "M. YEARN & B. SAUNDERS"
-    },
-    {
-     "year": "1999",
-     "Winners": "D. FLANAGAN & R. FLANAGAN"
-    },
-    {
-     "year": "2000",
-     "Winners": "G. GOUGH & W.D. SIMM"
-    },
-    {
-     "year": "2001",
-     "Winners": "M. YEARN & S. NIXON"
-    },
-    {
-     "year": "2002",
-     "Winners": "G. JUSTER & A. MORGADO"
-    },
-    {
-     "year": "2003",
-     "Winners": "D. LEATT & C. BARKER"
-    },
-    {
-     "year": "2004",
-     "Winners": "D. BOWMAN & N. BOWMAN"
-    },
-    {
-     "year": "2005",
-     "Winners": "B. BATEMAN & G. HARRIES"
-    },
-    {
-     "year": "2006",
-     "Winners": "A. HODSON & L. HODSON"
-    },
-    {
-     "year": "2007",
-     "Winners": "I. NEWLAND & S. COLLINGWOOD"
-    },
-    {
-     "year": "2009",
-     "Winners": "D. ANTILL & R. WILLIAMS"
-    },
-    {
-     "year": "2010",
-     "Winners": "G. SEVERN & L. SEVERN"
-    },
-    {
-     "year": "2011",
-     "Winners": "W. HARNETT & A. RIJPKEMA"
-    },
-    {
-     "year": "2012",
-     "Winners": "A. HETHERINGTON & G. SOLOMONS"
-    },
-    {
-     "year": "2013",
-     "Winners": "V. ROODE & W. WINTERBURN"
-    },
-    {
-     "year": "2014",
-     "Winners": "C. BISSETT & M. BISSETT"
-    },
-    {
-     "year": "2015",
-     "Winners": "B. MATTHEWS & J. MATTHEWS"
-    },
-    {
-     "year": "2016",
-     "Winners": "D. WESSELS & G. FOX"
-    },
-    {
-     "year": "2017",
-     "Winners": "R. SMITH & R. SMITH"
-    },
-    {
-     "year": "2019",
-     "Winners": "D. LEOPOLD & S. COSTELLO"
-    },
-    {
-     "year": "2020",
-     "Winners": "S. WALKER & M. SHROPSHALL"
-    },
-    {
-     "year": "2022",
-     "Winners": "S. FLEMING & S. FLEMING"
-    },
-    {
-     "year": "2023",
-     "Winners": "J. NEIL & K. NEIL"
-    },
-    {
-     "year": "2024",
-     "Winners": "S. CHAUDHRY & Y. CHAUDHRY"
-    }
-   ]
-  },
-  {
-   "trophy": "AUTUMN FESTIVAL DUBAI",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2011",
-     "Winners": "C. BALL, J. BRENNAN, R. STEAD, M. ABBOTT"
-    },
-    {
-     "year": "2012",
-     "Winners": "D. LEATT, C. BARKER, M. YOUNG, H. YOUNG"
-    },
-    {
-     "year": "2013",
-     "Winners": "J. BRODIE, F. BORGES, B. NOBLE, B. NOBLE"
-    },
-    {
-     "year": "2014",
-     "Winners": "D. TEBBS, J. TEBBS, I. DERBYSHIRE, P. DERBYSHIRE"
-    },
-    {
-     "year": "2015",
-     "Winners": "J. BRODIE, F. BORGES, P. WATERWORTH, C. WATERWORTH"
-    },
-    {
-     "year": "2016",
-     "Winners": "J. BRODIE, G. CHADWICK, K. BRYAN, M. TROTT"
-    },
-    {
-     "year": "2017",
-     "Winners": "R. HETHERINGTON, A. HETHERINGTON, B. NEWSHAM, B. BECK"
-    },
-    {
-     "year": "2019",
-     "Winners": "S. FLEMING, S. FLEMING, F. DA SILVA, P. KNIGHT"
-    },
-    {
-     "year": "2020",
-     "Winners": "N. LOURO, O. KARASICK, J. ESTEVAN, F. FOLHA"
-    },
-    {
-     "year": "2022",
-     "Winners": "S. FLEMING, S. FLEMING, R. SMITH, R. SMITH"
-    },
-    {
-     "year": "2023",
-     "Winners": "B. McKEON, P. McKEON, N. McKEON, C. McEVOY"
-    },
-    {
-     "year": "2024",
-     "Winners": "T. DALLING, J. DALLING, M. BERRY, M. BERRY"
-    },
-    {
-     "year": "2025",
-     "Winners": "K. ELLIS, R. ELLIS, J. NEIL, K. BEIL"
-    }
-   ]
-  },
-  {
-   "trophy": "AUTUMN FESTIVAL TEXAS SCRAMBLE",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "1995",
-     "Winners": "D. HOLLEN, L. HOWARD, A. ROBERTS, P. TERRY"
-    },
-    {
-     "year": "1996",
-     "Winners": "A. ROBERTS, C. HOLLEN, J. McGEE, D. HOLLEN"
-    },
-    {
-     "year": "1997",
-     "Winners": "G. HARRIES, J. HARRIES, R. HARRIES, A. HODSON"
-    },
-    {
-     "year": "1998",
-     "Winners": "R. HARRIES, G. HARRIES, J. HARRIES, J.W. HARRIES"
-    },
-    {
-     "year": "1999",
-     "Winners": "T. NEVISON, J. NEVISON, C. NEVISON, B. SIMM"
-    },
-    {
-     "year": "2000",
-     "Winners": "W.D. SIMM, T. NEVISON, C. NEVISON, J. NEVISON"
-    },
-    {
-     "year": "2001",
-     "Winners": "I. YEARN, M. YEARN, L. YEARN, S. NIXON"
-    },
-    {
-     "year": "2002",
-     "Winners": "T. JENNINGS, T. ELLIOTT, G. BEATTIE, J. ATTWOOD"
-    },
-    {
-     "year": "2003",
-     "Winners": "S. JUSTER, G. GREENWOOD, C. BISHOP, D. BAYLEY"
-    },
-    {
-     "year": "2004",
-     "Winners": "P. BETTIS, P. BRENNAN, T. JENNINGS, D. HARVEY"
-    },
-    {
-     "year": "2005",
-     "Winners": "F. BORGES, T. BORGES, R. GLORIA, J. MARCELA"
-    },
-    {
-     "year": "2006",
-     "Winners": "D. WALLING, M. WALLING, P. LOCKE, P. LOCKE"
-    },
-    {
-     "year": "2007",
-     "Winners": "D. LEATT, C. BARKER, D. BULL, L. BULL"
-    },
-    {
-     "year": "2008",
-     "Winners": "S. DAWSON, M. DAWSON, D. LEATT, C. BARKER"
-    },
-    {
-     "year": "2009",
-     "Winners": "A. PICKARD, T. PICKARD, D. SPRAGG, T. SPRAGG"
-    },
-    {
-     "year": "2010",
-     "Winners": "S. JUSTER, C. JUSTER, G. COLES, P. BRENNAN"
-    },
-    {
-     "year": "2011",
-     "Winners": "D. FROST, D. MEER, D. MEER JNR, G. BRENNAN"
-    },
-    {
-     "year": "2012",
-     "Winners": "C. BISSETT, J. BISSETT, M. BISSETT, L. YEARN"
-    },
-    {
-     "year": "2013",
-     "Winners": "M. BISSETT, G. CALLWITT, J. MYNOTT, J. DUHIG"
-    },
-    {
-     "year": "2014",
-     "Winners": "C. BISSETT, M. BISSETT, F. YEARN, G. CALLCOTT"
-    },
-    {
-     "year": "2015",
-     "Winners": "G. HARRIES, S. FLEMING, S. FLEMING, L. FLEMING"
-    },
-    {
-     "year": "2016",
-     "Winners": "M. ABBOTT, S. ROBINSON, R. GRIFFIN, J. GRIFFIN"
-    },
-    {
-     "year": "2017",
-     "Winners": "B. HART, G. MACKIE, R. MACKIE, F. MACKIE"
-    },
-    {
-     "year": "2019",
-     "Winners": "D. ROBINSON, B. EDWARDS, S. TICKNER, B. HOOK"
-    },
-    {
-     "year": "2020",
-     "Winners": "S. ROBINSON, R. GARDINER, S. FLEMING, S. FLEMING"
-    },
-    {
-     "year": "2022",
-     "Winners": "P. TOBIN, S. TOBIN, G. TERRY, J. TERRY"
-    },
-    {
-     "year": "2025",
-     "Winners": "S. TOBIN, P. TOBIN, J. TERRY, G. TERRY"
-    }
-   ]
-  },
-  {
-   "trophy": "BRIAN NEWSHAM 70'S TROPHY",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2012",
-     "Winners": "F. KOWATSCHITSCH"
-    },
-    {
-     "year": "2013",
-     "Winners": "M. HUSSEY"
-    },
-    {
-     "year": "2014",
-     "Winners": "I. DERBYSHIRE"
-    },
-    {
-     "year": "2015",
-     "Winners": "P. WRIGHT"
-    },
-    {
-     "year": "2016",
-     "Winners": "A. PICKARD"
-    },
-    {
-     "year": "2017",
-     "Winners": "L. BULL"
-    },
-    {
-     "year": "2018",
-     "Winners": "P. ANTHONY"
-    },
-    {
-     "year": "2019",
-     "Winners": "L. HAYCOCK"
-    },
-    {
-     "year": "2020",
-     "Winners": "M. BERRY"
-    },
-    {
-     "year": "2021",
-     "Winners": "L. MORRIS"
-    },
-    {
-     "year": "2022",
-     "Winners": "L. MORRIS"
-    },
-    {
-     "year": "2023",
-     "Winners": "L. MORRIS"
-    },
-    {
-     "year": "2024",
-     "Winners": "J. DALLING"
-    }
-   ]
-  },
-  {
-   "trophy": "CLUB CAPTAINS",
-   "columns": [
-    "Name"
-   ],
-   "entries": [
-    {
-     "year": "1994/5",
-     "Name": "D. SPARLING"
-    },
-    {
-     "year": "1995/6",
-     "Name": "A. D. SEABOURNE"
-    },
-    {
-     "year": "1996/7",
-     "Name": "J. J. STOCK"
-    },
-    {
-     "year": "1997/9",
-     "Name": "A. J. HODSON"
-    },
-    {
-     "year": "1999/2000",
-     "Name": "G. M. HARRIES"
-    },
-    {
-     "year": "2000/01",
-     "Name": "D. B. HOLLEN"
-    },
-    {
-     "year": "2001",
-     "Name": "A. J. NEVISON"
-    },
-    {
-     "year": "2002",
-     "Name": "A. J. NEVISON"
-    },
-    {
-     "year": "2003",
-     "Name": "J. J. REID"
-    },
-    {
-     "year": "2004",
-     "Name": "R. GRIFFIN"
-    },
-    {
-     "year": "2005",
-     "Name": "R. GRIFFIN-R. STEAD"
-    },
-    {
-     "year": "2006",
-     "Name": "R. STEAD"
-    },
-    {
-     "year": "2007",
-     "Name": "I. NEWLAND"
-    },
-    {
-     "year": "2008",
-     "Name": "S. COLLINGWOOD"
-    },
-    {
-     "year": "2009",
-     "Name": "T. JENNINGS"
-    },
-    {
-     "year": "2010",
-     "Name": "J. BRENNAN"
-    },
-    {
-     "year": "2011",
-     "Name": "G. HARRIES"
-    },
-    {
-     "year": "2012",
-     "Name": "H. MCEVOY"
-    },
-    {
-     "year": "2013",
-     "Name": "P. LANARIO"
-    },
-    {
-     "year": "2014",
-     "Name": "R. HART"
-    },
-    {
-     "year": "2015",
-     "Name": "D. WALLING"
-    },
-    {
-     "year": "2016",
-     "Name": "R. SMITH"
-    },
-    {
-     "year": "2017",
-     "Name": "M. ABBOTT"
-    },
-    {
-     "year": "2018",
-     "Name": "F. FINAN"
-    },
-    {
-     "year": "2019",
-     "Name": "P. MCDONAGH"
-    },
-    {
-     "year": "2020",
-     "Name": "B. NEWSHAM"
-    },
-    {
-     "year": "2021",
-     "Name": "MARY BERRY"
-    },
-    {
-     "year": "2022",
-     "Name": "P. NOONE"
-    },
-    {
-     "year": "2023",
-     "Name": "D. LEOPOLD"
-    },
-    {
-     "year": "2024",
-     "Name": "I. GALLOWAY"
-    },
-    {
-     "year": "2025",
-     "Name": "CAROL NEWLAND"
-    },
-    {
-     "year": "2026",
-     "Name": "SAMANTHA TOBIN"
-    }
-   ]
-  },
-  {
-   "trophy": "GOLFE SANTO ANTONIO CUP",
-   "columns": [
-    "Men",
-    "Ladies"
-   ],
-   "entries": [
-    {
-     "year": "1988",
-     "Men": "A. BARTON",
-     "Ladies": "P. HAYCOCK"
-    },
-    {
-     "year": "1989",
-     "Men": "A. BARTON",
-     "Ladies": "P. HAYCOCK"
-    },
-    {
-     "year": "1990",
-     "Men": "J. MULDER",
-     "Ladies": "A. HARVEY"
-    },
-    {
-     "year": "1991",
-     "Men": "R. MCDONAGH",
-     "Ladies": "P. HAYCOCK"
-    },
-    {
-     "year": "1992",
-     "Men": "I. NEWLAND",
-     "Ladies": "J. LAWS"
-    },
-    {
-     "year": "1993",
-     "Men": "D. HOLLEN",
-     "Ladies": "J. LAWS"
-    },
-    {
-     "year": "1994",
-     "Men": "R. HANCOX",
-     "Ladies": "B. FRECHTER"
-    },
-    {
-     "year": "1995",
-     "Men": "W. MCKINNEY",
-     "Ladies": "J. LAWS"
-    },
-    {
-     "year": "1996",
-     "Men": "M. DALTON",
-     "Ladies": "A. SOONIUS"
-    },
-    {
-     "year": "1997",
-     "Men": "C. BISSETT",
-     "Ladies": "L. HODSON"
-    },
-    {
-     "year": "1998",
-     "Men": "D. KEEBLE",
-     "Ladies": "R. BULLOCK"
-    },
-    {
-     "year": "1999",
-     "Men": "M. COLLIER",
-     "Ladies": "L. WHITTAKER"
-    },
-    {
-     "year": "2000",
-     "Men": "T. NEVISON",
-     "Ladies": "L. WHITTAKER"
-    },
-    {
-     "year": "2001",
-     "Men": "M. STOCK",
-     "Ladies": "C. WRIGHT"
-    },
-    {
-     "year": "2002",
-     "Men": "M. STOCK",
-     "Ladies": "L. THUNHURST"
-    },
-    {
-     "year": "2003",
-     "Men": "A. FELL",
-     "Ladies": "C. NEVISON"
-    },
-    {
-     "year": "2004",
-     "Men": "N. DRIVER",
-     "Ladies": "L. THUNHURST"
-    },
-    {
-     "year": "2005",
-     "Men": "C. BISSETT",
-     "Ladies": "C. BISHOP"
-    },
-    {
-     "year": "2006",
-     "Men": "G. JUSTER",
-     "Ladies": "G. BREDO"
-    },
-    {
-     "year": "2007",
-     "Men": "J. BISSETT",
-     "Ladies": "W. COLES"
-    },
-    {
-     "year": "2008",
-     "Ladies": "L. WHITTAKER"
-    },
-    {
-     "year": "2009",
-     "Men": "F. BORGES",
-     "Ladies": "S. FLEMMING"
-    },
-    {
-     "year": "2010",
-     "Men": "J. BISSETT",
-     "Ladies": "K. GOGGIN"
-    },
-    {
-     "year": "2011",
-     "Men": "P. GROVES",
-     "Ladies": "K. KENT"
-    },
-    {
-     "year": "2012",
-     "Men": "R. GRIFFIN",
-     "Ladies": "E. RICHARDS"
-    },
-    {
-     "year": "2013",
-     "Men": "J. DUHIG",
-     "Ladies": "G. BREDO"
-    },
-    {
-     "year": "2014",
-     "Men": "B. MURPHY",
-     "Ladies": "C. NEWLAND"
-    },
-    {
-     "year": "2015",
-     "Men": "I. NEWLAND",
-     "Ladies": "C. NEWLAND"
-    },
-    {
-     "year": "2016",
-     "Men": "J. REID",
-     "Ladies": "A. DE JONGH"
-    },
-    {
-     "year": "2017",
-     "Men": "B. VICENTE",
-     "Ladies": "W. HARNETT"
-    },
-    {
-     "year": "2018",
-     "Men": "M. ABBOTT",
-     "Ladies": "S. FLEMING"
-    },
-    {
-     "year": "2019",
-     "Men": "T. BORGES",
-     "Ladies": "S. FLEMING"
-    },
-    {
-     "year": "2020",
-     "Men": "M. ABBOTT",
-     "Ladies": "D. ARUNDEL"
-    },
-    {
-     "year": "2022",
-     "Men": "I. GALLOWAY",
-     "Ladies": "J. GALLOWAY"
-    },
-    {
-     "year": "2023",
-     "Men": "M. BISSETT",
-     "Ladies": "C. NEWLAND"
-    },
-    {
-     "year": "2024",
-     "Men": "M. BISSET",
-     "Ladies": "A. DE JONGH"
-    },
-    {
-     "year": "2025",
-     "Men": "J. BROWN",
-     "Ladies": "S. FLEMING"
-    }
-   ]
-  },
-  {
-   "trophy": "LAGOS ORPHANS FUND TEXAS SCRAMBLE",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "1999",
-     "Winners": "G. HARRIES, J. HARRIES, R. HARRIES, W. SANDERS"
-    },
-    {
-     "year": "2000",
-     "Winners": "R. GLORIA, H. VICENTE, A. LUCAS, G. CHADWICK"
-    },
-    {
-     "year": "2001",
-     "Winners": "E. STOCK, B. FRECHTER, R. SMITH, R. LARKIN"
-    },
-    {
-     "year": "2002",
-     "Winners": "R. COE, T. TAYLOR, J. TAYLOR, J. TAYLOR"
-    },
-    {
-     "year": "2003",
-     "Winners": "A. DEATON, J. CLARK, M. GARLICK, M. GARLICK"
-    },
-    {
-     "year": "2004",
-     "Winners": "T. NEVISON, J. NEVISON, C. NEVISON, R. FARBROTHER"
-    },
-    {
-     "year": "2005",
-     "Winners": "S. JUSTER, C. BISHOP, R. STEAD, H. BLYTH"
-    },
-    {
-     "year": "2006",
-     "Winners": "J. MARCELA, F. BORGES, T. BORGES, R. GLORIA"
-    },
-    {
-     "year": "2007",
-     "Winners": "R. HART, M. TROTT, R. GRIFFIN, J. GRIFFIN"
-    },
-    {
-     "year": "2008",
-     "Winners": "R. GRIFFIN, J. GRIFFIN, B. HART, P. MCDONAGH"
-    },
-    {
-     "year": "2009",
-     "Winners": "M. ABBOTT, D. WESSELS, D. BAKER, K. MARSDEN"
-    },
-    {
-     "year": "2010",
-     "Winners": "R. STEAD, H. BLYTH, R. GRIFFIN, J. GRIFFIN"
-    },
-    {
-     "year": "2011",
-     "Winners": "G. HARRIES, K. SIBLEY, R. ALLAN, T. DEVLIN"
-    }
-   ]
-  },
-  {
-   "trophy": "NEWLAND TROPHY",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "1992",
-     "Winners": "K. REDFERN & M. BARTON"
-    },
-    {
-     "year": "1993",
-     "Winners": "B. LEWIS & G. CHAMBERS"
-    },
-    {
-     "year": "1994",
-     "Winners": "J. CHRISTOPHERS & B. CHRISTOPHERS"
-    },
-    {
-     "year": "1995",
-     "Winners": "D. HOLLEN & N. HOLLEN"
-    },
-    {
-     "year": "1996",
-     "Winners": "A. HODSON & L. HODSON"
-    },
-    {
-     "year": "1997",
-     "Winners": "A. THOMAS & O. THOMAS"
-    },
-    {
-     "year": "1998",
-     "Winners": "P. HILDYARD & A. HILDYARD"
-    },
-    {
-     "year": "1999",
-     "Winners": "W. SIM & M. HURST"
-    },
-    {
-     "year": "2000",
-     "Winners": "C. HAMPTON & L. BRISTOW"
-    },
-    {
-     "year": "2001",
-     "Winners": "A. HODSON & L. HODSON"
-    },
-    {
-     "year": "2002",
-     "Winners": "D. ANTILL & L. JONES"
-    },
-    {
-     "year": "2003",
-     "Winners": "J. SEYMOUR & J. SEYMOUR"
-    },
-    {
-     "year": "2004",
-     "Winners": "R. MEERTENS & P. HEYGEN"
-    },
-    {
-     "year": "2005",
-     "Winners": "R. HAWCZAK & B. HART"
-    },
-    {
-     "year": "2006",
-     "Winners": "B. HART & A. FELL"
-    },
-    {
-     "year": "2007",
-     "Winners": "H. ASTON & N. ASTON"
-    },
-    {
-     "year": "2012",
-     "Winners": "B. HART & R. HAWCZAK"
-    },
-    {
-     "year": "2013",
-     "Winners": "D. BULL & L. BULL"
-    },
-    {
-     "year": "2014",
-     "Winners": "T. JENNINGS & P. RUSSELL"
-    },
-    {
-     "year": "2015",
-     "Winners": "R. STEAD & H. BLYTH"
-    },
-    {
-     "year": "2016",
-     "Winners": "M. ABBOTT & A. DE JONGH"
-    },
-    {
-     "year": "2017",
-     "Winners": "G. ANDREW & A. STEPHENSON"
-    },
-    {
-     "year": "2018",
-     "Winners": "S. ROBINSON & B. ROBINSON"
-    },
-    {
-     "year": "2019",
-     "Winners": "D. WESSELS & R. CHERUBINI"
-    },
-    {
-     "year": "2020",
-     "Winners": "J. BRENNAN & D. DEVLIN"
-    },
-    {
-     "year": "2021",
-     "Winners": "B. NEWSHAM & B. BECK"
-    },
-    {
-     "year": "2022",
-     "Winners": "D. LEOPOLD & A. DE JONGH"
-    },
-    {
-     "year": "2023",
-     "Winners": "F. BORGES & C. MARCELA"
-    },
-    {
-     "year": "2024",
-     "Winners": "I. NEWLAND & C. NEWLAND"
-    },
-    {
-     "year": "2025",
-     "Winners": "T. NOONE & P. NOONE"
-    }
-   ]
-  },
-  {
-   "trophy": "PAIRS KNOCKOUT",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2014",
-     "Winners": "G. HARRIES & N. PARKER"
-    },
-    {
-     "year": "2015",
-     "Winners": "P. RUSSEL & T. JENNINGS"
-    },
-    {
-     "year": "2016",
-     "Winners": "B. MATTHEWS & B. MURPHY"
-    },
-    {
-     "year": "2017",
-     "Winners": "A. STEPHENSON & G. ANDREW"
-    },
-    {
-     "year": "2018",
-     "Winners": "F. BORGES & R. GLORIA"
-    },
-    {
-     "year": "2019",
-     "Winners": "D. WESSELS & R. CHERUBINI"
-    },
-    {
-     "year": "2021",
-     "Winners": "I. GALLOWAY & J. GALLOWAY"
-    },
-    {
-     "year": "2022",
-     "Winners": "T. MORRIS & L. MORRIS"
-    },
-    {
-     "year": "2023",
-     "Winners": "M. ABBOTT & D. MEERS"
-    },
-    {
-     "year": "2024",
-     "Winners": "P. MCDONAGH & P. TOBIN"
-    }
-   ]
-  },
-  {
-   "trophy": "PARQUE DA FLORESTA CHALLENGE CUP",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "1988",
-     "Winners": "R. HARDING & T. LINDSAY"
-    },
-    {
-     "year": "1989",
-     "Winners": "A. BARTON & M. BARTON"
-    },
-    {
-     "year": "1990",
-     "Winners": "W. HUGHES & N. SAMUELS"
-    },
-    {
-     "year": "1991",
-     "Winners": "A. HODSON & C. FORD"
-    },
-    {
-     "year": "1992",
-     "Winners": "J. STOCK & G. TAYLOR"
-    },
-    {
-     "year": "1993",
-     "Winners": "K. LEWIS & G. CHAMBERS"
-    },
-    {
-     "year": "1994",
-     "Winners": "S. REAY & G. MARSH"
-    },
-    {
-     "year": "1995",
-     "Winners": "K. WHITTAKER & L. WHITTAKER"
-    },
-    {
-     "year": "1996",
-     "Winners": "M. BISSETT & T. BISSETT"
-    },
-    {
-     "year": "1997",
-     "Winners": "T. PIDD & R. HARRIES"
-    },
-    {
-     "year": "1998",
-     "Winners": "R. GRIFFIN & D.B. HOLLEN"
-    },
-    {
-     "year": "1999",
-     "Winners": "R. HARRIES & J. VALERIO"
-    },
-    {
-     "year": "2000",
-     "Winners": "G.M. HARRIES & J.A. HARRIES"
-    },
-    {
-     "year": "2001",
-     "Winners": "D. TEBBS & J. TEBBS"
-    },
-    {
-     "year": "2002",
-     "Winners": "A. JONES & J. PHILLIPS"
-    },
-    {
-     "year": "2003"
-    },
-    {
-     "year": "2004",
-     "Winners": "A. DEATON & J. DRANSFEILD"
-    },
-    {
-     "year": "2005",
-     "Winners": "R. GRIFFIN & C. BALL"
-    },
-    {
-     "year": "2006",
-     "Winners": "D. LONGMORE & E. LONGMORE"
-    },
-    {
-     "year": "2007",
-     "Winners": "G. FOX & R. GRIFFIN"
-    },
-    {
-     "year": "2008",
-     "Winners": "T. DANIEL & S. DANIEL"
-    },
-    {
-     "year": "2009",
-     "Winners": "S. FLEMMING & S. FLEMMING"
-    },
-    {
-     "year": "2010",
-     "Winners": "H. McEVOY & S. McEVOY"
-    },
-    {
-     "year": "2011",
-     "Winners": "T. DAVIES & M. BOOTH"
-    },
-    {
-     "year": "2012",
-     "Winners": "J. WARREN & E. WARREN"
-    },
-    {
-     "year": "2013",
-     "Winners": "N. PARKER & G. HARRIES"
-    },
-    {
-     "year": "2014",
-     "Winners": "D. JONES & E. JONES"
-    },
-    {
-     "year": "2015",
-     "Winners": "M. BISSETT & J. BISSETT"
-    },
-    {
-     "year": "2016",
-     "Winners": "P. RUSSELL & D. WESSELS"
-    },
-    {
-     "year": "2017",
-     "Winners": "C. SUCKLING & B. MCKEON"
-    },
-    {
-     "year": "2018",
-     "Winners": "J. ESTEVAN & F. FOLHA"
-    },
-    {
-     "year": "2019",
-     "Winners": "R. VAN DIJK & C. VAN DIJK"
-    },
-    {
-     "year": "2020",
-     "Winners": "M. BERRY & M. BERRY"
-    },
-    {
-     "year": "2022",
-     "Winners": "M. BISSETT & J. GALLOWAY"
-    },
-    {
-     "year": "2023",
-     "Winners": "J. NEIL & K. NEIL"
-    },
-    {
-     "year": "2025",
-     "Winners": "M. DANIELL & P. ADAMS"
-    }
-   ]
-  },
-  {
-   "trophy": "PEPE GANCEDO TROPHY",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2017",
-     "Winners": "F. BORGES"
-    },
-    {
-     "year": "2018",
-     "Winners": "I. BELL"
-    },
-    {
-     "year": "2019",
-     "Winners": "R. ENTWISTLE"
-    },
-    {
-     "year": "2020",
-     "Winners": "D. DEVLIN"
-    },
-    {
-     "year": "2021",
-     "Winners": "L. ANTHONY"
-    },
-    {
-     "year": "2022",
-     "Winners": "P. NOONE"
-    },
-    {
-     "year": "2023",
-     "Winners": "N. PADGET"
-    },
-    {
-     "year": "2024",
-     "Winners": "D. NOONE"
-    },
-    {
-     "year": "2025",
-     "Winners": "P. COTTERELL"
-    }
-   ]
-  },
-  {
-   "trophy": "RACE TO BUDENS",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2014",
-     "Winners": "J. BRODIE"
-    },
-    {
-     "year": "2015",
-     "Winners": "J. BRODIE"
-    },
-    {
-     "year": "2016",
-     "Winners": "B. HART"
-    },
-    {
-     "year": "2017",
-     "Winners": "J. BRODIE"
-    },
-    {
-     "year": "2018",
-     "Winners": "M. ABBOTT"
-    },
-    {
-     "year": "2019",
-     "Winners": "R. CHERUBINI"
-    },
-    {
-     "year": "2020",
-     "Winners": "R. CHERUBINI"
-    },
-    {
-     "year": "2021",
-     "Winners": "J. GALLOWAY"
-    },
-    {
-     "year": "2022",
-     "Winners": "J. GALLOWAY"
-    },
-    {
-     "year": "2023",
-     "Winners": "J. GALLOWAY"
-    },
-    {
-     "year": "2024",
-     "Winners": "G. DOWIE"
-    },
-    {
-     "year": "2025",
-     "Winners": "J. GALLOWAY"
-    }
-   ]
-  },
-  {
-   "trophy": "RALPH GRIFFIN TROPHY",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2021",
-     "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, R. CHERUBINI"
-    },
-    {
-     "year": "2022",
-     "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, C. WALSH"
-    },
-    {
-     "year": "2023",
-     "Winners": "S. MIRREN, A. DEJONGH, P. GIBSON, B. WISSLER"
-    },
-    {
-     "year": "2024",
-     "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, R. WESSELS"
-    },
-    {
-     "year": "2025",
-     "Winners": "I. GALLOWAY, J. GALLOWAY, D. WESSELS, S. MIRREN"
-    }
-   ]
-  },
-  {
-   "trophy": "RIE WESSELS TROPHY",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2024",
-     "Winners": "M. EDEN & J. DALLING"
-    },
-    {
-     "year": "2025",
-     "Winners": "I. GALLOWAY, J. GALLOWAY"
-    }
-   ]
-  },
-  {
-   "trophy": "SAGITTARIUS SALVER",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "1993",
-     "Winners": "G. CHAMBERS & D. ABBOTT"
-    },
-    {
-     "year": "1994",
-     "Winners": "A. BARTON & B. LEWIS"
-    },
-    {
-     "year": "1995",
-     "Winners": "L. HAYCOCK & R. WOOD"
-    },
-    {
-     "year": "1996",
-     "Winners": "A. DEATON & G. CHAMBERS"
-    },
-    {
-     "year": "1997",
-     "Winners": "D. SPARLING & J. MULDER"
-    },
-    {
-     "year": "1998",
-     "Winners": "R. GRIFFIN & C. NEVISON"
-    },
-    {
-     "year": "1999",
-     "Winners": "R. HOLLAND & A. BARTON"
-    },
-    {
-     "year": "2000",
-     "Winners": "M. ABBOTT & R. GLORIA"
-    },
-    {
-     "year": "2001",
-     "Winners": "W. SIM & R. SIM"
-    },
-    {
-     "year": "2002",
-     "Winners": "R. GRIFFIN & J. GRIFFIN"
-    },
-    {
-     "year": "2003",
-     "Winners": "G. COLES & B. HART"
-    },
-    {
-     "year": "2004",
-     "Winners": "R. SOUTHGATE & T. NEVISON"
-    },
-    {
-     "year": "2005",
-     "Winners": "J. BRODIE & J. REID"
-    },
-    {
-     "year": "2006",
-     "Winners": "J. PHILLIPS & E. PHILLIPS"
-    },
-    {
-     "year": "2007",
-     "Winners": "J. MARCELA & F. BORGES"
-    },
-    {
-     "year": "2008",
-     "Winners": "J. MARCELA & J. BRODIE"
-    },
-    {
-     "year": "2009",
-     "Winners": "P. FISHER & J. BOLLEN"
-    },
-    {
-     "year": "2010",
-     "Winners": "J. MARCELA & W. KHARAS"
-    },
-    {
-     "year": "2011",
-     "Winners": "R. GRIFFIN & C. BALL"
-    },
-    {
-     "year": "2012",
-     "Winners": "J. BRODIE & J. REID"
-    },
-    {
-     "year": "2013",
-     "Winners": "J. BRODIE & F. BORGES"
-    },
-    {
-     "year": "2014",
-     "Winners": "J. BRODIE & F. BORGES"
-    },
-    {
-     "year": "2015",
-     "Winners": "T. BORGES & M. CASTELA"
-    },
-    {
-     "year": "2016",
-     "Winners": "T. BORGES & M. CASTELA"
-    },
-    {
-     "year": "2017",
-     "Winners": "G. ANDREW & A. STEPHENSON"
-    },
-    {
-     "year": "2018",
-     "Winners": "J. REID & R. ENTWISTLE"
-    },
-    {
-     "year": "2019",
-     "Winners": "H. HALLDORSON & M. EDEN"
-    },
-    {
-     "year": "2020",
-     "Winners": "J. BRENNAN & R. STEAD"
-    },
-    {
-     "year": "2021",
-     "Winners": "M. BERRY & M. BERRY"
-    },
-    {
-     "year": "2022",
-     "Winners": "S. MIRREN & P. NOONE"
-    },
-    {
-     "year": "2023",
-     "Winners": "S. MIRREN & P. NOONE"
-    },
-    {
-     "year": "2024",
-     "Winners": "D. WESSELS & P. MCDONAGH"
-    },
-    {
-     "year": "2025",
-     "Winners": "M. EDEN & P. EDEN"
-    }
-   ]
-  },
-  {
-   "trophy": "SINGLES KNOCKOUT",
-   "columns": [
-    "Winners"
-   ],
-   "entries": [
-    {
-     "year": "2015",
-     "Winners": "S. MCEVOY"
-    },
-    {
-     "year": "2016",
-     "Winners": "T. BORGES"
-    },
-    {
-     "year": "2017",
-     "Winners": "G. FOX"
-    },
-    {
-     "year": "2018",
-     "Winners": "B. NEWSHAM"
-    },
-    {
-     "year": "2019",
-     "Winners": "R. GLORIA"
-    },
-    {
-     "year": "2021",
-     "Winners": "R. GLORIA"
-    },
-    {
-     "year": "2022",
-     "Winners": "J. GALLOWAY"
-    },
-    {
-     "year": "2023",
-     "Winners": "J. GALLOWAY"
-    },
-    {
-     "year": "2024",
-     "Winners": "J. GALLOWAY"
-    },
-    {
-     "year": "2025",
-     "Winners": "P. COTTERELL"
-    }
-   ]
-  },
-  {
-   "trophy": "THE OWNERS TROPHY",
-   "columns": [
-    "Men",
-    "Ladies"
-   ],
-   "entries": [
-    {
-     "year": "1987",
-     "Men": "A. BARTON",
-     "Ladies": "M. BARTON"
-    },
-    {
-     "year": "1988",
-     "Men": "A. BARTON",
-     "Ladies": "J. LAWS"
-    },
-    {
-     "year": "1989",
-     "Men": "A. BARTON",
-     "Ladies": "M. BARTON"
-    },
-    {
-     "year": "1990",
-     "Men": "R. GRADY",
-     "Ladies": "P. HAYCOCK"
-    },
-    {
-     "year": "1991",
-     "Men": "A. BARTON",
-     "Ladies": "J. LAWS"
-    },
-    {
-     "year": "1992",
-     "Men": "A. BARTON",
-     "Ladies": "P. HAYCOCK"
-    },
-    {
-     "year": "1993",
-     "Men": "E. COOK",
-     "Ladies": "J. LAWS"
-    },
-    {
-     "year": "1994",
-     "Men": "A. SEABOURNE",
-     "Ladies": "J. LAWS"
-    },
-    {
-     "year": "1995",
-     "Men": "B. BATEMAN",
-     "Ladies": "B. FRECHTER"
-    },
-    {
-     "year": "1996",
-     "Men": "N. STOKES",
-     "Ladies": "N. STOKES"
-    },
-    {
-     "year": "1997",
-     "Men": "C. BISSETT",
-     "Ladies": "R. BULLOCK"
-    },
-    {
-     "year": "1998",
-     "Men": "J. THUNHURST",
-     "Ladies": "R. BULLOCK"
-    },
-    {
-     "year": "1999",
-     "Men": "A. HODSON",
-     "Ladies": "J. ANEMA"
-    },
-    {
-     "year": "2000",
-     "Men": "R. WOODWORTH",
-     "Ladies": "B. FRECHTER"
-    },
-    {
-     "year": "2001",
-     "Men": "J. REID",
-     "Ladies": "B. FRECHTER"
-    },
-    {
-     "year": "2002",
-     "Men": "D. ELCOCK",
-     "Ladies": "J. McGEE"
-    },
-    {
-     "year": "2003",
-     "Men": "F. LACHAPELLE",
-     "Ladies": "L. JONES"
-    },
-    {
-     "year": "2004",
-     "Men": "N. DRIVER",
-     "Ladies": "L. THUNHURST"
-    },
-    {
-     "year": "2005",
-     "Men": "C. BISSETT",
-     "Ladies": "A. MUNRO"
-    },
-    {
-     "year": "2006",
-     "Men": "DR. M. CARTER",
-     "Ladies": "T. PICKARD"
-    },
-    {
-     "year": "2007",
-     "Men": "K. BRYAN",
-     "Ladies": "P. DERBYSHIRE"
-    },
-    {
-     "year": "2008",
-     "Men": "J. PHILLIPS"
-    },
-    {
-     "year": "2009",
-     "Men": "S. DAWSON",
-     "Ladies": "J. ELLIOTT"
-    },
-    {
-     "year": "2010",
-     "Men": "R. SMITH",
-     "Ladies": "M. DAWSON"
-    },
-    {
-     "year": "2011",
-     "Men": "M. RILEY",
-     "Ladies": "R. SMITH"
-    },
-    {
-     "year": "2012",
-     "Men": "S. DAWSON",
-     "Ladies": "E. RICHARDS"
-    },
-    {
-     "year": "2013",
-     "Men": "T. JENNINGS",
-     "Ladies": "K. HUGHES"
-    },
-    {
-     "year": "2014",
-     "Men": "B. MURPHY",
-     "Ladies": "T. PICKARD"
-    },
-    {
-     "year": "2015",
-     "Men": "R. STEAD",
-     "Ladies": "S. McEVOY"
-    },
-    {
-     "year": "2016",
-     "Men": "J. REID",
-     "Ladies": "A. DE JONGH"
-    },
-    {
-     "year": "2017",
-     "Men": "R. HETHERINGTON",
-     "Ladies": "M. DAWSON"
-    },
-    {
-     "year": "2018",
-     "Men": "S. DAWSON",
-     "Ladies": "L. SMITH"
-    },
-    {
-     "year": "2019",
-     "Men": "S. STOCK",
-     "Ladies": "R. SMITH"
-    },
-    {
-     "year": "2020",
-     "Men": "M. YOUNG",
-     "Ladies": "H. YOUNG"
-    },
-    {
-     "year": "2022",
-     "Men": "J. BOLLEN",
-     "Ladies": "L. SMITH"
-    },
-    {
-     "year": "2023",
-     "Men": "R. DINSMORE",
-     "Ladies": "D. BARNES"
-    },
-    {
-     "year": "2024",
-     "Men": "J. WHITTINGTON",
-     "Ladies": "B. HALL"
-    },
-    {
-     "year": "2025",
-     "Men": "P. NOONE",
-     "Ladies": "J. WILSON"
-    }
-   ]
-  }
- ]
+  ]
 }
