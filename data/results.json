@@ -1,6 +1,116 @@
 {
  "competitions": [
   {
+   "date": "2026-12-13",
+   "name": "STROKE INDEX DUBAI",
+   "sections": [
+    {
+     "title": null,
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "R SMITH",
+        "J WILSON",
+        "B NEWSHAM",
+        "B BECK"
+       ],
+       "score": "110 PTS",
+       "countback": true
+      }
+     ]
+    }
+   ],
+   "twos": "R ENTWISTLE, R SMITH, D CLUTTERBUCK X2",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
+   "date": "2026-12-09",
+   "name": "SAGITTARIUS SALVER, PAIRS AGGREGATE",
+   "sections": [
+    {
+     "title": "MEMBERS",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "M ABBOTT",
+        "T BORGES"
+       ],
+       "score": "76 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "P NOONE",
+        "S MIRREN"
+       ],
+       "score": "70 PTS"
+      },
+      {
+       "pos": 3,
+       "names": [
+        "P COTTERELL",
+        "D CLUTTERBUCK"
+       ],
+       "score": "68 PTS"
+      },
+      {
+       "pos": 4,
+       "names": [
+        "S THOMAS",
+        "M THOMAS"
+       ],
+       "score": "67 PTS",
+       "countback": true
+      },
+      {
+       "pos": 5,
+       "names": [
+        "M HALL",
+        "B HALL"
+       ],
+       "score": "67 PTS",
+       "countback": true
+      }
+     ]
+    },
+    {
+     "title": "VISITORS",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "M CHINERY",
+        "M BISSETT"
+       ],
+       "score": "71 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "C WRIGHTON",
+        "S HAMER"
+       ],
+       "score": "64 PTS"
+      },
+      {
+       "pos": 3,
+       "names": [
+        "P LEJE",
+        "A GORENTAN"
+       ],
+       "score": "61 PTS"
+      }
+     ]
+    }
+   ],
+   "twos": "R WILSON, J CEES, A DE JONGH, T DALLING",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-06",
    "name": "XMAS HAMPER SINGLES",
    "sections": [
