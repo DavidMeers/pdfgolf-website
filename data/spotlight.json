@@ -1,6 +1,6 @@
 {
  "_how_to_use": "Homepage-only news banner, shown above the hero. Set active to false to take it down. href is a site path.",
- "active": true,
+ "active": false,
  "icon": "🏆",
  "label": "News just in",
  "headline": "Xmas Hamper Singles: the results are in",

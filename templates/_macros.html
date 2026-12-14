@@ -28,6 +28,7 @@
   {% endfor %}
   {% if c.twos %}<p class="board-twos"><span>2s</span> {{ c.twos }}</p>{% endif %}
   {% for n in (c.notes or []) %}<p class="board-note">{{ n | capitalize }}</p>{% endfor %}
+  {% if c.more %}<a class="board-more" href="{{ root }}{{ c.more.href }}">{{ c.more.text }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
   {% endif %}
 </article>
 {% endmacro %}

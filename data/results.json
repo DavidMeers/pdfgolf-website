@@ -1,6 +1,70 @@
 {
  "competitions": [
   {
+   "date": "2026-12-06",
+   "name": "XMAS HAMPER SINGLES",
+   "sections": [
+    {
+     "title": "MEMBERS",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "I GALLOWAY"
+       ],
+       "score": "39 PTS",
+       "countback": true
+      },
+      {
+       "pos": 2,
+       "names": [
+        "R SMITH"
+       ],
+       "score": "39 PTS",
+       "countback": true
+      },
+      {
+       "pos": 3,
+       "names": [
+        "S MIRREN"
+       ],
+       "score": "39 PTS",
+       "countback": true
+      }
+     ]
+    },
+    {
+     "title": "VISITORS",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "A CRAMOND"
+       ],
+       "score": "36 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "C BISSETT"
+       ],
+       "score": "35 PTS"
+      },
+      {
+       "pos": 3,
+       "names": [
+        "C WRIGHTON"
+       ],
+       "score": "34 PTS"
+      }
+     ]
+    }
+   ],
+   "twos": "M ABBOTT, C BISSETT, M CHINERY, J FRERIKS, P FURR, J GALLOWAY, B HALL, P MCDONAGH X2, P MELDRUM, B PAINE, S THOMAS, S TOBIN, C WRIGHTON",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-02",
    "name": "MONTHLY MEDAL",
    "sections": [

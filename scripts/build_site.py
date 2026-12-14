@@ -2,6 +2,7 @@
 """Build the static site into public/ from templates/, data/ and static/."""
 import datetime as dt
 import collections
+import glob
 import json
 from urllib.parse import quote
 import os
@@ -56,6 +57,10 @@ def prepare_results():
         c["display_name"] = c["name"]
         c["date_long"] = date_long(d)
         c["month"] = d.strftime("%B %Y")
+        # Competitions with a page of their own (e.g. /xmas-hamper-2026/) link to it from their results board
+        for page_json in glob.glob(os.path.join(ROOT, "data", "xmas-hamper-[0-9][0-9][0-9][0-9].json")):
+            if json.load(open(page_json, encoding="utf-8")).get("date") == c["date"]:
+                c["more"] = {"href": os.path.basename(page_json)[:-5] + "/", "text": "Full leaderboard, scorecards and photos"}
         for s in c["sections"]:
             s["title_display"] = nice_title(s["title"])
         names = [n for s in c["sections"] for p in s["placings"] for n in p["names"]]
