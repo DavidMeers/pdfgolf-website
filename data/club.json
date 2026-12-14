@@ -1,7 +1,7 @@
 {
  "race_to_budens": {
   "season": 2026,
-  "as_of": "end of October 2026",
+  "as_of": "end of November 2026",
   "rows": [
    {
     "pos": 1,
@@ -15,144 +15,144 @@
    },
    {
     "pos": 3,
+    "name": "Paul Cotterell",
+    "value": 7
+   },
+   {
+    "pos": 4,
     "name": "Russ Wilson",
     "value": 16
    },
    {
-    "pos": 4,
-    "name": "Paul Cotterell",
-    "value": 18
+    "pos": 5,
+    "name": "Duane Wessels",
+    "value": 24
    },
    {
-    "pos": 5,
+    "pos": 6,
     "name": "Gary Dowie",
     "value": 30
    },
    {
-    "pos": 6,
-    "name": "Duane Wessels",
-    "value": 39
-   },
-   {
     "pos": 7,
     "name": "Steven Walker",
-    "value": 56
+    "value": 38
    },
    {
     "pos": 8,
     "name": "Ian Galloway",
-    "value": 57
+    "value": 47
    },
    {
     "pos": 9,
-    "name": "Ann De Jongh",
-    "value": 101
+    "name": "Scott Mirren",
+    "value": 66
    },
    {
     "pos": 10,
-    "name": "Jean Wilson",
-    "value": 105
+    "name": "Ann De Jongh",
+    "value": 72
    },
    {
     "pos": 11,
-    "name": "Scott Mirren",
-    "value": 106
+    "name": "Michael Abbott",
+    "value": 76
    },
    {
     "pos": 12,
+    "name": "Jean Wilson",
+    "value": 92
+   },
+   {
+    "pos": 13,
     "name": "Graham Harries",
     "value": 107
    },
    {
-    "pos": 13,
-    "name": "Michael Abbott",
+    "pos": 14,
+    "name": "Mary Berry",
     "value": 122
    },
    {
-    "pos": 14,
+    "pos": 15,
+    "name": "Peter Noone",
+    "value": 126
+   },
+   {
+    "pos": 16,
     "name": "Dave Clutterbuck",
     "value": 139
    },
    {
-    "pos": 15,
+    "pos": 17,
     "name": "Christopher Suckling",
     "value": 153
    },
    {
-    "pos": 16,
-    "name": "Mary Berry",
-    "value": 155
-   },
-   {
-    "pos": 17,
-    "name": "Peter Noone",
-    "value": 160
-   },
-   {
     "pos": 18,
+    "name": "Duncan Leopold",
+    "value": 159
+   },
+   {
+    "pos": 19,
     "name": "Richard Entwistle",
     "value": 173
    },
    {
-    "pos": 19,
-    "name": "Rebecca Smith",
-    "value": 182
-   },
-   {
     "pos": 20,
-    "name": "Duncan Leopold",
-    "value": 183
+    "name": "Sam Tobin",
+    "value": 176
    }
   ]
  },
  "top_of_the_twos": {
   "season": 2026,
-  "as_of": "end of October 2026",
+  "as_of": "end of November 2026",
   "rows": [
    {
     "pos": 1,
+    "name": "Ann De Jongh",
+    "value": 329
+   },
+   {
+    "pos": 2,
+    "name": "Mike Hall",
+    "value": 316
+   },
+   {
+    "pos": 3,
     "name": "Ian Galloway",
     "value": 299
    },
    {
-    "pos": 2,
+    "pos": 4,
+    "name": "Duane Wessels",
+    "value": 287
+   },
+   {
+    "pos": 5,
     "name": "Michael Abbott",
     "value": 269
    },
    {
-    "pos": 3,
-    "name": "Duane Wessels",
-    "value": 261
-   },
-   {
-    "pos": 4,
+    "pos": 6,
     "name": "Steven Walker",
     "value": 251
    },
    {
-    "pos": 5,
-    "name": "Ann De Jongh",
-    "value": 242
-   },
-   {
-    "pos": 6,
-    "name": "Mike Hall",
-    "value": 242
-   },
-   {
     "pos": 7,
     "name": "Scott Mirren",
-    "value": 203
+    "value": 225
    },
    {
     "pos": 8,
-    "name": "Mary Berry",
-    "value": 199
+    "name": "Janice Galloway",
+    "value": 203
    },
    {
     "pos": 9,
-    "name": "Janice Galloway",
-    "value": 191
+    "name": "Mary Berry",
+    "value": 199
    },
    {
     "pos": 10,
@@ -166,48 +166,48 @@
    },
    {
     "pos": 12,
+    "name": "Paul Cotterell",
+    "value": 163
+   },
+   {
+    "pos": 13,
     "name": "Giles Fox",
     "value": 147
    },
    {
-    "pos": 13,
-    "name": "Paul Cotterell",
-    "value": 139
+    "pos": 14,
+    "name": "Brendan Murphy",
+    "value": 141
    },
    {
-    "pos": 14,
+    "pos": 15,
     "name": "Christopher Suckling",
     "value": 135
    },
    {
-    "pos": 15,
+    "pos": 16,
+    "name": "Richard Entwistle",
+    "value": 134
+   },
+   {
+    "pos": 17,
     "name": "Rebecca Smith",
     "value": 128
    },
    {
-    "pos": 16,
+    "pos": 18,
+    "name": "Thelma Pickard",
+    "value": 120
+   },
+   {
+    "pos": 19,
     "name": "Russ Wilson",
     "value": 119
    },
    {
-    "pos": 17,
-    "name": "Brendan Murphy",
-    "value": 115
-   },
-   {
-    "pos": 18,
-    "name": "Lorraine O'Connell",
-    "value": 102
-   },
-   {
-    "pos": 19,
-    "name": "Richard Entwistle",
-    "value": 99
-   },
-   {
     "pos": 20,
     "name": "Dave Clutterbuck",
-    "value": 94
+    "value": 111
    }
   ]
  },
