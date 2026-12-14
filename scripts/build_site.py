@@ -356,7 +356,7 @@ def write_calendar(path, fixtures, fx_data, events):
 SERVICE_WORKER = """// Floresta Parque Golf Club: lets the site open from the home screen and work offline.
 // Pages always come fresh from the network when there is signal; the saved copy is only used offline.
 const CACHE = 'fpgc-__BUILD__';
-const CORE = ['./', 'results/', 'fixtures/', 'news/', 'contact/', 'static/css/site.css',
+const CORE = ['./', 'results/', 'fixtures/', 'latest/', 'news/', 'contact/', 'static/css/site.css',
   'static/img/crest.png', 'static/img/crest-white.png', 'static/img/app/icon-192.png'];
 
 self.addEventListener('install', (e) => {
