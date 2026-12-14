@@ -21,6 +21,7 @@ NAV = [
     {"id": "handicaps", "label": "Handicaps", "href": "handicaps/"},
     {"id": "course", "label": "The Course", "href": "course/"},
     {"id": "membership", "label": "Membership", "href": "membership/"},
+    {"id": "latest", "label": "Latest News", "href": "latest/"},
     {"id": "news", "label": "Captain's Chat", "href": "news/"},
     {"id": "contact", "label": "Contact", "href": "contact/"},
 ]
@@ -757,6 +758,15 @@ def main():
             post["groups"].append(g)
         render("post.html", f"news/{p['slug']}/", "news", title=p["title"], description=p["excerpt"], post=post,
                newer=posts[i - 1] if i > 0 else None, older=posts[i + 1] if i + 1 < len(posts) else None)
+
+    # Latest News: committee notices from data/club-news/, newest first, beside the latest Captain's Chats
+    items = [json.load(open(f, encoding="utf-8")) for f in _glob.glob(os.path.join(ROOT, "data", "club-news", "*.json"))]
+    items.sort(key=lambda n: n["date"], reverse=True)
+    for n in items:
+        n["date_long"] = date_long(dt.date.fromisoformat(n["date"]))
+        n["photos"] = [ph for ph in n.get("photos", []) if os.path.exists(os.path.join(ROOT, ph["src"]))]
+    render("latest.html", "latest/", "latest", title="Latest News",
+           description="Notices and announcements from Floresta Parque Golf Club.", items=items, chats=posts[:4])
 
     blurbs = {}
     for item in NAV:

@@ -1,0 +1,146 @@
+{
+ "_how_to_use": "One file per news item on the Latest News page, newest date first. Block types: p, facts, prices, list, steps, note, links. Photos: put JPGs in static/img/club-news/<slug>/ and list them under photos; the first is the big one at the top. A photo whose file is missing is skipped.",
+ "slug": "captains-away-trip-2027",
+ "date": "2026-12-14",
+ "tag": "Away trip",
+ "from": "Duane Wessels",
+ "role": "Vice Captain",
+ "title": "Captain's Away Trip 2027: Islantilla, 3 to 6 November",
+ "summary": "Duane has put together a package for next year's Captain's away trip: three nights at the DoubleTree by Hilton in Islantilla with two rounds on its 27 hole course, and a private room on the last night for prize-giving and music. He just needs to know who's interested so he can give the hotel numbers.",
+ "photos": [
+  {
+   "src": "static/img/club-news/captains-away-trip-2027/hotel.jpg",
+   "caption": "DoubleTree by Hilton, Islantilla"
+  },
+  {
+   "src": "static/img/club-news/captains-away-trip-2027/course.jpg",
+   "caption": "The Islantilla course"
+  },
+  {
+   "src": "static/img/club-news/captains-away-trip-2027/pool.jpg",
+   "caption": "The hotel pool"
+  },
+  {
+   "src": "static/img/club-news/captains-away-trip-2027/beach.jpg",
+   "caption": "The beach nearby"
+  }
+ ],
+ "action": {
+  "text": "Email Duane to say you're interested",
+  "email": "duanewessels@btinternet.com",
+  "subject": "Captain's Away Trip 2027"
+ },
+ "blocks": [
+  {
+   "type": "facts",
+   "items": [
+    {
+     "icon": "calendar",
+     "label": "When",
+     "value": "Wed 3 to Sat 6 November 2027"
+    },
+    {
+     "icon": "pin",
+     "label": "Where",
+     "value": "DoubleTree by Hilton, Islantilla, Spain"
+    },
+    {
+     "icon": "flag",
+     "label": "Golf",
+     "value": "Two rounds on the 27 hole Islantilla course"
+    },
+    {
+     "icon": "trophy",
+     "label": "Last night",
+     "value": "Private room for prize-giving, with a disco or a band"
+    }
+   ]
+  },
+  {
+   "type": "h",
+   "text": "The package"
+  },
+  {
+   "type": "prices",
+   "items": [
+    {
+     "label": "Sharing a twin room",
+     "price": "€455"
+    },
+    {
+     "label": "Single room",
+     "price": "€580"
+    },
+    {
+     "label": "Non-golfers",
+     "price": "€85 less",
+     "note": "per person"
+    }
+   ]
+  },
+  {
+   "type": "list",
+   "title": "Included",
+   "tick": true,
+   "items": [
+    "Hotel stay with breakfast and dinner",
+    "4 drinks with dinner each evening",
+    "Two rounds of golf at Islantilla"
+   ]
+  },
+  {
+   "type": "list",
+   "title": "Not included",
+   "items": [
+    "Buggies. Duane can prebook them for you, just ask."
+   ]
+  },
+  {
+   "type": "note",
+   "title": "Optional drinks voucher: 15 drinks for €70",
+   "text": "Use it any time over the three days. Nobody has to buy one, and couples may want to share a voucher between them."
+  },
+  {
+   "type": "h",
+   "text": "Key dates"
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "when": "Now",
+     "what": "Let Duane know if you're interested, so he can hold the tee times"
+    },
+    {
+     "when": "End of February 2027",
+     "what": "€50 deposit per person"
+    },
+    {
+     "when": "Before 1 October 2027",
+     "what": "Final balance"
+    },
+    {
+     "when": "3 to 6 November 2027",
+     "what": "Away we go"
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "html": "It's 11 months away, but with the number of tee times needed Duane recommends putting the preferred option on hold as soon as possible."
+  },
+  {
+   "type": "links",
+   "items": [
+    {
+     "text": "The hotel on Booking.com",
+     "href": "https://www.booking.com/Share-kcc9g2"
+    },
+    {
+     "text": "Islantilla Golf Resort",
+     "href": "https://www.islantillagolfresort.com/en"
+    }
+   ]
+  }
+ ]
+}

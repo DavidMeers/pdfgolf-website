@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block main %}
+<div class="page-head">
+  <div class="wrap">
+    <h1>Latest News</h1>
+    <p>Notices and announcements from the club committee, newest first.</p>
+  </div>
+</div>
+<section class="band news-band">
+  <div class="wrap news-layout">
+    <div class="news-feed">
+    {% for n in items %}
+      <article class="news-item{% if loop.first %} news-item-lead{% endif %}" id="{{ n.slug }}">
+        <header class="news-item-head">
+          <p class="news-meta"><span class="tag">{{ n.tag }}</span> {{ n.date_long }}</p>
+          <h2>{{ n.title }}</h2>
+          <p class="news-from">From {{ n.from }}, {{ n.role }}</p>
+        </header>
+        {% if n.photos %}
+        <figure class="news-photo"><a href="{{ root }}{{ n.photos[0].src }}"><img src="{{ root }}{{ n.photos[0].src }}" alt="{{ n.photos[0].caption }}" width="1400" height="800"></a><figcaption>{{ n.photos[0].caption }}</figcaption></figure>
+        {% endif %}
+        <p class="news-summary">{{ n.summary }}</p>
+        {% if n.action %}
+        <p class="news-action"><a class="button" href="mailto:{{ n.action.email }}?subject={{ n.action.subject | urlencode }}">{{ icon('mail') }}{{ n.action.text }}</a></p>
+        {% endif %}
+        {% for b in n.blocks %}
+          {% if b.type == 'h' %}<h3 class="news-h">{{ b.text }}</h3>
+          {% elif b.type == 'p' %}<p>{{ b.html | safe }}</p>
+          {% elif b.type == 'facts' %}
+          <ul class="news-facts">
+            {% for f in b['items'] %}<li>{{ icon(f.icon) }}<span><span class="news-fact-label">{{ f.label }}</span>{{ f.value }}</span></li>{% endfor %}
+          </ul>
+          {% if n.photos | length > 1 %}
+          <ul class="news-gallery">
+            {% for ph in n.photos[1:] %}<li><a href="{{ root }}{{ ph.src }}"><img src="{{ root }}{{ ph.src }}" alt="{{ ph.caption }}" width="800" height="600" loading="lazy"></a><span>{{ ph.caption }}</span></li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% elif b.type == 'prices' %}
+          <ul class="news-prices">
+            {% for p in b['items'] %}<li><span class="news-price">{{ p.price }}</span><span class="news-price-label">{{ p.label }}{% if p.note %} <small>{{ p.note }}</small>{% endif %}</span></li>{% endfor %}
+          </ul>
+          {% elif b.type == 'list' %}
+          <div class="news-list{% if not b.tick %} is-out{% endif %}">
+            <h4>{{ b.title }}</h4>
+            <ul>{% for li in b['items'] %}<li>{{ icon('tick' if b.tick else 'cross') }}<span>{{ li }}</span></li>{% endfor %}</ul>
+          </div>
+          {% elif b.type == 'note' %}
+          <div class="news-note"><p><strong>{{ b.title }}</strong> {{ b.text }}</p></div>
+          {% elif b.type == 'steps' %}
+          <ol class="news-steps">
+            {% for s in b['items'] %}<li><span class="news-step-when">{{ s.when }}</span><span>{{ s.what }}</span></li>{% endfor %}
+          </ol>
+          {% elif b.type == 'links' %}
+          <p class="news-links">{% for l in b['items'] %}<a class="link-arrow" href="{{ l.href }}" rel="noopener">{{ l.text }} {{ icon('arrow') }}</a>{% endfor %}</p>
+          {% endif %}
+        {% endfor %}
+        {% if n.action %}
+        <div class="news-reply">
+          <p><strong>Coming along?</strong> Drop Duane a line at <a href="mailto:{{ n.action.email }}?subject={{ n.action.subject | urlencode }}">{{ n.action.email }}</a> so he can give the hotel numbers.</p>
+        </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+    </div>
+    <aside class="news-aside">
+      <h2 class="h-rule">From the Captain's Chat</h2>
+      <ul class="news-chat-list">
+        {% for p in chats %}
+        <li><a href="{{ root }}news/{{ p.slug }}/"><span class="post-card-meta">{{ p.date_long }}</span><span class="news-chat-title">{{ p.title }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <a class="link-arrow" href="{{ root }}news/">All Captain's Chats {{ icon('arrow') }}</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}
