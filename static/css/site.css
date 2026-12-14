@@ -816,3 +816,4 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 .news-photo figcaption, .news-gallery span { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; display: block; }
 .news-gallery { list-style: none; margin: 0.5rem 0 1rem; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); }
 .news-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; }
+.news-gallery li:only-child img { aspect-ratio: 16 / 10; }
