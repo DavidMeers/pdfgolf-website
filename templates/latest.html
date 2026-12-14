@@ -18,7 +18,7 @@
           <p class="news-from">From {{ n.from }}, {{ n.role }}</p>
         </header>
         {% if n.photos %}
-        <figure class="news-photo"><a href="{{ root }}{{ n.photos[0].src }}"><img src="{{ root }}{{ n.photos[0].src }}" alt="{{ n.photos[0].caption }}" width="1400" height="800"></a><figcaption>{{ n.photos[0].caption }}</figcaption></figure>
+        <figure class="news-photo"><a href="{{ root }}{{ n.photos[0].src }}"><img src="{{ root }}{{ n.photos[0].src }}" alt="{{ n.photos[0].caption }}" width="1024" height="647"></a><figcaption>{{ n.photos[0].caption }}</figcaption></figure>
         {% endif %}
         <p class="news-summary">{{ n.summary }}</p>
         {% if n.action %}
