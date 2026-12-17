@@ -1,6 +1,39 @@
 {
  "competitions": [
   {
+   "date": "2026-12-16",
+   "name": "SINGLE STABLEFORD",
+   "sections": [
+    {
+     "title": "MENS",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "D WESSELS"
+       ],
+       "score": "31 PTS"
+      }
+     ]
+    },
+    {
+     "title": "LADIES",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "A DE JONGH"
+       ],
+       "score": "42 PTS"
+      }
+     ]
+    }
+   ],
+   "twos": "P MCDONAGH",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-13",
    "name": "STROKE INDEX DUBAI",
    "sections": [
