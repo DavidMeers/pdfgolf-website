@@ -1,6 +1,40 @@
 {
  "competitions": [
   {
+   "date": "2026-12-20",
+   "name": "CHA CHA CHA",
+   "sections": [
+    {
+     "title": null,
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "R WILSON",
+        "J WILSON",
+        "D COTTERELL",
+        "D CLUTTERBUCK"
+       ],
+       "score": "112 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "D WESSELS",
+        "S MIRREN",
+        "G FOX",
+        "C FARLEY"
+       ],
+       "score": "111 PTS"
+      }
+     ]
+    }
+   ],
+   "twos": "M GOWER, D WESSELS, S MIRREN, G FOX, R WILSON, P MOTT",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-16",
    "name": "SINGLE STABLEFORD",
    "sections": [
