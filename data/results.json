@@ -1,6 +1,54 @@
 {
  "competitions": [
   {
+   "date": "2026-12-23",
+   "name": "7 CLUB SINGLES",
+   "sections": [
+    {
+     "title": "MENS",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "R ENTWISTLE"
+       ],
+       "score": "39 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "C SUCKLING"
+       ],
+       "score": "35 PTS"
+      }
+     ]
+    },
+    {
+     "title": "LADIES",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "J GALLOWAY"
+       ],
+       "score": "29 PTS",
+       "countback": true
+      },
+      {
+       "pos": 2,
+       "names": [
+        "L ANTHONY"
+       ],
+       "score": "29 PTS"
+      }
+     ]
+    }
+   ],
+   "twos": "G BEATTIE, PADDY NOONE",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-20",
    "name": "CHA CHA CHA",
    "sections": [
