@@ -1,6 +1,30 @@
 {
  "competitions": [
   {
+   "date": "2026-12-27",
+   "name": "AM AM",
+   "sections": [
+    {
+     "title": null,
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "R WILSON",
+        "J WILSON",
+        "ROD SMITH",
+        "REBECCA SMITH"
+       ],
+       "score": "84 PTS"
+      }
+     ]
+    }
+   ],
+   "twos": "R WILSON, REBECCA SMITH",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-26",
    "name": "NEWLAND TROPHY GREENSOMES",
    "sections": [
