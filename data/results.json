@@ -1,6 +1,60 @@
 {
  "competitions": [
   {
+   "date": "2026-12-26",
+   "name": "NEWLAND TROPHY GREENSOMES",
+   "sections": [
+    {
+     "title": null,
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "PATRICK NOONE",
+        "THERA NOONE"
+       ],
+       "score": "42 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "D CLUTTERBUCK",
+        "A DE JONGH"
+       ],
+       "score": "39 PTS"
+      },
+      {
+       "pos": 3,
+       "names": [
+        "D ROBINSON",
+        "J ROBINSON"
+       ],
+       "score": "38 PTS",
+       "countback": true
+      }
+     ]
+    },
+    {
+     "title": "NEAREST THE PIN",
+     "placings": [],
+     "prizes": [
+      "MENS 5TH - MACCA",
+      "LADIES 11TH - J ROBINSON"
+     ]
+    },
+    {
+     "title": "LONGEST DRIVE",
+     "placings": [],
+     "prizes": [
+      "MENS 18TH - P TOBIN",
+      "LADIES 18TH - A DE JONGH"
+     ]
+    }
+   ],
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-23",
    "name": "7 CLUB SINGLES",
    "sections": [
