@@ -317,12 +317,18 @@ def write_calendar(path, fixtures, fx_data, events):
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     where = "Golfe Santo Ant\u00f3nio, Parque da Floresta, Budens, Vila do Bispo, Portugal"
     items = []
+    # Some days are in both lists: the fixture wins (it has the format and tees), except GSA events
+    on_fixtures = {f["date"] for f in fixtures if not f.get("gsa")}
     for f in fixtures:
+        if f.get("gsa"):
+            continue
         end = dt.date.fromisoformat(f.get("end", f["date"]))
         desc = ". ".join(x for x in [f.get("tees_text"), f.get("detail"), fx_data.get("note")] if x)
         items.append((f["d"], end, "Club competition: " + f["name"], desc, "trip" not in f["name"].lower()))
     for m in events["months"]:
         for e in m["items"]:
+            if e["date"] in on_fixtures:
+                continue
             a, b = dt.date.fromisoformat(e["date"]), dt.date.fromisoformat(e.get("end", e["date"]))
             name = e["name"] + (" (GSA)" if e.get("gsa") else "")
             desc = ". ".join(x for x in [e.get("detail"), "Run by Golfe Santo Ant\u00f3nio" if e.get("gsa") else None] if x)
