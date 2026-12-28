@@ -212,69 +212,21 @@
   ]
  },
  "interclub": {
-  "season": 2026,
-  "cup": "League Cup first round: away to Amendoeira on the Faldo course, Friday 13 March 2026.",
+  "season": 2027,
+  "cup": "",
   "league": [
-   {
-    "date": "2026-03-02",
-    "opponent": "Levante",
-    "venue": "Away"
-   },
-   {
-    "date": "2026-04-24",
-    "opponent": "Boavista",
-    "venue": "Home"
-   },
-   {
-    "date": "2026-05-01",
-    "opponent": "Amendoeira",
-    "venue": "Home"
-   },
-   {
-    "date": "2026-05-19",
-    "opponent": "Vila Sol",
-    "venue": "Home"
-   },
-   {
-    "date": "2026-06-10",
-    "opponent": "Vale do Lobo",
-    "venue": "Away"
-   },
-   {
-    "date": "2026-06-23",
-    "opponent": "Boavista",
-    "venue": "Away"
-   },
-   {
-    "date": "2026-06-26",
-    "opponent": "Amendoeira",
-    "venue": "Away"
-   },
-   {
-    "date": "2026-07-14",
-    "opponent": "Vila Sol",
-    "venue": "Away"
-   },
-   {
-    "date": "2026-07-24",
-    "opponent": "Alto",
-    "venue": "Home"
-   },
-   {
-    "date": "2026-08-28",
-    "opponent": "Levante",
-    "venue": "Home"
-   },
-   {
-    "date": "2026-09-10",
-    "opponent": "Alto",
-    "venue": "Away"
-   },
-   {
-    "date": "2026-10-09",
-    "opponent": "Vale do Lobo",
-    "venue": "Home"
-   }
+   {"date": "2027-02-12", "opponent": "Vila Sol", "venue": "Away"},
+   {"date": "2027-04-20", "opponent": "Tavira", "venue": "Home"},
+   {"date": "2027-05-19", "opponent": "Tavira", "venue": "Away"},
+   {"date": "2027-05-24", "opponent": "Alto", "venue": "Away"},
+   {"date": "2027-05-31", "opponent": "Amendoeira", "venue": "Away"},
+   {"date": "2027-06-15", "opponent": "Espiche", "venue": "Home"},
+   {"date": "2027-06-29", "opponent": "Amendoeira", "venue": "Home"},
+   {"date": "2027-07-12", "opponent": "Espiche", "venue": "Away"},
+   {"date": "2027-08-03", "opponent": "Vila Sol", "venue": "Home"},
+   {"date": "2027-09-03", "opponent": "Alto", "venue": "Home"},
+   {"date": "2027-09-14", "opponent": "Vale do Lobo", "venue": "Home"},
+   {"date": "2027-10-18", "opponent": "Vale do Lobo", "venue": "Away"}
   ]
  },
  "knockouts": {

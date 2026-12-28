@@ -94,12 +94,12 @@
   {% endif %}
   <div class="wrap split">
     <div>
-      <h2>Our {{ club.interclub.season }} fixtures</h2>
-      <p>{{ club.interclub.cup }}</p>
+      <h2>Our {{ club.interclub.season }} Interclub fixtures</h2>
+      {% if club.interclub.cup %}<p>{{ club.interclub.cup }}</p>{% endif %}
       <div class="table-scroll">
         <table class="winners">
           <thead><tr><th scope="col">Date</th><th scope="col">Opponent</th><th scope="col">Venue</th></tr></thead>
-          <tbody>{% for m in club.interclub.league %}<tr><td class="yr">{{ m.date_short }}</td><td>{{ m.opponent }}</td><td>{{ m.venue }}</td></tr>{% endfor %}</tbody>
+          <tbody>{% for m in club.interclub.league %}<tr><td class="yr">{{ m.date_short }}</td><td>{{ m.opponent }}</td><td><span class="venue venue-{{ m.venue|lower }}">{{ m.venue }}</span></td></tr>{% endfor %}</tbody>
         </table>
       </div>
     </div>

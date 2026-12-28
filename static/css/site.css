@@ -821,3 +821,8 @@ html { accent-color: var(--teal-deep); caret-color: var(--teal-deep); }
 /* Captain's Chat: month headings, and reminders on draft posts */
 .post-body h3 { font-size: 1.2rem; margin-top: 1.8rem; }
 .draft-note { border: 2px dashed var(--teal); border-radius: 6px; padding: 0.8rem 1rem; background: #fff; color: var(--muted); }
+
+/* Interclub fixtures: home solid, away outlined */
+.venue { display: inline-block; min-width: 4.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; line-height: 1.3; padding: 0.15rem 0.6rem; border-radius: 3px; border: 2px solid var(--navy); }
+.venue-home { background: var(--navy); color: #fff; }
+.venue-away { background: #fff; color: var(--navy); }
