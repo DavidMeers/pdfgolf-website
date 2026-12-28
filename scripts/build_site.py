@@ -695,7 +695,7 @@ def main():
         out = ""
         for part in parts:
             m = _re2.match(r"\[\[([^|\]]+)\|([^\]]*)\]\]", part)
-            out += rep(m) if m else str(_esc(part))
+            out += rep(m) if m else _re2.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", str(_esc(part)))
         return out
 
     for p in posts:
@@ -721,11 +721,22 @@ def main():
                     groups.append({"type": "ul", "items": [b["html"]]})
             elif t == "h":
                 groups.append({"type": "h", "text": b["text"]})
+            elif t == "h3":
+                groups.append({"type": "h3", "text": b["text"]})
+            elif t == "note":
+                # Reminders such as "photo to go here": only ever shown while the post is a draft
+                if p.get("draft"):
+                    groups.append({"type": "note", "text": b["text"]})
             else:
                 groups.append({"type": "p", "html": b["html"]})
         p["groups_raw"] = groups
         srcs = {b.get("src") for b in p["blocks"] if b["type"] == "img"}
         p["show_cover"] = bool(p.get("cover")) and p["cover"] not in srcs
+
+    # A post with "draft": true is built at its own address but left out of every list and of search engines.
+    # Take the draft line out of its JSON to publish it.
+    drafts = [p for p in posts if p.get("draft")]
+    posts = [p for p in posts if not p.get("draft")]
 
     # Match each post's author to their captaincy year from the honours board list
     cap_entries = next(t for t in honours["trophies"] if t["trophy"] == "CLUB CAPTAINS")["entries"]
@@ -750,7 +761,9 @@ def main():
         sec["range"] = dates[-1] if dates[-1] == dates[0] else f"{dates[-1]} to {dates[0]}"
     render("news.html", "news/", "news", title="Captain's Chat",
            description="News, results and goings-on from the Floresta Parque Golf Club Captain.", posts=posts, sections=sections)
-    for i, p in enumerate(posts):
+    for p in drafts:
+        p["captain_year"] = captain_year(p["author"])
+    for i, p in enumerate(posts + drafts):
         root2 = "../../"
         post = dict(p)
         post["groups"] = []
@@ -762,7 +775,8 @@ def main():
                 g["items"] = [link_html(x, root2) for x in g["items"]]
             post["groups"].append(g)
         render("post.html", f"news/{p['slug']}/", "news", title=p["title"], description=p["excerpt"], post=post,
-               newer=posts[i - 1] if i > 0 else None, older=posts[i + 1] if i + 1 < len(posts) else None)
+               noindex=bool(p.get("draft")),
+               newer=posts[i - 1] if 0 < i < len(posts) else None, older=posts[i + 1] if i + 1 < len(posts) else None)
 
     # Latest News: committee notices from data/club-news/, newest first, beside the latest Captain's Chats
     items = [json.load(open(f, encoding="utf-8")) for f in _glob.glob(os.path.join(ROOT, "data", "club-news", "*.json"))]

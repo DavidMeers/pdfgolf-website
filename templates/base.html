@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} | {% endif %}Floresta Parque Golf Club</title>
 <meta name="description" content="{{ description or 'Floresta Parque Golf Club at Parque da Floresta, Budens, in the western Algarve. Competitions every Sunday and Wednesday, visitors always welcome.' }}">
-<link rel="icon" href="{{ root }}static/img/favicon.png">
+{% if noindex %}<meta name="robots" content="noindex, nofollow">
+{% endif %}<link rel="icon" href="{{ root }}static/img/favicon.png">
 <link rel="apple-touch-icon" href="{{ root }}static/img/app/apple-touch-icon.png">
 {% if not preview %}<link rel="manifest" href="{{ root }}static/manifest.webmanifest">{% endif %}
 <meta name="theme-color" content="#0E2236">

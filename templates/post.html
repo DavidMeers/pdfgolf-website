@@ -9,11 +9,14 @@
     </div>
   </header>
   <div class="wrap prose-wrap post-body">
+    {% if post.draft %}<p class="draft-note"><strong>Draft for checking.</strong> This page is not linked from anywhere on the site. The dashed boxes are reminders and will not show when it is published.</p>{% endif %}
     {% if post.show_cover %}
     <a class="post-cover" href="{{ root }}{{ post.cover }}" aria-label="Open the cover photo full size"><img src="{{ root }}{{ post.cover }}" alt="Cover photo for {{ post.title }}" width="1400" height="900"></a>
     {% endif %}
     {% for g in post.groups %}
       {% if g.type == 'h' %}<h2>{{ g.text }}</h2>
+      {% elif g.type == 'h3' %}<h3>{{ g.text }}</h3>
+      {% elif g.type == 'note' %}<p class="draft-note">{{ g.text }}</p>
       {% elif g.type == 'p' %}<p>{{ g.html | safe }}</p>
       {% elif g.type == 'ul' %}<ul>{% for li in g['items'] %}<li>{{ li | safe }}</li>{% endfor %}</ul>
       {% elif g.type == 'gallery' %}
@@ -22,6 +25,7 @@
         </div>
       {% endif %}
     {% endfor %}
+    {% if not post.draft %}
     {% set share_url = site_url ~ page_path %}
     <section class="feedback" aria-labelledby="feedback-title" data-api="{{ root }}api/feedback.php" data-post="{{ post.slug }}" data-url="{{ share_url }}" data-title="{{ post.title }}">
       <div class="feedback-live" hidden>
@@ -64,6 +68,7 @@
       {% if newer %}<a class="post-nav-newer" href="{{ root }}news/{{ newer.slug }}/"><span>Newer</span>{{ newer.title }}</a>{% else %}<span></span>{% endif %}
       {% if older %}<a class="post-nav-older" href="{{ root }}news/{{ older.slug }}/"><span>Older</span>{{ older.title }}</a>{% endif %}
     </nav>
+    {% endif %}
   </div>
 </article>
 {% endblock %}
