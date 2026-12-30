@@ -1,6 +1,74 @@
 {
  "competitions": [
   {
+   "date": "2026-12-30",
+   "name": "W/Y/R STABLEFORD",
+   "sections": [
+    {
+     "title": "MENS DIV 1",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "S MIRREN"
+       ],
+       "score": "35 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "D CLUTTERBUCK"
+       ],
+       "score": "33 PTS",
+       "countback": true
+      }
+     ]
+    },
+    {
+     "title": "MENS DIV 2",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "D COCKERTON"
+       ],
+       "score": "40 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "P ANTHONY"
+       ],
+       "score": "39 PTS"
+      }
+     ]
+    },
+    {
+     "title": "LADIES",
+     "placings": [
+      {
+       "pos": 1,
+       "names": [
+        "TESS NOONE"
+       ],
+       "score": "37 PTS"
+      },
+      {
+       "pos": 2,
+       "names": [
+        "J GALLOWAY"
+       ],
+       "score": "35 PTS",
+       "countback": true
+      }
+     ]
+    }
+   ],
+   "twos": "P COTTERELL, D WESSELS",
+   "year": 2026,
+   "cancelled": false
+  },
+  {
    "date": "2026-12-27",
    "name": "AM AM",
    "sections": [
