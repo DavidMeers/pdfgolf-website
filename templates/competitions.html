@@ -11,7 +11,7 @@
   <div class="wrap split split-even">
     <div>
       <h2>Race To Budens {{ club.race_to_budens.season }}</h2>
-      <p class="table-note">Standings at {{ club.race_to_budens.as_of }}. Difference is the gap to the leader.</p>
+      <p class="table-note">{% if club.race_to_budens.final %}Final standings{% else %}Standings{% endif %} at {{ club.race_to_budens.as_of }}. Difference is the gap to the leader.</p>
       <ol class="standings">
         {% for r in club.race_to_budens.rows %}
         <li class="slat{% if r.pos == 1 %} slat-first{% endif %}"><span class="slat-pos">{{ r.pos }}</span><span class="slat-names">{{ r.name }}</span><span class="slat-score">{{ r.value }}</span></li>
@@ -20,7 +20,7 @@
     </div>
     <div id="top-of-the-twos">
       <h2>Top of the Twos {{ club.top_of_the_twos.season }}</h2>
-      <p class="table-note">Standings at {{ club.top_of_the_twos.as_of }}. Total winnings from twos, in euros.</p>
+      <p class="table-note">{% if club.top_of_the_twos.final %}Final standings{% else %}Standings{% endif %} at {{ club.top_of_the_twos.as_of }}. Total winnings from twos, in euros.</p>
       <ol class="standings">
         {% for r in club.top_of_the_twos.rows %}
         <li class="slat{% if r.pos == 1 %} slat-first{% endif %}"><span class="slat-pos">{{ r.pos }}</span><span class="slat-names">{{ r.name }}</span><span class="slat-score">€{{ r.value }}</span></li>
